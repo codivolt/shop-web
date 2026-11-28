@@ -7,46 +7,46 @@
     system-ui, sans-serif;
 
   /* سطوح تیره */
-  --color-ink-950: #06060a;
-  --color-ink-900: #09090f;
-  --color-ink-800: #101018;
-  --color-ink-700: #16161f;
-  --color-ink-600: #1d1d28;
+  --color-ink-950: #0b0b12;
+  --color-ink-900: #0f0f18;
+  --color-ink-800: #151520;
+  --color-ink-700: #1c1c2a;
+  --color-ink-600: #242433;
 
   /* مقیاس stone معکوس شده تا کل سایت روی پس‌زمینه مشکی خوانا باشد */
   --color-stone-50: #08080d;
   --color-stone-100: #0e0e15;
   --color-stone-200: #1b1b25;
   --color-stone-300: #2a2a37;
-  --color-stone-400: #7c7c8c;
-  --color-stone-500: #9696a5;
-  --color-stone-600: #b6b6c4;
-  --color-stone-700: #d3d3df;
-  --color-stone-800: #ededf3;
-  --color-stone-900: #fafaff;
+  --color-stone-400: #9a9aab;
+  --color-stone-500: #b0b0c0;
+  --color-stone-600: #c9c9d6;
+  --color-stone-700: #dedee8;
+  --color-stone-800: #f0f0f6;
+  --color-stone-900: #f8f8fc;
   --color-stone-950: #ffffff;
 
   /* رنگ اصلی برند: پاشش سرخابی */
   --color-brand-50: #2b0b18;
   --color-brand-100: #3f0f22;
   --color-brand-200: #5d1330;
-  --color-brand-300: #ff94b6;
-  --color-brand-400: #ff4f88;
-  --color-brand-500: #ff2d6f;
-  --color-brand-600: #f61e63;
-  --color-brand-700: #e8105a;
-  --color-brand-800: #ff7aa5;
+  --color-brand-300: #ffb3c7;
+  --color-brand-400: #ff7a9e;
+  --color-brand-500: #f4547f;
+  --color-brand-600: #e63e6b;
+  --color-brand-700: #c92b58;
+  --color-brand-800: #ff9ab5;
   --color-brand-900: #ffb3ca;
   --color-brand-950: #ffdce8;
 
   /* پاشش‌های رنگی لوگو */
-  --color-splash-cyan: #22d3ee;
-  --color-splash-yellow: #ffd43b;
-  --color-splash-lime: #b6f24a;
-  --color-splash-violet: #a855f7;
-  --color-splash-orange: #ff8a3d;
-  --color-splash-red: #ff3b30;
-  --color-splash-pink: #ff2d6f;
+  --color-splash-cyan: #67e8f9;
+  --color-splash-yellow: #fde68a;
+  --color-splash-lime: #d9f99d;
+  --color-splash-violet: #c4b5fd;
+  --color-splash-orange: #fdba74;
+  --color-splash-red: #fca5a5;
+  --color-splash-pink: #f9a8d4;
   --color-cream: #f7f0df;
 }
 
@@ -60,9 +60,9 @@
   body {
     background-color: var(--color-ink-950);
     background-image:
-      radial-gradient(58rem 34rem at 88% -10%, rgb(255 45 111 / 0.16), transparent 68%),
-      radial-gradient(46rem 30rem at -8% 6%, rgb(34 211 238 / 0.12), transparent 70%),
-      radial-gradient(52rem 32rem at 50% 112%, rgb(168 85 247 / 0.14), transparent 70%);
+      radial-gradient(58rem 34rem at 88% -10%, rgb(244 84 127 / 0.09), transparent 68%),
+      radial-gradient(46rem 30rem at -8% 6%, rgb(103 232 249 / 0.06), transparent 70%),
+      radial-gradient(52rem 32rem at 50% 112%, rgb(196 181 253 / 0.07), transparent 70%);
     background-attachment: fixed;
     color: var(--color-stone-600);
     font-family: var(--font-sans);
@@ -142,11 +142,11 @@
   /* پاشش رنگ‌های لوگو روی سطوح تیره */
   .splash-field {
     background-image:
-      radial-gradient(38% 46% at 86% 2%, rgb(255 45 111 / 0.32), transparent 66%),
-      radial-gradient(32% 40% at 68% 96%, rgb(255 138 61 / 0.18), transparent 68%),
-      radial-gradient(34% 44% at 10% 4%, rgb(34 211 238 / 0.2), transparent 70%),
-      radial-gradient(30% 38% at 4% 82%, rgb(168 85 247 / 0.24), transparent 70%),
-      radial-gradient(24% 30% at 44% 40%, rgb(255 212 59 / 0.1), transparent 72%);
+      radial-gradient(38% 46% at 86% 2%, rgb(244 84 127 / 0.18), transparent 66%),
+      radial-gradient(32% 40% at 68% 96%, rgb(253 186 116 / 0.10), transparent 68%),
+      radial-gradient(34% 44% at 10% 4%, rgb(103 232 249 / 0.12), transparent 70%),
+      radial-gradient(30% 38% at 4% 82%, rgb(196 181 253 / 0.14), transparent 70%),
+      radial-gradient(24% 30% at 44% 40%, rgb(253 230 138 / 0.06), transparent 72%);
   }
 
   .text-splash {
@@ -438,7 +438,7 @@
       100deg,
       transparent 28%,
       rgb(255 255 255 / 0.16) 46%,
-      rgb(255 212 59 / 0.1) 54%,
+      rgb(253 230 138 / 0.06) 54%,
       transparent 70%
     );
     background-size: 260% 100%;
