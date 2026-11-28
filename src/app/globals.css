@@ -132,6 +132,32 @@
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   }
 
+  .product-card-glow {
+    position: relative;
+    isolation: isolate;
+    border-radius: 1rem;
+  }
+
+  .product-card-glow::before {
+    content: "";
+    position: absolute;
+    inset: 10% 8%;
+    z-index: -1;
+    border-radius: 2rem;
+    background: radial-gradient(
+      60% 60% at 50% 42%,
+      rgb(244 84 127 / 0.22),
+      transparent 72%
+    );
+    filter: blur(22px);
+    opacity: 0.55;
+    transition: opacity 300ms ease;
+  }
+
+  .product-card-glow:hover::before {
+    opacity: 0.9;
+  }
+
   .hero-grid {
     background-image:
       linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),

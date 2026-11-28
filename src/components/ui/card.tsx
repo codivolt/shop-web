@@ -107,7 +107,7 @@ export function ProductCardComponent({ product, variant = "default", className }
   }
 
   return (
-    <article className={cn("group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-sm shadow-black/40 transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/60", className)}>
+    <article className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-sm shadow-black/40 transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/60", className)}>
       <FavoriteButton
         productId={product.id}
         className="absolute left-3 top-3 z-20 bg-black/60 backdrop-blur"
@@ -164,7 +164,9 @@ export function ProductGrid({ products, variant = "default", className }: { prod
   return (
     <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4", className)}>
       {products.map((product) => (
-        <ProductCardComponent key={product.id} product={product} variant="default" />
+        <div key={product.id} className="product-card-glow">
+          <ProductCardComponent product={product} variant="default" />
+        </div>
       ))}
     </div>
   );
