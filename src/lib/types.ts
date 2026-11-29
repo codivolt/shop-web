@@ -40,6 +40,7 @@ export interface Category {
   name: string;
   slug: string;
   description: string | null;
+  imageUrl: string | null;
   isActive: boolean;
   createdAt: string;
   parent?: CategoryRef | null;

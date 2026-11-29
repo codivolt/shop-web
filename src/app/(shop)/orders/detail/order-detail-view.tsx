@@ -14,7 +14,6 @@ import {
   ORDER_STATUS_META,
   PAYMENT_STATUS_META,
   formatDateTime,
-  formatNumber,
   formatPrice,
 } from "@/lib/format";
 import type { OrderStatus } from "@/lib/types";
@@ -76,9 +75,10 @@ function OrderDetailContent() {
       <div className="mb-6">
         <Link
           href="/orders"
-          className="font-semibold text-stone-500 hover:text-brand-800 text-xs transition"
+          className="group inline-flex items-center gap-1.5 rounded-full border border-stone-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-500 shadow-sm transition hover:border-brand-200 hover:text-brand-800"
         >
-          → بازگشت به سفارش‌ها
+          <span className="transition group-hover:-translate-x-0.5">→</span>
+          بازگشت به سفارش‌ها
         </Link>
       </div>
 
@@ -92,8 +92,8 @@ function OrderDetailContent() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <StatusBadge label={status.label} className={status.className} />
-          <StatusBadge label={payment.label} className={payment.className} />
+          <StatusBadge label={status.label} className={cn(status.className, "shadow-sm")} />
+          <StatusBadge label={payment.label} className={cn(payment.className, "shadow-sm")} />
         </div>
       </div>
 
@@ -103,63 +103,85 @@ function OrderDetailContent() {
           واریز می‌شود.
         </div>
       ) : (
-        <ol className="gap-2 grid grid-cols-4 mt-8">
-          {PROGRESS_STEPS.map((step, index) => {
-            const active = index <= currentStep;
-            return (
-              <li key={step.status} className="text-center">
-                <div className="flex items-center">
+        <div className="mt-8 rounded-3xl border border-stone-200/70 bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_16px_40px_-16px_rgba(28,25,23,0.10)] sm:p-7">
+          <ol className="relative grid grid-cols-4 gap-2">
+            <span
+              aria-hidden
+              className="absolute top-4 right-[12.5%] left-[12.5%] h-0.5 -translate-y-1/2 rounded-full bg-stone-100"
+            />
+            <span
+              aria-hidden
+              className="absolute top-4 right-[12.5%] h-0.5 -translate-y-1/2 rounded-full bg-gradient-to-l from-brand-400 to-brand-600 transition-all duration-500"
+              style={{
+                width: `${(Math.max(currentStep, 0) / (PROGRESS_STEPS.length - 1)) * 75}%`,
+              }}
+            />
+            {PROGRESS_STEPS.map((step, index) => {
+              const active = index <= currentStep;
+              const isCurrent = index === currentStep;
+              return (
+                <li key={step.status} className="relative text-center">
                   <span
                     className={cn(
-                      "flex justify-center items-center mx-auto rounded-full ring-4 w-8 h-8 font-black text-xs",
+                      "mx-auto flex h-8 w-8 items-center justify-center rounded-full text-xs font-black ring-4 transition-all duration-300",
                       active
-                        ? "bg-brand-700 text-white ring-brand-100"
+                        ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white ring-brand-100 shadow-md shadow-brand-700/20"
                         : "bg-stone-100 text-stone-400 ring-white",
+                      isCurrent && "scale-110",
                     )}
                   >
                     {index + 1}
                   </span>
-                </div>
-                <p
-                  className={cn(
-                    "mt-2 font-bold text-[11px]",
-                    active ? "text-stone-800" : "text-stone-400",
-                  )}
-                >
-                  {step.label}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
+                  <p
+                    className={cn(
+                      "mt-2.5 text-[11px] font-bold transition-colors",
+                      active ? "text-stone-800" : "text-stone-400",
+                    )}
+                  >
+                    {step.label}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       )}
 
-      <div className="items-start gap-6 grid lg:grid-cols-[1fr_340px] mt-8">
-        <section className="bg-white p-6 border border-stone-200/80 rounded-3xl">
-          <h2 className="font-black text-stone-900 text-base">اقلام سفارش</h2>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[520px] text-sm text-right">
+      <div className="items-start gap-6 grid lg:grid-cols-[1fr_340px] mt-6">
+        <section className="overflow-hidden rounded-3xl border border-stone-200/70 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_16px_40px_-16px_rgba(28,25,23,0.10)]">
+          <div className="flex items-center gap-2.5 border-b border-stone-100 px-6 py-5">
+            <span className="h-5 w-1 rounded-full bg-gradient-to-b from-brand-400 to-brand-600" />
+            <h2 className="text-base font-black text-stone-900">اقلام سفارش</h2>
+            <span className="mr-auto rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-bold text-stone-500">
+              {data.items.length.toLocaleString("fa-IR")} قلم
+            </span>
+          </div>
+            <div className="overflow-x-auto px-2">
+            <table className="w-full text-right text-sm">
               <thead>
-                <tr className="border-stone-200 border-b text-[11px] text-stone-500">
-                  <th className="py-3 font-semibold">محصول</th>
-                  <th className="py-3 font-semibold">قیمت واحد</th>
-                  <th className="py-3 font-semibold">تعداد</th>
-                  <th className="py-3 font-semibold">جمع</th>
+                <tr className="text-[11px] text-stone-500">
+                  <th className="px-4 py-3 font-semibold">محصول</th>
+                  <th className="px-4 py-3 font-semibold">قیمت واحد</th>
+                  <th className="px-4 py-3 font-semibold">تعداد</th>
+                  <th className="px-4 py-3 font-semibold">جمع</th>
                 </tr>
               </thead>
               <tbody>
                 {data.items.map((item) => (
-                  <tr key={item.id} className="border-stone-100 border-b last:border-none">
-                    <td className="py-3.5 font-semibold text-stone-800">
+                  <tr
+                    key={item.id}
+                    className="border-t border-stone-100 transition-colors hover:bg-stone-50/60"
+                  >
+                    <td className="px-4 py-3.5 font-semibold text-stone-800">
                       {item.productNameSnapshot}
                     </td>
-                    <td className="py-3.5 text-stone-600">
+                    <td className="px-4 py-3.5 text-stone-600">
                       {formatPrice(item.unitPrice)}
                     </td>
-                    <td className="py-3.5 text-stone-600">
-                      {formatNumber(item.quantity)}
+                    <td className="px-4 py-3.5 text-stone-600">
+                      {item.quantity.toLocaleString("fa-IR")}
                     </td>
-                    <td className="py-3.5 font-bold text-stone-900">
+                    <td className="px-4 py-3.5 font-bold text-stone-900">
                       {formatPrice(item.totalPrice)}
                     </td>
                   </tr>
@@ -169,30 +191,35 @@ function OrderDetailContent() {
           </div>
         </section>
 
-        <aside className="bg-white p-6 border border-stone-200/80 rounded-3xl">
-          <h2 className="font-black text-stone-900 text-base">خلاصه پرداخت</h2>
-          <dl className="space-y-3 mt-4 text-sm">
-            <div className="flex justify-between items-center">
-              <dt className="text-stone-500">جمع کالاها</dt>
-              <dd className="font-bold text-stone-800">
-                {formatPrice(data.totalAmount)}
-              </dd>
-            </div>
-            <div className="flex justify-between items-center">
-              <dt className="text-stone-500">هزینه ارسال</dt>
-              <dd className="font-semibold text-emerald-300">رایگان</dd>
-            </div>
-            <div className="flex justify-between items-center pt-4 border-stone-200 border-t border-dashed">
-              <dt className="font-bold text-stone-700">مبلغ کل</dt>
-              <dd className="font-black text-brand-800 text-lg">
-                {formatPrice(data.totalAmount)}
-              </dd>
-            </div>
-          </dl>
+        <aside className="overflow-hidden rounded-3xl border border-stone-200/70 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04),0_16px_40px_-16px_rgba(28,25,23,0.10)]">
+          <div className="flex items-center gap-2.5 border-b border-stone-100 px-6 py-5">
+            <span className="h-5 w-1 rounded-full bg-gradient-to-b from-brand-400 to-brand-600" />
+            <h2 className="text-base font-black text-stone-900">خلاصه پرداخت</h2>
+          </div>
+          <div className="p-6">
+            <dl className="space-y-3 text-sm">
+              <div className="flex items-center justify-between">
+                <dt className="text-stone-500">جمع کالاها</dt>
+                <dd className="font-bold text-stone-800">
+                  {formatPrice(data.totalAmount)}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between">
+                <dt className="text-stone-500">هزینه ارسال</dt>
+                <dd className="font-semibold text-emerald-600">رایگان</dd>
+              </div>
+              <div className="flex items-center justify-between rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100/50 px-4 py-3.5 ring-1 ring-inset ring-brand-100">
+                <dt className="font-bold text-brand-900">مبلغ کل</dt>
+                <dd className="text-lg font-black text-brand-800">
+                  {formatPrice(data.totalAmount)}
+                </dd>
+              </div>
+            </dl>
 
-          <p className="bg-stone-50 mt-5 px-4 py-3 rounded-xl text-[11px] text-stone-500 leading-5">
-            در صورت نیاز به تغییر یا لغو سفارش، از طریق پشتیبانی اقدام کنید.
-          </p>
+            <p className="mt-5 rounded-xl bg-stone-50 px-4 py-3 text-[11px] leading-5 text-stone-500 ring-1 ring-inset ring-stone-100">
+              در صورت نیاز به تغییر یا لغو سفارش، از طریق پشتیبانی اقدام کنید.
+            </p>
+          </div>
         </aside>
       </div>
     </div>
