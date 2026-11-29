@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { buttonStyles } from "@/components/ui/button";
 
 export interface PageLayoutProps {
-  title: string;
+  title?: string;
   description?: string;
   breadcrumbs?: { label: string; href?: string }[];
   actionLabel?: string;
@@ -55,35 +55,39 @@ export function PageLayout({
         </nav>
       ) : null}
 
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          {eyebrow ? (
-            <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-brand-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-splash-yellow" />
-              {eyebrow}
-            </span>
-          ) : null}
-          <h1 className="font-display text-3xl leading-[1.4] text-white sm:text-4xl">
-            {title}
-          </h1>
-          {description ? (
-            <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
+      {title || description || eyebrow || (actionHref && actionLabel) ? (
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            {eyebrow ? (
+              <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-brand-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-splash-yellow" />
+                {eyebrow}
+              </span>
+            ) : null}
+            {title ? (
+              <h1 className="font-display text-3xl leading-[1.4] text-white sm:text-4xl">
+                {title}
+              </h1>
+            ) : null}
+            {description ? (
+              <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
+            ) : null}
+          </div>
+          {actionHref && actionLabel ? (
+            <Link
+              href={actionHref}
+              className={buttonStyles({
+                variant: actionVariant,
+                size: actionSize,
+                className: "group inline-flex items-center gap-1.5",
+              })}
+            >
+              {actionLabel}
+              <span className="transition group-hover:-translate-x-1">←</span>
+            </Link>
           ) : null}
         </div>
-        {actionHref && actionLabel ? (
-          <Link
-            href={actionHref}
-            className={buttonStyles({
-              variant: actionVariant,
-              size: actionSize,
-              className: "group inline-flex items-center gap-1.5",
-            })}
-          >
-            {actionLabel}
-            <span className="transition group-hover:-translate-x-1">←</span>
-          </Link>
-        ) : null}
-      </div>
+      ) : null}
 
       {children}
     </div>

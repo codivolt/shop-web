@@ -3,6 +3,7 @@ import "server-only";
 import type {
   Brand,
   Category,
+  CategoryAttribute,
   Paginated,
   Product,
   ProductAttributeValue,
@@ -18,6 +19,7 @@ export interface ProductListParams {
   brandId?: string;
   minPrice?: number;
   maxPrice?: number;
+  attributes?: Record<string, string[]>;
 }
 
 const EMPTY_PAGE: Paginated<never> = {
@@ -32,6 +34,9 @@ export async function getProducts(
   params: ProductListParams = {},
 ): Promise<Paginated<Product>> {
   try {
+    const hasAttributes =
+      params.attributes && Object.keys(params.attributes).length > 0;
+
     return await serverFetch<Paginated<Product>>(
       `/products${buildQuery({
         page: params.page ?? 1,
@@ -41,6 +46,9 @@ export async function getProducts(
         brandId: params.brandId,
         minPrice: params.minPrice,
         maxPrice: params.maxPrice,
+        attributes: hasAttributes
+          ? JSON.stringify(params.attributes)
+          : undefined,
         isActive: true,
       })}`,
     );
@@ -104,6 +112,19 @@ export async function getCategoryBySlug(
     );
   } catch {
     return null;
+  }
+}
+
+export async function getCategoryAttributes(
+  categoryId: string,
+): Promise<CategoryAttribute[]> {
+
+  try {
+    return await serverFetch<CategoryAttribute[]>(
+      `/categories/${encodeURIComponent(categoryId)}/attributes`,
+    );
+  } catch {
+    return [];
   }
 }
 

@@ -14,7 +14,13 @@ import {
   cn,
 } from "@/components/ui";
 import { ProductGridSkeleton } from "@/components/ui/skeleton";
-import { getBrands, getCategories, getProducts } from "@/lib/api/catalog";
+import {
+  getBrands,
+  getCategories,
+  getCategoryAttributes,
+  getProducts,
+} from "@/lib/api/catalog";
+import type { CategoryAttribute } from "@/lib/types";
 import { formatNumber } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -38,6 +44,76 @@ function toNumber(value: string | undefined): number | undefined {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
 }
 
+function parseAttributes(
+  value: string | string[] | undefined,
+): Record<string, string[]> {
+  const raw = first(value);
+  if (!raw) return {};
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return {};
+    }
+
+    const result: Record<string, string[]> = {};
+    for (const [key, val] of Object.entries(parsed as Record<string, unknown>)) {
+      if (Array.isArray(val)) {
+        const values = val.filter((item): item is string => typeof item === "string");
+        if (values.length > 0) result[key] = values;
+      } else if (typeof val === "string" && val) {
+        result[key] = [val];
+      }
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+function parseOptions(options: string | null): string[] {
+  if (!options) return [];
+  try {
+    const parsed: unknown = JSON.parse(options);
+    if (Array.isArray(parsed)) {
+      return parsed.filter((item): item is string => typeof item === "string");
+    }
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+function attributeFilterValues(
+  attribute: CategoryAttribute,
+): string[] {
+  if (attribute.type === "select") return parseOptions(attribute.options);
+  if (attribute.type === "boolean") return ["true", "false"];
+  return [];
+}
+
+function ChevronIcon({ open }: { open?: boolean }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 20 20"
+      fill="none"
+      className={cn(
+        "h-4 w-4 shrink-0 transition-transform",
+        open ? "rotate-180" : "rotate-0",
+      )}
+    >
+      <path
+        d="M5 7.5 10 12.5 15 7.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function ProductsPage({
   searchParams,
 }: {
@@ -45,8 +121,6 @@ export default function ProductsPage({
 }) {
   return (
     <PageLayout
-      title="فروشگاه رولچی"
-      description="توتون دست‌چین، کاغذ و فیلتر رول و لوازم جانبی؛ با امکان جستجو، فیلتر برند و بازه قیمتی."
       breadcrumbs={[{ label: "خانه", href: "/" }, { label: "فروشگاه" }]}
     >
       <Suspense fallback={<CatalogSkeleton />}>
@@ -77,6 +151,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
   const minPrice = toNumber(first(sp.min));
   const maxPrice = toNumber(first(sp.max));
   const page = Math.max(1, Number(first(sp.page) ?? 1) || 1);
+  const selectedAttributes = parseAttributes(sp.attributes);
 
   const [categories, brands] = await Promise.all([
     getCategories(100),
@@ -90,6 +165,10 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     ? brands.find((item) => item.slug === brandSlug)
     : undefined;
 
+  const categoryAttributes = category
+    ? await getCategoryAttributes(category.id)
+    : [];
+
   const products = await getProducts({
     page,
     limit: PAGE_SIZE,
@@ -98,9 +177,15 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     brandId: brand?.id,
     minPrice,
     maxPrice,
+    attributes: selectedAttributes,
   });
 
-  const buildHref = (overrides: Record<string, string | number | undefined>) => {
+  const buildHref = (
+    overrides: Record<
+      string,
+      string | number | Record<string, string[]> | undefined
+    >,
+  ) => {
     const params = new URLSearchParams();
 
     if (search) params.set("q", search);
@@ -110,7 +195,18 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     if (maxPrice) params.set("max", String(maxPrice));
     if (page > 1) params.set("page", String(page));
 
+    const attrs =
+      "attributes" in overrides
+        ? (overrides.attributes as Record<string, string[]> | undefined)
+        : selectedAttributes;
+    if (attrs && Object.keys(attrs).length > 0) {
+      params.set("attributes", JSON.stringify(attrs));
+    } else {
+      params.delete("attributes");
+    }
+
     for (const [key, value] of Object.entries(overrides)) {
+      if (key === "attributes") continue;
       if (value === undefined) params.delete(key);
       else params.set(key, String(value));
     }
@@ -119,8 +215,31 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     return query ? `/products?${query}` : "/products";
   };
 
+  const toggleAttribute = (attributeId: string, value: string) => {
+    const current = selectedAttributes[attributeId] ?? [];
+    const nextValues = current.includes(value)
+      ? current.filter((item) => item !== value)
+      : [...current, value];
+
+    const next = { ...selectedAttributes };
+    if (nextValues.length > 0) next[attributeId] = nextValues;
+    else delete next[attributeId];
+
+    return buildHref({
+      attributes: Object.keys(next).length > 0 ? next : undefined,
+      page: undefined,
+    });
+  };
+
   const title = category?.name ?? brand?.name ?? (search ? `نتیجه جستجوی «${search}»` : "همه محصولات");
-  const hasFilters = Boolean(search || categorySlug || brandSlug || minPrice || maxPrice);
+  const hasFilters = Boolean(
+    search ||
+      categorySlug ||
+      brandSlug ||
+      minPrice ||
+      maxPrice ||
+      Object.keys(selectedAttributes).length > 0,
+  );
 
   const filterPanel = (
     <SectionCard title="فیلترها" className="space-y-5">
@@ -129,7 +248,11 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
           <h2 className="text-sm font-black text-stone-800">دسته‌بندی</h2>
           {categorySlug ? (
             <Link
-              href={buildHref({ category: undefined, page: undefined })}
+              href={buildHref({
+                category: undefined,
+                attributes: undefined,
+                page: undefined,
+              })}
               className="text-[11px] font-semibold text-brand-700 hover:underline"
             >
               حذف
@@ -139,32 +262,87 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
         <ul className="mt-4 space-y-1">
           <li>
             <Link
-              href={buildHref({ category: undefined, page: undefined })}
+              href={buildHref({
+                category: undefined,
+                attributes: undefined,
+                page: undefined,
+              })}
               className={cn(
-                "block rounded-lg px-3 py-2 text-xs font-semibold transition",
+                "flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition",
                 !categorySlug
-                  ? "bg-brand-50 text-brand-800"
+                  ? "bg-gradient-to-l from-brand-300/40 via-brand-300/20 to-brand-300/5 text-brand-700"
                   : "text-stone-600 hover:bg-stone-50",
               )}
             >
-              همه دسته‌ها
+              <span>همه دسته‌ها</span>
+              {!categorySlug ? <ChevronIcon open /> : null}
             </Link>
           </li>
-          {categories.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={buildHref({ category: item.slug, page: undefined })}
-                className={cn(
-                  "block rounded-lg px-3 py-2 text-xs font-semibold transition",
-                  categorySlug === item.slug
-                    ? "bg-brand-50 text-brand-800"
-                    : "text-stone-600 hover:bg-stone-50",
-                )}
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
+          {categories.map((item) => {
+            const isActive = categorySlug === item.slug;
+            const hasAttributes =
+              isActive && categoryAttributes.length > 0;
+            return (
+              <li key={item.id}>
+                <Link
+                  href={buildHref({
+                    category: item.slug,
+                    attributes: undefined,
+                    page: undefined,
+                  })}
+                  className={cn(
+                    "flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition",
+                    isActive
+                      ? "bg-gradient-to-l from-brand-300/40 via-brand-300/20 to-brand-300/5 text-brand-700"
+                      : "text-stone-600 hover:bg-stone-50",
+                  )}
+                >
+                  <span>{item.name}</span>
+                  {hasAttributes ? <ChevronIcon open /> : null}
+                </Link>
+                {hasAttributes ? (
+                  <div className="mt-2 mr-3 space-y-3.5 rounded-xl border border-white/10 bg-gradient-to-br from-brand-200/55 via-brand-100/40 to-brand-50/30 p-4 shadow-lg shadow-brand-900/20">
+                    {categoryAttributes.map((attribute) => {
+                      const values = attributeFilterValues(attribute);
+                      if (values.length === 0) return null;
+                      const selected = selectedAttributes[attribute.id] ?? [];
+                      return (
+                        <div key={attribute.id}>
+                          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-brand-300/80">
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+                            {attribute.name}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {values.map((value) => {
+                              const isSelected = selected.includes(value);
+                              return (
+                                <Link
+                                  key={value}
+                                  href={toggleAttribute(attribute.id, value)}
+                                  className={cn(
+                                    "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition",
+                                    isSelected
+                                      ? "border-transparent bg-gradient-to-br from-brand-400 to-brand-500 text-white shadow-sm shadow-black/20"
+                                      : "border-white/10 bg-white/5 text-brand-300/80 hover:border-white/20 hover:bg-white/10 hover:text-white",
+                                  )}
+                                >
+                                  {attribute.type === "boolean"
+                                    ? value === "true"
+                                      ? "بله"
+                                      : "خیر"
+                                    : value}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       </div>
 
@@ -206,6 +384,13 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
           {search ? <input type="hidden" name="q" value={search} /> : null}
           {categorySlug ? <input type="hidden" name="category" value={categorySlug} /> : null}
           {brandSlug ? <input type="hidden" name="brand" value={brandSlug} /> : null}
+          {Object.keys(selectedAttributes).length > 0 ? (
+            <input
+              type="hidden"
+              name="attributes"
+              value={JSON.stringify(selectedAttributes)}
+            />
+          ) : null}
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label htmlFor="min" className="mb-1 block text-[11px] text-stone-500">

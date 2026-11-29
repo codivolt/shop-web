@@ -47,6 +47,18 @@ export interface Category {
   children?: CategoryRef[];
 }
 
+export type CategoryAttributeType = "text" | "number" | "select" | "boolean";
+
+export interface CategoryAttribute {
+  id: string;
+  categoryId: string;
+  name: string;
+  type: CategoryAttributeType;
+  options: string | null;
+  isRequired: boolean;
+  sortOrder: number;
+}
+
 export interface Brand {
   id: string;
   name: string;
