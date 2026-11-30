@@ -556,3 +556,57 @@
     opacity: 0;
   }
 }
+
+@layer components {
+  .article-content > * + * {
+    margin-top: 1rem;
+  }
+
+  .article-content p,
+  .article-content div {
+    white-space: pre-wrap;
+  }
+
+  .article-content h1,
+  .article-content h2,
+  .article-content h3,
+  .article-content h4 {
+    font-weight: 800;
+    line-height: 1.9;
+    color: var(--color-stone-900);
+  }
+
+  .article-content ul,
+  .article-content ol {
+    padding-inline-start: 1.5rem;
+    list-style: revert;
+    margin: 0.5rem 0;
+  }
+
+  .article-content ul {
+    list-style-type: disc;
+  }
+
+  .article-content ol {
+    list-style-type: decimal;
+  }
+
+  .article-content li {
+    margin: 0.25rem 0;
+  }
+
+  .article-content li p {
+    margin: 0;
+  }
+
+  .article-content a {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+  }
+
+  .article-content blockquote {
+    border-inline-start: 3px solid var(--color-brand-500);
+    padding-inline-start: 0.75rem;
+    color: var(--color-stone-500);
+  }
+}

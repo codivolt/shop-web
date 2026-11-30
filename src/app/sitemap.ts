@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getCategories, getProducts } from "@/lib/api/catalog";
+import { getArticles } from "@/lib/api/articles";
 import { SITE } from "@/lib/site";
 
 async function fetchAllProducts() {
@@ -17,9 +18,10 @@ async function fetchAllProducts() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories] = await Promise.all([
+  const [products, categories, articles] = await Promise.all([
     fetchAllProducts(),
     getCategories(100),
+    getArticles({ limit: 100 }),
   ]);
 
   const now = new Date();
@@ -38,6 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    {
+      url: `${SITE.url}/blog`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
@@ -54,5 +62,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  const articleRoutes: MetadataRoute.Sitemap = articles.data.map((article) => ({
+    url: `${SITE.url}/blog/${article.slug}`,
+    lastModified: new Date(article.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...productRoutes,
+    ...articleRoutes,
+  ];
 }

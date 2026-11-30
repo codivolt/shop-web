@@ -110,6 +110,23 @@ export interface ProductAttributeValue {
   };
 }
 
+export interface Article {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string;
+  coverImage: string | null;
+  authorName: string | null;
+  status: "draft" | "published";
+  publishedAt: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  viewCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Paginated<T> {
   data: T[];
   total: number;
