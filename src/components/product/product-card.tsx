@@ -1,8 +1,10 @@
 import Link from "next/link";
 
+import { CompareButton } from "@/components/product/compare-button";
 import { ProductImage } from "@/components/product/product-image";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber, formatPrice } from "@/lib/format";
+import { toCompareItem } from "@/lib/compare";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -57,21 +59,24 @@ export function ProductCard({ product }: { product: Product }) {
               {formatPrice(product.price)}
             </p>
           </div>
-          <Link
-            href={`/products/${product.slug}`}
-            aria-label={`مشاهده ${product.name}`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-stone-400 transition hover:bg-brand-500 hover:text-ink-950"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path
-                d="M15 6l-6 6 6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+          <div className="flex items-center gap-1.5">
+            <CompareButton product={toCompareItem(product)} />
+            <Link
+              href={`/products/${product.slug}`}
+              aria-label={`مشاهده ${product.name}`}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-stone-400 transition hover:bg-brand-500 hover:text-ink-950"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </article>

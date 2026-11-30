@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { BrandStrip } from "@/components/layout/brand-strip";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { CompareBar } from "@/components/product/compare-bar";
 
 export default function ShopLayout({ children }: { children: ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
       <BrandStrip />
       <main className="flex-1">{children}</main>
       <Footer />
+      <CompareBar />
     </div>
   );
 }

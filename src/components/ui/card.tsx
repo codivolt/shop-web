@@ -6,8 +6,10 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { ProductImage } from "@/components/product/product-image";
 import { FavoriteButton } from "@/components/product/favorite-button";
+import { CompareButton } from "@/components/product/compare-button";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber, formatPrice } from "@/lib/format";
+import { toCompareItem } from "@/lib/compare";
 import type { Product } from "@/lib/types";
 
 export type CardVariant =
@@ -139,11 +141,14 @@ export function ProductCardComponent({ product, variant = "default", className }
             <span className="text-[11px] text-stone-400">قیمت</span>
             <p className="text-base font-black text-stone-900">{formatPrice(product.price)}</p>
           </div>
-          <Link href={`/products/${product.slug}`} aria-label={`مشاهده ${product.name}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-stone-400 transition hover:bg-brand-500 hover:text-ink-950">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
+          <div className="flex items-center gap-1.5">
+            <CompareButton product={toCompareItem(product)} />
+            <Link href={`/products/${product.slug}`} aria-label={`مشاهده ${product.name}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-stone-400 transition hover:bg-brand-500 hover:text-ink-950">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </article>
