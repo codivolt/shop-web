@@ -19,11 +19,14 @@ const ORBIT_RING =
  */
 export function CategoriesCarousel({ categories }: { categories: Category[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const rafRef = useRef<number | null>(null);
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
   const [active, setActive] = useState(0);
 
-  const step = useCallback((direction: 1 | -1) => {
+  const step = useCallback((direction: 1 | -1, smooth = true) => {
     const el = trackRef.current;
     if (!el) return;
 
@@ -34,24 +37,42 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
     const first = el.firstElementChild as HTMLElement | null;
     const amount = (first?.offsetWidth ?? 160) + 20;
     const pos = Math.abs(el.scrollLeft);
+    const behavior = smooth ? "smooth" : "auto";
 
     if (direction === 1 && pos >= max - 12) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
+      el.scrollTo({ left: 0, behavior });
       return;
     }
     if (direction === -1 && pos <= 12) {
-      el.scrollTo({ left: rtl ? -max : max, behavior: "smooth" });
+      el.scrollTo({ left: rtl ? -max : max, behavior });
       return;
     }
 
-    el.scrollBy({ left: rtl ? -direction * amount : direction * amount, behavior: "smooth" });
+    el.scrollBy({ left: rtl ? -direction * amount : direction * amount, behavior });
   }, []);
 
   useEffect(() => {
-    if (paused || categories.length < 2) return;
-    const timer = window.setInterval(() => step(1), AUTOPLAY_MS);
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const update = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+
+  useEffect(() => {
+    if (paused || !visible || !pageVisible || categories.length < 2) return;
+    const timer = window.setInterval(() => step(1, false), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [paused, step, categories.length]);
+  }, [paused, visible, pageVisible, step, categories.length]);
 
   const syncActive = useCallback(() => {
     if (rafRef.current !== null) return;
@@ -87,6 +108,7 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
 
   return (
     <section
+      ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="دسته‌بندی‌های رولچی"
       className="container-page relative mt-8 sm:mt-10"
@@ -142,7 +164,7 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
         <div
           ref={trackRef}
           onScroll={syncActive}
-          className="mt-7 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mt-7 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {categories.map((category, index) => (
             <Link
@@ -159,7 +181,7 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
                     active === index && "ring-orbit",
                   )}
                 />
-                <span className="absolute inset-[3px] block overflow-hidden rounded-full bg-ink-950/80 backdrop-blur">
+                <span className="absolute inset-[3px] block overflow-hidden rounded-full bg-ink-950/80">
                   {category.imageUrl ? (
                     <ProductImage
                       src={category.imageUrl}
@@ -182,7 +204,7 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
 
                 <span
                   className={cn(
-                    "absolute end-0 top-0 grid h-8 w-8 place-items-center rounded-full text-[10px] font-black ring-1 ring-inset backdrop-blur",
+                    "absolute end-0 top-0 grid h-8 w-8 place-items-center rounded-full text-[10px] font-black ring-1 ring-inset",
                     SPLASH_TONES[index % SPLASH_TONES.length],
                   )}
                 >
