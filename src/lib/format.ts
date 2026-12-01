@@ -51,6 +51,8 @@ export function normalizeImage(url: string | null | undefined): string | null {
 export function absoluteImage(url: string | null | undefined): string | null {
   const normalized = normalizeImage(url);
   if (!normalized) return null;
+  // تصاویر داخل public خودِ سایت با مسیر نسبی می‌مانند
+  if (normalized.startsWith("/images/")) return normalized;
   if (normalized.startsWith("/")) {
     return `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000"}${normalized}`;
   }

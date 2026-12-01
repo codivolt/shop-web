@@ -3,7 +3,7 @@ import { HOME_FEATURES } from "@/lib/home-content";
 export function FeaturesStrip() {
   return (
     <div className="z-10 relative -mt-6 container-page">
-      <div className="gap-4 grid sm:grid-cols-2 lg:grid-cols-4 bg-ink-800 shadow-black/50 shadow-xl p-4 border border-white/10 rounded-3xl">
+      <div className="glass-panel gap-4 grid sm:grid-cols-2 lg:grid-cols-4 p-4 rounded-3xl">
         {HOME_FEATURES.map((feature) => (
           <div key={feature.title} className="flex items-start gap-3 hover:bg-white/5 p-3 rounded-2xl transition">
             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${feature.tone}`}>
