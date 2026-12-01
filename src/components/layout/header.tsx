@@ -45,7 +45,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="border-b border-white/10 bg-ink-950/45 backdrop-blur-2xl">
+      <div className="border-b border-white/10 bg-ink-950/85 backdrop-blur-md">
         <div className="container-page flex h-16 items-center gap-2 sm:gap-4">
           <Link href="/" aria-label={SITE.name} className="group flex shrink-0 items-center gap-2.5">
             <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/20">

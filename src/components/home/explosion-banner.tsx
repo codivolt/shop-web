@@ -16,7 +16,7 @@ export function ExplosionBanner() {
           width={1392}
           height={752}
           sizes="100vw"
-          className="h-72 w-full object-cover mix-blend-screen sm:h-96"
+          className="h-72 w-full object-cover sm:h-96"
         />
         <span
           aria-hidden

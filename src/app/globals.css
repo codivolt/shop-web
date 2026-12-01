@@ -455,11 +455,11 @@
   }
 
   .slider-orbit {
-    animation: slider-orbit 22s linear infinite;
+    animation: none;
   }
 
   .slider-float {
-    animation: slider-float 9s ease-in-out infinite;
+    animation: none;
   }
 
   .slider-progress {
@@ -468,11 +468,11 @@
   }
 
   .brand-strip-orbit {
-    animation: slider-orbit 26s linear infinite;
+    animation: none;
   }
 
   .slider-orbit-reverse {
-    animation: slider-orbit 34s linear infinite reverse;
+    animation: none;
   }
 
   .slider-sheen {
@@ -821,7 +821,7 @@
   }
 
   .ring-orbit {
-    animation: orbit-spin 14s linear infinite;
+    animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

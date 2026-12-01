@@ -19,6 +19,7 @@ const ORBIT_RING =
  */
 export function CategoriesCarousel({ categories }: { categories: Category[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [active, setActive] = useState(0);
 
@@ -53,23 +54,34 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
   }, [paused, step, categories.length]);
 
   const syncActive = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const center = el.getBoundingClientRect().left + el.clientWidth / 2;
-    let best = 0;
-    let bestDistance = Number.POSITIVE_INFINITY;
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      const el = trackRef.current;
+      if (!el) return;
+      const center = el.getBoundingClientRect().left + el.clientWidth / 2;
+      let best = 0;
+      let bestDistance = Number.POSITIVE_INFINITY;
 
-    Array.from(el.children).forEach((child, index) => {
-      const rect = (child as HTMLElement).getBoundingClientRect();
-      const distance = Math.abs(rect.left + rect.width / 2 - center);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = index;
-      }
+      Array.from(el.children).forEach((child, index) => {
+        const rect = (child as HTMLElement).getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = index;
+        }
+      });
+
+      setActive(best);
     });
-
-    setActive(best);
   }, []);
+
+  useEffect(
+    () => () => {
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    },
+    [],
+  );
 
   if (categories.length === 0) return null;
 
