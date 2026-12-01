@@ -7,7 +7,7 @@ export function BrandsSection({ brands }: { brands: Brand[] }) {
 
   return (
     <section className="mt-10 container-page">
-      <div className="flex flex-wrap items-center gap-3 bg-ink-800 p-6 border border-white/10 rounded-3xl">
+      <div className="glass-panel flex flex-wrap items-center gap-3 p-6 rounded-3xl">
         <span className="me-2 font-bold text-stone-500 text-xs">برندهای موجود در رولچی:</span>
         {brands.map((brand) => (
           <Link

@@ -20,7 +20,7 @@ export function HeroSection({
   related,
 }: HeroSectionProps) {
   return (
-    <section className="relative bg-ink-950 overflow-hidden text-white">
+    <section className="relative overflow-hidden text-white">
       <div className="absolute inset-0 hero-grid opacity-40" />
       <div className="absolute inset-0 splash-field" />
       <div className="bottom-0 absolute inset-x-0 bg-gradient-to-l from-transparent via-white/15 to-transparent h-px" />
@@ -84,7 +84,7 @@ export function HeroSection({
 
         <div className="relative mx-auto w-full lg:max-w-none max-w-md">
           <div className="absolute inset-0 bg-white/5 border border-white/10 rounded-[2rem] -rotate-3" />
-          <div className="relative bg-ink-900/85 shadow-2xl shadow-black/60 backdrop-blur p-5 border border-white/10 rounded-[2rem] overflow-hidden">
+          <div className="glass-strong relative p-5 rounded-[2rem] overflow-hidden">
             <div className="flex justify-between items-center gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex justify-center items-center rounded-full ring-1 ring-white/15 w-10 h-10 overflow-hidden">

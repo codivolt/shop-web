@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
   const lowStock = product.stock > 0 && product.stock <= 5;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-sm shadow-black/40 transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/60">
+    <article className="glass-panel glass-sheen group relative flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-brand-400/40">
       <Link
         href={`/products/${product.slug}`}
         className="relative block aspect-square overflow-hidden bg-ink-900"

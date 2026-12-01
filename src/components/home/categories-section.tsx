@@ -22,7 +22,7 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
           <Link
             key={category.id}
             href={`/products?category=${category.slug}`}
-            className="group relative flex flex-col rounded-2xl border border-white/10 hover:border-brand-400/40 p-5 overflow-hidden transition hover:-translate-y-0.5 hover:shadow-black/10 hover:shadow-lg"
+            className="glass-panel glass-sheen group relative flex flex-col rounded-2xl p-5 overflow-hidden transition hover:-translate-y-0.5 hover:border-brand-400/40"
           >
             <div className="relative h-20 w-full shrink-0 overflow-hidden rounded-xl bg-white/5 mb-3">
               {category.imageUrl ? (

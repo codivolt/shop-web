@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
 import { BrandsSection } from "@/components/home/brands-section";
+import { CategoriesCarousel } from "@/components/home/categories-carousel";
 import { CategoriesSection } from "@/components/home/categories-section";
+import { ExplosionBanner } from "@/components/home/explosion-banner";
 import { FeaturesStrip } from "@/components/home/features-strip";
 import { HeroSection } from "@/components/home/hero-section";
 import { JoinSection } from "@/components/home/join-section";
 import { NewArrivalsSection } from "@/components/home/new-arrivals-section";
+import { StreetShowcase } from "@/components/home/street-showcase";
 import { WhySection } from "@/components/home/why-section";
-import { SplashSlider } from "@/components/home/splash-slider";
 import { getBrands, getCategories, getProducts } from "@/lib/api/catalog";
 import { SITE } from "@/lib/site";
 
@@ -62,6 +64,12 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      <CategoriesCarousel categories={categories} />
+
+      <StreetShowcase />
+
+      <ExplosionBanner />
+
       <HeroSection
         productCount={products.total}
         categoryCount={categories.length}
@@ -70,8 +78,6 @@ export default async function HomePage() {
       />
 
       <FeaturesStrip />
-
-      <SplashSlider />
 
       <CategoriesSection categories={categories} />
 
