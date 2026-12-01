@@ -5,15 +5,14 @@ import { Suspense } from "react";
 export const revalidate = 60;
 
 import {
-  ProductGrid,
   EmptyState,
-  Pagination,
   PageLayout,
   SectionCard,
   buttonStyles,
   cn,
 } from "@/components/ui";
 import { ProductGridSkeleton } from "@/components/ui/skeleton";
+import { ProductList } from "@/components/product/product-list";
 import {
   getBrands,
   getCategories,
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 8;
 
 function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -133,9 +132,9 @@ export default function ProductsPage({
 function CatalogSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="h-9 w-56 animate-pulse rounded-xl bg-stone-200" />
+      <div className="h-9 w-56 animate-pulse rounded-xl bg-ink-900/70" />
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="hidden h-80 animate-pulse rounded-2xl bg-stone-200/70 lg:block" />
+        <div className="hidden h-80 animate-pulse rounded-2xl bg-ink-900/60 lg:block" />
         <ProductGridSkeleton count={8} />
       </div>
     </div>
@@ -240,6 +239,26 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
       maxPrice ||
       Object.keys(selectedAttributes).length > 0,
   );
+
+  const pageParams = new URLSearchParams();
+  if (search) pageParams.set("q", search);
+  if (categorySlug) pageParams.set("category", categorySlug);
+  if (brandSlug) pageParams.set("brand", brandSlug);
+  if (minPrice) pageParams.set("min", String(minPrice));
+  if (maxPrice) pageParams.set("max", String(maxPrice));
+  if (Object.keys(selectedAttributes).length > 0) {
+    pageParams.set("attributes", JSON.stringify(selectedAttributes));
+  }
+  const pageQueryBase = pageParams.toString();
+
+  const productFilters = {
+    search,
+    categoryId: category?.id,
+    brandId: brand?.id,
+    minPrice,
+    maxPrice,
+    attributes: selectedAttributes,
+  };
 
   const filterPanel = (
     <SectionCard title="فیلترها" className="space-y-5">
@@ -458,8 +477,8 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-        <div className="hidden lg:block">
-          <div className="sticky top-20">{filterPanel}</div>
+        <div className="hidden lg:block lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:pe-1">
+          {filterPanel}
         </div>
 
         <div>
@@ -471,17 +490,13 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
           </details>
 
           {products.data.length > 0 ? (
-            <>
-              <ProductGrid products={products.data} />
-              <Pagination
-                page={products.page}
-                totalPages={products.totalPages}
-                makeHref={(nextPage) =>
-                  buildHref({ page: nextPage > 1 ? nextPage : undefined })
-                }
-                className="mt-6"
-              />
-            </>
+            <ProductList
+              key={`${pageQueryBase}-${page}`}
+              initialData={products}
+              filters={productFilters}
+              pageSize={PAGE_SIZE}
+              pageQueryBase={pageQueryBase}
+            />
           ) : (
             <EmptyState
               title="محصولی پیدا نشد"
