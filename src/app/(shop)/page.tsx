@@ -64,7 +64,8 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <CategoriesCarousel categories={categories} />
+      <div className="home-sections">
+        <CategoriesCarousel categories={categories} />
 
       <StreetShowcase />
 
@@ -87,7 +88,8 @@ export default async function HomePage() {
 
       <BrandsSection brands={brands} />
 
-      <JoinSection />
+        <JoinSection />
+      </div>
     </>
   );
 }
