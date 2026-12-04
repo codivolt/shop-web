@@ -12,6 +12,7 @@ import { saveRecentSearch } from "@/lib/recent-searches";
 import { SITE } from "@/lib/site";
 import { CartLink } from "./header/cart-link";
 import { NAV_LINKS } from "./header/nav-links";
+import { openQuickMenu } from "./quick-menu";
 import { SearchAutocomplete } from "./header/search-autocomplete";
 import { UserMenu } from "./header/user-menu";
 
@@ -132,6 +133,18 @@ export function Header() {
             )}
 
             <CartLink />
+
+            <button
+              type="button"
+              onClick={openQuickMenu}
+              aria-label="منوی دسترسی سریع"
+              aria-haspopup="dialog"
+              className="flex h-10 w-10 flex-col items-center justify-center gap-[3px] rounded-xl border border-white/10 bg-white/5 text-stone-500 transition hover:border-brand-400/60 hover:bg-white/10 hover:text-white"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid-magenta" />
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid-yellow" />
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid-cyan" />
+            </button>
           </div>
         </div>
       </div>

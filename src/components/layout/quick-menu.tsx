@@ -58,6 +58,13 @@ function Group({
   );
 }
 
+const OPEN_EVENT = "rollchi:quick-menu:open";
+
+/** Opens the quick menu from anywhere in the page (the header button uses it). */
+export function openQuickMenu() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
 export function QuickMenu({
   categories,
   brands,
@@ -77,6 +84,12 @@ export function QuickMenu({
   }, [open]);
 
   useEffect(() => {
+    const openMenu = () => setOpen(true);
+    window.addEventListener(OPEN_EVENT, openMenu);
+    return () => window.removeEventListener(OPEN_EVENT, openMenu);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
@@ -87,19 +100,7 @@ export function QuickMenu({
 
   return (
     <>
-      {/* دکمه‌ی سه‌نقطه در لبه‌ی راست */}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="منوی دسترسی سریع"
-        aria-expanded={open}
-        className="glass-strong fixed right-2 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full px-2 py-3 text-white shadow-2xl shadow-black/50 transition hover:bg-white/20 active:scale-95"
-      >
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid-magenta" />
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid-yellow" />
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid-cyan" />
-      </button>
-
+      {/* دکمه‌ی بازکننده در هدر است؛ این‌جا فقط پنل و پرده‌ی پشت آن رندر می‌شود */}
       <div
         aria-hidden
         onClick={() => setOpen(false)}
