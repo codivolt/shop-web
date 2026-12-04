@@ -1,5 +1,5 @@
 export { Button, buttonStyles, type ButtonProps } from "./button";
-export { Badge, type BadgeTone, type BadgeProps } from "./badge";
+export { Badge, StatusBadge, type BadgeTone, type BadgeProps, type StatusBadgeProps } from "./badge";
 export { Modal } from "./modal";
 export { ModalSheet } from "./modal-sheet";
 export { ModalHeader } from "./modal-header";

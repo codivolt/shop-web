@@ -45,6 +45,7 @@ export function useCreateOrder() {
       addressId: string;
       deliveryMethodId?: string;
       paymentMethod?: string;
+      discountCode?: string;
       items: { productId: string; quantity: number }[];
     }) => {
       const { data } = await http.post<Order>("/orders", input);

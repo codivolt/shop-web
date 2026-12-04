@@ -14,16 +14,10 @@ import {
   ORDER_STATUS_META,
   PAYMENT_STATUS_META,
   formatDateTime,
+  formatNumber,
   formatPrice,
 } from "@/lib/format";
-import type { OrderStatus } from "@/lib/types";
-
-const PROGRESS_STEPS: { status: OrderStatus; label: string }[] = [
-  { status: "pending", label: "ثبت شد" },
-  { status: "processing", label: "پردازش" },
-  { status: "shipped", label: "ارسال" },
-  { status: "delivered", label: "تحویل" },
-];
+import { ORDER_PROGRESS_STEPS } from "@/lib/order-status";
 
 export function OrderDetailView() {
   return (
@@ -68,7 +62,7 @@ function OrderDetailContent() {
   const data = order.data;
   const status = ORDER_STATUS_META[data.status];
   const payment = PAYMENT_STATUS_META[data.paymentStatus];
-  const currentStep = PROGRESS_STEPS.findIndex((step) => step.status === data.status);
+  const currentStep = ORDER_PROGRESS_STEPS.findIndex((step) => step.status === data.status);
 
   return (
     <div className="py-10 container-page">
@@ -113,10 +107,10 @@ function OrderDetailContent() {
               aria-hidden
               className="absolute top-4 right-[12.5%] h-0.5 -translate-y-1/2 rounded-full bg-gradient-to-l from-brand-400 to-brand-600 transition-all duration-500"
               style={{
-                width: `${(Math.max(currentStep, 0) / (PROGRESS_STEPS.length - 1)) * 75}%`,
+                width: `${(Math.max(currentStep, 0) / (ORDER_PROGRESS_STEPS.length - 1)) * 75}%`,
               }}
             />
-            {PROGRESS_STEPS.map((step, index) => {
+            {ORDER_PROGRESS_STEPS.map((step, index) => {
               const active = index <= currentStep;
               const isCurrent = index === currentStep;
               return (
@@ -153,7 +147,7 @@ function OrderDetailContent() {
             <span className="h-5 w-1 rounded-full bg-gradient-to-b from-brand-400 to-brand-600" />
             <h2 className="text-base font-black text-stone-900">اقلام سفارش</h2>
             <span className="mr-auto rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-bold text-stone-500">
-              {data.items.length.toLocaleString("fa-IR")} قلم
+              {formatNumber(data.items.length)} قلم
             </span>
           </div>
             <div className="overflow-x-auto px-2">
@@ -179,7 +173,7 @@ function OrderDetailContent() {
                       {formatPrice(item.unitPrice)}
                     </td>
                     <td className="px-4 py-3.5 text-stone-600">
-                      {item.quantity.toLocaleString("fa-IR")}
+                      {formatNumber(item.quantity)}
                     </td>
                     <td className="px-4 py-3.5 font-bold text-stone-900">
                       {formatPrice(item.totalPrice)}

@@ -16,22 +16,14 @@ import {
   formatNumber,
   formatPrice,
 } from "@/lib/format";
-import type { Order, OrderStatus } from "@/lib/types";
-
-const ORDER_STEPS: { status: OrderStatus; label: string }[] = [
-  { status: "pending", label: "ثبت شد" },
-  { status: "processing", label: "پردازش" },
-  { status: "shipped", label: "ارسال" },
-  { status: "delivered", label: "تحویل" },
-];
-
-const ACTIVE_STATUSES: OrderStatus[] = ["pending", "processing", "shipped"];
+import { ACTIVE_ORDER_STATUSES, ORDER_PROGRESS_STEPS } from "@/lib/order-status";
+import type { Order } from "@/lib/types";
 
 export function AccountOrders() {
   const orders = useOrders(1, 10);
   const list = orders.data?.data ?? [];
   const activeOrder = list.find((order) =>
-    ACTIVE_STATUSES.includes(order.status),
+    ACTIVE_ORDER_STATUSES.includes(order.status),
   );
 
   return (
@@ -126,7 +118,7 @@ export function AccountOrders() {
 function ActiveOrderCard({ order }: { order: Order }) {
   const status = ORDER_STATUS_META[order.status];
   const payment = PAYMENT_STATUS_META[order.paymentStatus];
-  const currentStep = ORDER_STEPS.findIndex((step) => step.status === order.status);
+  const currentStep = ORDER_PROGRESS_STEPS.findIndex((step) => step.status === order.status);
   const itemCount = order.items.reduce((sum, item) => sum + item.quantity, 0);
   const names = order.items
     .map((item) => item.productNameSnapshot)
@@ -152,7 +144,7 @@ function ActiveOrderCard({ order }: { order: Order }) {
       </div>
 
       <ol className="mt-5 grid grid-cols-4 gap-1">
-        {ORDER_STEPS.map((step, index) => {
+        {ORDER_PROGRESS_STEPS.map((step, index) => {
           const active = index <= currentStep;
           return (
             <li key={step.status} className="text-center">
@@ -177,7 +169,7 @@ function ActiveOrderCard({ order }: { order: Order }) {
                 >
                   {index + 1}
                 </span>
-                {index < ORDER_STEPS.length - 1 ? (
+                {index < ORDER_PROGRESS_STEPS.length - 1 ? (
                   <span
                     className={cn(
                       "h-0.5 flex-1 rounded-full",

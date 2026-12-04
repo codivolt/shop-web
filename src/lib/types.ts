@@ -245,6 +245,8 @@ export interface Order {
   rejectionReason: string | null;
   receiptDeadline: string | null;
   receiptHistory: ReceiptHistory[];
+  discountCode?: string | null;
+  discountAmount?: number;
   totalAmount: number;
   createdAt: string;
   updatedAt: string;

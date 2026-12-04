@@ -9,6 +9,7 @@ export function QuantityStepper({
   max = 99,
   disabled,
   size = "md",
+  className,
 }: {
   value: number;
   onChange: (next: number) => void;
@@ -16,6 +17,7 @@ export function QuantityStepper({
   max?: number;
   disabled?: boolean;
   size?: "sm" | "md";
+  className?: string;
 }) {
   const buttonClass =
     "flex items-center justify-center text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 disabled:opacity-40 disabled:hover:bg-transparent";
@@ -26,6 +28,7 @@ export function QuantityStepper({
         "inline-flex items-center overflow-hidden rounded-xl border border-stone-200 bg-white",
         size === "sm" ? "h-9" : "h-11",
         disabled && "opacity-60",
+        className,
       )}
     >
       <button

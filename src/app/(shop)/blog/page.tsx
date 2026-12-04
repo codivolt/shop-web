@@ -6,6 +6,7 @@ export const revalidate = 60;
 import { EmptyState, PageLayout, Pagination, Skeleton } from "@/components/ui";
 import { ArticleCard } from "@/components/blog/article-card";
 import { getArticles } from "@/lib/api/articles";
+import { firstQueryValue } from "@/lib/search-params";
 
 export const metadata: Metadata = {
   title: "بلاگ",
@@ -24,10 +25,6 @@ export const metadata: Metadata = {
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const PAGE_SIZE = 9;
-
-function first(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
 
 export default function BlogPage({
   searchParams,
@@ -69,7 +66,7 @@ function BlogSkeleton() {
 
 async function BlogList({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const page = Math.max(1, Number(first(sp.page) ?? 1) || 1);
+  const page = Math.max(1, Number(firstQueryValue(sp.page) ?? 1) || 1);
 
   const articles = await getArticles({ page, limit: PAGE_SIZE });
 

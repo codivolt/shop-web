@@ -141,6 +141,7 @@ function CheckoutView() {
         addressId: selectedAddressId,
         deliveryMethodId: selectedDeliveryId || undefined,
         paymentMethod: selectedPaymentId,
+        discountCode: appliedDiscountCode ?? undefined,
         items: items.map((item) => ({
           productId: item.productId,
           quantity: item.quantity,

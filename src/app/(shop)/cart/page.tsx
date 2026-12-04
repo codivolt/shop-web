@@ -37,23 +37,9 @@ function CartView() {
       actionSize="sm"
     >
       {!hydrated ? (
-        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-          <div className="space-y-3">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-28 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-64 w-full rounded-3xl" />
-        </div>
+        <CartSkeleton />
       ) : cart.isLoading ? (
-        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-          <div className="space-y-3">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-28 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-64 w-full rounded-3xl" />
-        </div>
+        <CartSkeleton />
       ) : cart.isError ? (
         <EmptyState
           title="دریافت سبد خرید ممکن نشد"
@@ -132,5 +118,18 @@ function CartView() {
         </div>
       )}
     </PageLayout>
+  );
+}
+
+function CartSkeleton() {
+  return (
+    <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="space-y-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <Skeleton key={index} className="h-28 w-full rounded-2xl" />
+        ))}
+      </div>
+      <Skeleton className="h-64 w-full rounded-3xl" />
+    </div>
   );
 }

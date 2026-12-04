@@ -46,12 +46,27 @@ export function Badge({
 export interface StatusBadgeProps {
   label: string;
   className?: string;
+  size?: "sm" | "md";
 }
 
 export function StatusBadge({
   label,
   className,
+  size = "md",
 }: StatusBadgeProps) {
+  if (size === "sm") {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+          className,
+        )}
+      >
+        {label}
+      </span>
+    );
+  }
+
   return (
     <span
       className={cn(

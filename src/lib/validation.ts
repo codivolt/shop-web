@@ -2,12 +2,17 @@ import { z } from "zod";
 
 export const phoneRegex = /^(\+98|0)?9\d{9}$/;
 
+/** Accepts Persian/Arabic digits and separators, submits a clean number. */
+export const normalizePhoneInput = (value: string) =>
+  toEnglishDigits(value).replace(/[\s\-()]/g, "");
+
 export const otpPhoneSchema = z.object({
   phone: z
     .string()
     .trim()
     .min(1, "شماره موبایل را وارد کنید")
-    .regex(phoneRegex, "شماره موبایل معتبر نیست"),
+    .transform(normalizePhoneInput)
+    .refine((value) => phoneRegex.test(value), "شماره موبایل معتبر نیست"),
 });
 
 export type OtpPhoneValues = z.infer<typeof otpPhoneSchema>;
@@ -27,7 +32,9 @@ export const passwordLoginSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(phoneRegex, "شماره موبایل معتبر نیست"),
+    .min(1, "شماره موبایل را وارد کنید")
+    .transform(normalizePhoneInput)
+    .refine((value) => phoneRegex.test(value), "شماره موبایل معتبر نیست"),
   password: z.string().min(6, "رمز عبور حداقل ۶ کاراکتر است"),
 });
 
@@ -44,7 +51,8 @@ export const addressSchema = z.object({
     .string()
     .trim()
     .min(1, "شماره تماس را وارد کنید")
-    .regex(phoneRegex, "شماره تماس معتبر نیست"),
+    .transform(normalizePhoneInput)
+    .refine((value) => phoneRegex.test(value), "شماره تماس معتبر نیست"),
   province: z.string().trim().min(1, "استان را وارد کنید"),
   city: z.string().trim().min(1, "شهر را وارد کنید"),
   addressLine: z

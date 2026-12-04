@@ -21,6 +21,7 @@ import {
 } from "@/lib/api/catalog";
 import type { CategoryAttribute } from "@/lib/types";
 import { formatNumber } from "@/lib/format";
+import { firstQueryValue } from "@/lib/search-params";
 
 export const metadata: Metadata = {
   title: "فروشگاه محصولات",
@@ -33,10 +34,6 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const PAGE_SIZE = 8;
 
-function first(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
-
 function toNumber(value: string | undefined): number | undefined {
   if (!value) return undefined;
   const parsed = Number(value.replace(/[^\d]/g, ""));
@@ -46,7 +43,7 @@ function toNumber(value: string | undefined): number | undefined {
 function parseAttributes(
   value: string | string[] | undefined,
 ): Record<string, string[]> {
-  const raw = first(value);
+  const raw = firstQueryValue(value);
   if (!raw) return {};
 
   try {
@@ -144,12 +141,12 @@ function CatalogSkeleton() {
 async function Catalog({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
 
-  const search = first(sp.q)?.trim();
-  const categorySlug = first(sp.category);
-  const brandSlug = first(sp.brand);
-  const minPrice = toNumber(first(sp.min));
-  const maxPrice = toNumber(first(sp.max));
-  const page = Math.max(1, Number(first(sp.page) ?? 1) || 1);
+  const search = firstQueryValue(sp.q)?.trim();
+  const categorySlug = firstQueryValue(sp.category);
+  const brandSlug = firstQueryValue(sp.brand);
+  const minPrice = toNumber(firstQueryValue(sp.min));
+  const maxPrice = toNumber(firstQueryValue(sp.max));
+  const page = Math.max(1, Number(firstQueryValue(sp.page) ?? 1) || 1);
   const selectedAttributes = parseAttributes(sp.attributes);
 
   const [categories, brands] = await Promise.all([

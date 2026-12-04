@@ -7,7 +7,8 @@ import { cn } from "@/lib/cn";
 import { ProductImage } from "@/components/product/product-image";
 import { FavoriteButton } from "@/components/product/favorite-button";
 import { CompareButton } from "@/components/product/compare-button";
-import { Badge } from "@/components/ui/badge";
+import { Badge, StatusBadge } from "@/components/ui/badge";
+import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { toCompareItem } from "@/lib/compare";
 import type { Product } from "@/lib/types";
@@ -247,8 +248,8 @@ export function OrderCard({ id, totalAmount, status, paymentStatus, createdAt, i
           <p className="mt-1 text-[11px] text-stone-400">{createdAt}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold", status.className)}>{status.label}</span>
-          <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold", paymentStatus.className)}>{paymentStatus.label}</span>
+          <StatusBadge size="sm" label={status.label} className={status.className} />
+          <StatusBadge size="sm" label={paymentStatus.label} className={paymentStatus.className} />
         </div>
       </div>
       <p className="mt-3 line-clamp-1 border-t border-stone-100 pt-2 text-xs text-stone-500">{items.map((item) => item.productNameSnapshot).join("، ")}</p>
@@ -304,7 +305,7 @@ export function CartItemCard({ product, quantity, onQuantityChange, onRemove, is
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <QuantityStepper value={quantity} onChange={onQuantityChange} min={1} max={max} size="sm" disabled={isUpdating} />
+          <QuantityStepper value={quantity} onChange={onQuantityChange} min={1} max={max} size="sm" disabled={isUpdating} className="border-white/10 bg-ink-800" />
           <p className="text-sm font-black text-stone-900">{formatPrice(product.price * quantity)}</p>
         </div>
       </div>
@@ -312,19 +313,34 @@ export function CartItemCard({ product, quantity, onQuantityChange, onRemove, is
   );
 }
 
-function QuantityStepper({ value, onChange, min = 1, max = 99, disabled, size = "md" }: { value: number; onChange: (next: number) => void; min?: number; max?: number; disabled?: boolean; size?: "sm" | "md" }) {
-  const buttonClass = "flex items-center justify-center text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 disabled:opacity-40 disabled:hover:bg-transparent";
-
+function SelectableCard({
+  name,
+  id,
+  selected,
+  onSelect,
+  className,
+  children,
+}: {
+  name: string;
+  id: string;
+  selected?: boolean;
+  onSelect: () => void;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div className={cn("inline-flex items-center overflow-hidden rounded-xl border border-white/10 bg-ink-800", size === "sm" ? "h-9" : "h-11", disabled && "opacity-60")}>
-      <button type="button" aria-label="افزایش تعداد" disabled={disabled || value >= max} onClick={() => onChange(Math.min(max, value + 1))} className={cn(buttonClass, size === "sm" ? "h-9 w-9" : "h-11 w-11")}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-      </button>
-      <span className={cn("min-w-8 text-center text-sm font-bold text-stone-800 tabular-nums", size === "sm" ? "px-1" : "px-2")}>{value}</span>
-      <button type="button" aria-label="کاهش تعداد" disabled={disabled || value <= min} onClick={() => onChange(Math.max(min, value - 1))} className={cn(buttonClass, size === "sm" ? "h-9 w-9" : "h-11 w-11")}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-      </button>
-    </div>
+    <label
+      className={cn(
+        "relative cursor-pointer border transition",
+        selected
+          ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25"
+          : "border-white/10 hover:border-white/25",
+        className,
+      )}
+    >
+      <input type="radio" name={name} value={id} checked={selected} onChange={onSelect} className="sr-only" />
+      {children}
+    </label>
   );
 }
 
@@ -344,15 +360,14 @@ export interface AddressCardProps {
 
 export function AddressCard({ id, title, province, city, addressLine, recipientName, phone, isDefault, selected, onSelect, className }: AddressCardProps) {
   return (
-    <label className={cn("relative cursor-pointer rounded-2xl border p-4 transition", selected ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25" : "border-white/10 hover:border-white/25", className)}>
-      <input type="radio" name="address" value={id} checked={selected} onChange={onSelect} className="sr-only" />
+    <SelectableCard name="address" id={id} selected={selected} onSelect={onSelect} className={cn("rounded-2xl p-4", className)}>
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-bold text-stone-800">{title ?? "آدرس"}</p>
         {isDefault && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">پیش‌فرض</span>}
       </div>
       <p className="mt-2 text-xs leading-6 text-stone-600">{province}، {city}، {addressLine}</p>
       <p className="mt-2 text-[11px] text-stone-400">{recipientName ?? "گیرنده"}{phone ? ` — ${phone}` : ""}</p>
-    </label>
+    </SelectableCard>
   );
 }
 
@@ -368,8 +383,7 @@ export interface DeliveryMethodCardProps {
 
 export function DeliveryMethodCard({ id, name, description, price, selected, onSelect, className }: DeliveryMethodCardProps) {
   return (
-    <label className={cn("relative cursor-pointer rounded-xl border p-3 transition", selected ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25" : "border-white/10 hover:border-white/25", className)}>
-      <input type="radio" name="delivery" value={id} checked={selected} onChange={onSelect} className="sr-only" />
+    <SelectableCard name="delivery" id={id} selected={selected} onSelect={onSelect} className={cn("rounded-xl p-3", className)}>
       <div className="flex items-center justify-between gap-2">
         <div>
           <p className="text-sm font-bold text-stone-800">{name ?? ""}</p>
@@ -377,7 +391,7 @@ export function DeliveryMethodCard({ id, name, description, price, selected, onS
         </div>
         <p className="text-xs font-bold text-stone-800">{price === 0 || price == null ? "رایگان" : formatPrice(price)}</p>
       </div>
-    </label>
+    </SelectableCard>
   );
 }
 
@@ -397,8 +411,7 @@ export interface PaymentMethodCardProps {
 
 export function PaymentMethodCard({ id, name, type, bankName, cardNumber, sheba, cryptoAddress, selected, onSelect, requiresReceipt, className }: PaymentMethodCardProps) {
   return (
-    <label className={cn("relative cursor-pointer rounded-xl border p-3 transition flex flex-col", selected ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25" : "border-white/10 hover:border-white/25", className)}>
-      <input type="radio" name="payment" value={id} checked={selected} onChange={onSelect} className="sr-only" />
+    <SelectableCard name="payment" id={id} selected={selected} onSelect={onSelect} className={cn("flex flex-col rounded-xl p-3", className)}>
       <div className="flex items-start gap-2 mb-1">
         <p className="text-sm font-bold text-stone-800">{name}</p>
         {requiresReceipt && <span className="text-[10px] font-bold text-brand-300 bg-brand-500/15 px-2 py-0.5 rounded">بارگذاری فیش الزامی است</span>}
@@ -407,6 +420,6 @@ export function PaymentMethodCard({ id, name, type, bankName, cardNumber, sheba,
       {cardNumber && <p className="mt-1 text-[11px] font-mono text-stone-600">{cardNumber}</p>}
       {sheba && <p className="mt-1 text-[11px] font-mono text-stone-600">{sheba}</p>}
       {cryptoAddress && <p className="mt-1 text-[11px] text-stone-600">{cryptoAddress}</p>}
-    </label>
+    </SelectableCard>
   );
 }
