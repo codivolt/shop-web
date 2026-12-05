@@ -18,7 +18,7 @@ export interface VerifyCodeInput {
 export function useSendCode() {
   return useMutation({
     mutationFn: async (input: SendCodeInput) => {
-      const { data } = await http.post<{ message: string }>(
+      const { data } = await http.post<{ message: string; devCode?: string }>(
         "/auth/send-code",
         input,
       );

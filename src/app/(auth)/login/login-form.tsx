@@ -85,11 +85,15 @@ export function LoginForm() {
 
   const requestCode = async (value: string) => {
     try {
-      await sendCode.mutateAsync({ phone: value });
+      const res = await sendCode.mutateAsync({ phone: value });
       setPhone(value);
       setStep(2);
       setSeconds(60);
-      toast.success("کد تایید ارسال شد");
+      if (res?.devCode) {
+        toast.success(`کد تایید (dev): ${res.devCode}`, { duration: 8000 });
+      } else {
+        toast.success("کد تایید ارسال شد");
+      }
     } catch (error) {
       toast.error(apiErrorMessage(error));
     }
