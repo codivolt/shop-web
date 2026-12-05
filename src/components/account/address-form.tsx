@@ -10,6 +10,7 @@ import { useCreateAddress } from "@/hooks/use-addresses";
 import { apiErrorMessage } from "@/lib/api/client";
 import { addressSchema, type AddressFormValues } from "@/lib/validation";
 import type { Address } from "@/lib/types";
+import { MapPicker, type PickedLocation } from "./map-picker";
 
 export function AddressForm({
   onCreated,
@@ -23,6 +24,7 @@ export function AddressForm({
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<AddressFormValues>({
     resolver: zodResolver(addressSchema),
@@ -36,6 +38,13 @@ export function AddressForm({
       postalCode: "",
     },
   });
+
+  const onMapPick = (loc: PickedLocation) => {
+    if (loc.province) setValue("province", loc.province, { shouldValidate: true });
+    if (loc.city) setValue("city", loc.city, { shouldValidate: true });
+    if (loc.addressLine)
+      setValue("addressLine", loc.addressLine, { shouldValidate: true });
+  };
 
   const onSubmit = handleSubmit(async (values) => {
     try {
@@ -119,6 +128,11 @@ export function AddressForm({
         error={errors.addressLine?.message}
         {...register("addressLine")}
       />
+
+      <div className="space-y-1">
+        <p className="text-sm font-medium text-foreground">انتخاب روی نقشه</p>
+        <MapPicker onPick={onMapPick} />
+      </div>
 
       <div className="flex flex-wrap gap-3 pt-1">
         <Button type="submit" loading={isSubmitting || createAddress.isPending}>
