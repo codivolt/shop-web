@@ -28,7 +28,7 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
               {category.imageUrl ? (
                 <ProductImage
                   src={category.imageUrl}
-                  alt={category.name}
+                  alt={`تصویر دسته‌بندی ${category.name}`}
                   sizes="(max-width: 640px) 25vw, (max-width: 1024px) 20vw, 12vw"
                   className="object-cover group-hover:scale-105 transition duration-500"
                 />

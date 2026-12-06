@@ -18,7 +18,7 @@ const ROWS: Row[] = [
     label: "تصویر",
     render: (item) => (
       <div className="relative mx-auto aspect-square w-full max-w-40 overflow-hidden rounded-xl bg-ink-900">
-        <ProductImage src={item.imageUrl} alt={item.name} sizes="160px" />
+        <ProductImage src={item.imageUrl} alt={`تصویر ${item.name}`} sizes="160px" />
       </div>
     ),
   },

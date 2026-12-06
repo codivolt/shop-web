@@ -9,7 +9,7 @@ import type {
   ProductAttributeValue,
   ProductImage,
 } from "../types";
-import { buildQuery, serverFetch } from "./server";
+import { ApiError, buildQuery, serverFetch } from "./server";
 
 export interface ProductListParams {
   page?: number;
@@ -58,11 +58,13 @@ export async function getProducts(
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-
   try {
     return await serverFetch<Product>(`/products/slug/${encodeURIComponent(slug)}`);
-  } catch {
-    return null;
+  } catch (error) {
+    // فقط 404 یعنی محصول وجود ندارد. خطای موقت سرور (429/5xx/شبکه) نباید
+    // صفحهٔ محصول را 404 نشان دهد، وگرنه گوگل لینک سالم را حذف می‌کند.
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
   }
 }
 

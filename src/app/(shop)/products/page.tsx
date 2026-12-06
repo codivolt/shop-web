@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { cache } from "react";
 
 export const revalidate = 60;
 
@@ -11,7 +12,6 @@ import {
   buttonStyles,
   cn,
 } from "@/components/ui";
-import { ProductGridSkeleton } from "@/components/ui/skeleton";
 import { ProductList } from "@/components/product/product-list";
 import {
   getBrands,
@@ -21,16 +21,54 @@ import {
 } from "@/lib/api/catalog";
 import type { CategoryAttribute } from "@/lib/types";
 import { formatNumber } from "@/lib/format";
-import { firstQueryValue } from "@/lib/search-params";
-
-export const metadata: Metadata = {
-  title: "فروشگاه محصولات",
-  description:
-    "لیست کامل سیگار، توتون، پیپ و لوازم جانبی با امکان جستجو، فیلتر برند و بازه قیمتی.",
-  alternates: { canonical: "/products" },
-};
+import { pageSeo } from "@/lib/api/seo";
+import { canonicalQuery, firstQueryValue } from "@/lib/search-params";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+// metadata و خود صفحه هر دو دسته‌ها را لازم دارند؛ cache درخواست را یکی می‌کند.
+const loadCategories = cache(getCategories);
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const page = Math.max(1, Number(firstQueryValue(sp.page) ?? 1) || 1);
+  const categorySlug = firstQueryValue(sp.category);
+  const category = categorySlug
+    ? (await loadCategories(100)).find((item) => item.slug === categorySlug)
+    : undefined;
+
+  // Category views are real landing pages (they are listed in the sitemap), so
+  // they keep their own canonical; other filters collapse into the base URL.
+  const base = categorySlug
+    ? `/products?category=${encodeURIComponent(categorySlug)}`
+    : "/products";
+  const canonical =
+    page > 1 ? `${base}${categorySlug ? "&" : "?"}page=${page}` : base;
+
+  const defaults = category
+    ? {
+        title: `خرید ${category.name}`,
+        description: `خرید ${category.name} با قیمت به‌روز، ضمانت اصالت و ارسال سریع به سراسر ایران.`,
+      }
+    : {
+        title: "خرید سیگار، توتون، کاغذ رول و فیلتر",
+        description:
+          "خرید سیگار، توتون، کاغذ سیگار، فیلتر و لوازم جانبی با قیمت به‌روز، ضمانت اصالت و ارسال سریع به سراسر ایران.",
+      };
+
+  // صفحهٔ دسته عنوان اختصاصی خودش را دارد؛ تنظیم ادمین برای صفحهٔ پایه است.
+  const seo = categorySlug ? defaults : await pageSeo("products", defaults);
+
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical },
+  };
+}
 
 const PAGE_SIZE = 8;
 
@@ -110,37 +148,24 @@ function ChevronIcon({ open }: { open?: boolean }) {
   );
 }
 
-export default function ProductsPage({
+export default async function ProductsPage({
   searchParams,
 }: {
   searchParams: SearchParams;
 }) {
+  const sp = await searchParams;
+  const data = await loadCatalog(sp);
+
   return (
     <PageLayout
       breadcrumbs={[{ label: "خانه", href: "/" }, { label: "فروشگاه" }]}
     >
-      <Suspense fallback={<CatalogSkeleton />}>
-        <Catalog searchParams={searchParams} />
-      </Suspense>
+      <Catalog data={data} />
     </PageLayout>
   );
 }
 
-function CatalogSkeleton() {
-  return (
-    <div className="space-y-6">
-      <div className="h-9 w-56 animate-pulse rounded-xl bg-ink-900/70" />
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="hidden h-80 animate-pulse rounded-2xl bg-ink-900/60 lg:block" />
-        <ProductGridSkeleton count={8} />
-      </div>
-    </div>
-  );
-}
-
-async function Catalog({ searchParams }: { searchParams: SearchParams }) {
-  const sp = await searchParams;
-
+async function loadCatalog(sp: Record<string, string | string[] | undefined>) {
   const search = firstQueryValue(sp.q)?.trim();
   const categorySlug = firstQueryValue(sp.category);
   const brandSlug = firstQueryValue(sp.brand);
@@ -150,7 +175,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
   const selectedAttributes = parseAttributes(sp.attributes);
 
   const [categories, brands] = await Promise.all([
-    getCategories(100),
+    loadCategories(100),
     getBrands(100),
   ]);
 
@@ -160,6 +185,9 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
   const brand = brandSlug
     ? brands.find((item) => item.slug === brandSlug)
     : undefined;
+
+  // اسلاگ دسته یا برندی که وجود ندارد، صفحه‌ای ناموجود است.
+  if ((categorySlug && !category) || (brandSlug && !brand)) notFound();
 
   const categoryAttributes = category
     ? await getCategoryAttributes(category.id)
@@ -175,6 +203,43 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     maxPrice,
     attributes: selectedAttributes,
   });
+
+  // شماره صفحه‌ای که فراتر از صفحات موجود است صفحه‌ای ناموجود است.
+  if (page > 1 && products.total > 0 && products.data.length === 0) notFound();
+
+  return {
+    search,
+    categorySlug,
+    brandSlug,
+    minPrice,
+    maxPrice,
+    page,
+    selectedAttributes,
+    categories,
+    brands,
+    category,
+    brand,
+    categoryAttributes,
+    products,
+  };
+}
+
+function Catalog({ data }: { data: Awaited<ReturnType<typeof loadCatalog>> }) {
+  const {
+    search,
+    categorySlug,
+    brandSlug,
+    minPrice,
+    maxPrice,
+    page,
+    selectedAttributes,
+    categories,
+    brands,
+    category,
+    brand,
+    categoryAttributes,
+    products,
+  } = data;
 
   const buildHref = (
     overrides: Record<
@@ -207,7 +272,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
       else params.set(key, String(value));
     }
 
-    const query = params.toString();
+    const query = canonicalQuery(params);
     return query ? `/products?${query}` : "/products";
   };
 
@@ -246,7 +311,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
   if (Object.keys(selectedAttributes).length > 0) {
     pageParams.set("attributes", JSON.stringify(selectedAttributes));
   }
-  const pageQueryBase = pageParams.toString();
+  const pageQueryBase = canonicalQuery(pageParams);
 
   const productFilters = {
     search,

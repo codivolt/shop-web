@@ -3,14 +3,22 @@ import Link from "next/link";
 
 import { PageLayout, EmptyState } from "@/components/ui";
 import { getCategories } from "@/lib/api/catalog";
+import { pageSeo } from "@/lib/api/seo";
 import type { Category } from "@/lib/types";
 
-export const metadata: Metadata = {
-  title: "دسته‌بندی محصولات",
-  description:
-    "مرور دسته‌بندی‌های فروشگاه؛ سیگار، توتون، پیپ و لوازم جانبی با امکان مشاهده سریع محصولات هر گروه.",
-  alternates: { canonical: "/categories" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await pageSeo("categories", {
+    title: "دسته‌بندی سیگار، توتون و لوازم جانبی",
+    description:
+      "دسته‌بندی محصولات رولچی: توتون، سیگار برگ، کاغذ و فیلتر و لوازم جانبی سیگار با قیمت و موجودی به‌روز.",
+  });
+
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: "/categories" },
+  };
+}
 
 export default async function CategoriesPage() {
   const categories = await getCategories(100);
@@ -45,9 +53,9 @@ export default async function CategoriesPage() {
                   </span>
                 </div>
 
-                <p className="mt-5 text-lg font-black text-stone-900 transition hover:text-brand-800">
+                <h2 className="mt-5 text-lg font-black text-stone-900 transition hover:text-brand-800">
                   {category.name}
-                </p>
+                </h2>
                 <p className="mt-2 min-h-10 text-xs leading-5 text-stone-500">
                   {category.description ?? "محصولات این دسته‌بندی را ببینید."}
                 </p>

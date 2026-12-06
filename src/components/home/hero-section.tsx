@@ -115,7 +115,7 @@ export function HeroSection({
                   <div className="relative bg-ink-800 rounded-xl w-28 h-28 overflow-hidden shrink-0">
                     <ProductImage
                       src={featured.imageUrl}
-                      alt={featured.name}
+                      alt={`تصویر ${featured.name}`}
                       sizes="112px"
                       className="group-hover:scale-105 transition duration-500"
                     />

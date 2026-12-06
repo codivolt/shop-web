@@ -23,7 +23,7 @@ export function UserAvatar({
       {src ? (
         <Image
           src={src}
-          alt="عکس پروفایل"
+          alt={`عکس پروفایل ${name}`}
           fill
           sizes="72px"
           unoptimized

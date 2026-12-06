@@ -13,7 +13,7 @@ export function ArticleCard({ article }: { article: Article }) {
       <div className="relative aspect-video w-full overflow-hidden">
         <ProductImage
           src={article.coverImage}
-          alt={article.title}
+          alt={`تصویر مقالهٔ «${article.title.trim()}»`}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="transition duration-500 group-hover:scale-105"
         />
@@ -28,9 +28,9 @@ export function ArticleCard({ article }: { article: Article }) {
             </>
           ) : null}
         </div>
-        <h3 className="mt-2 line-clamp-2 text-base font-black leading-7 text-stone-900 transition group-hover:text-brand-700">
+        <h2 className="mt-2 line-clamp-2 text-base font-black leading-7 text-stone-900 transition group-hover:text-brand-700">
           {article.title}
-        </h3>
+        </h2>
         {article.excerpt ? (
           <p className="mt-2 line-clamp-3 flex-1 text-xs leading-6 text-stone-500">
             {article.excerpt}

@@ -22,6 +22,7 @@ import {
 } from "@/hooks/use-addresses";
 import { useApplyReferral } from "@/hooks/use-profile";
 import { apiErrorMessage } from "@/lib/api/client";
+import type { Address } from "@/lib/types";
 import { updateStoredUser } from "@/lib/session";
 import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/auth-slice";
@@ -45,6 +46,7 @@ function AccountView() {
   const deleteAddress = useDeleteAddress();
   const setDefaultAddress = useSetDefaultAddress();
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingAddress, setEditingAddress] = useState<Address | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
   const hasPassword = Boolean(user?.passwordSetAt);
@@ -119,7 +121,14 @@ function AccountView() {
           isLoading={addresses.isLoading}
           isDeleting={deleteAddress.isPending}
           isSetDefault={setDefaultAddress.isPending}
-          onAdd={() => setModalOpen(true)}
+          onAdd={() => {
+            setEditingAddress(null);
+            setModalOpen(true);
+          }}
+          onEdit={(address) => {
+            setEditingAddress(address);
+            setModalOpen(true);
+          }}
           onDelete={handleDelete}
           onSetDefault={handleSetDefault}
         />
@@ -129,13 +138,23 @@ function AccountView() {
 
       <Modal
         open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title="افزودن آدرس جدید"
+        onClose={() => {
+          setModalOpen(false);
+          setEditingAddress(null);
+        }}
+        title={editingAddress ? "ویرایش آدرس" : "افزودن آدرس جدید"}
         description="اطلاعات آدرس تحویل را کامل وارد کنید."
       >
         <AddressForm
-          onCreated={() => setModalOpen(false)}
-          onCancel={() => setModalOpen(false)}
+          address={editingAddress}
+          onCreated={() => {
+            setModalOpen(false);
+            setEditingAddress(null);
+          }}
+          onCancel={() => {
+            setModalOpen(false);
+            setEditingAddress(null);
+          }}
         />
       </Modal>
 

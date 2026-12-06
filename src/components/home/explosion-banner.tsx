@@ -9,14 +9,13 @@ import { buttonStyles } from "@/components/ui/button";
 export function ExplosionBanner() {
   return (
     <section className="container-page mt-12">
-      <div className="glass-panel relative overflow-hidden rounded-[2rem]">
+      <div className="glass-panel relative h-72 overflow-hidden rounded-[2rem] sm:h-96">
         <Image
           src="/images/color-bomb.jpg"
           alt="انفجار رنگ‌های رولچی با توتون سوخته و برگ‌های تنباکو"
-          width={1392}
-          height={752}
+          fill
           sizes="100vw"
-          className="h-72 w-full object-cover sm:h-96"
+          className="object-cover"
         />
         <span
           aria-hidden

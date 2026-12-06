@@ -94,7 +94,7 @@ export function FeaturedSlider({
         <div className="relative h-full w-full">
           <ProductImage
             src={currentProduct.imageUrl}
-            alt={currentProduct.name}
+            alt={`تصویر ${currentProduct.name}`}
             sizes="100vw"
             priority
             className="object-cover transition-transform duration-500 hover:scale-105"

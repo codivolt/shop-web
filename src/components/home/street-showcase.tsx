@@ -10,15 +10,14 @@ export function StreetShowcase() {
       <div className="grid gap-4 md:grid-cols-2">
         <Link
           href="/products?category=rolling-papers"
-          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/15 glass-panel"
+          className="group relative block h-64 overflow-hidden rounded-[1.75rem] border border-white/15 glass-panel sm:h-80"
         >
           <Image
             src="/images/street-roll-collage.jpg"
             alt="رول کردن سیگار روی تخته اسکیت با گرافیتی خیابانی"
-            width={1248}
-            height={832}
+            fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="h-64 w-full object-cover transition duration-[900ms] group-hover:scale-105 sm:h-80"
+            className="object-cover transition duration-[900ms] group-hover:scale-105"
           />
           <span
             aria-hidden
@@ -45,15 +44,14 @@ export function StreetShowcase() {
 
         <Link
           href="/products"
-          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/15 glass-panel"
+          className="group relative block h-64 overflow-hidden rounded-[1.75rem] border border-white/15 glass-panel sm:h-80"
         >
           <Image
             src="/images/street-skate-graffiti.jpg"
             alt="اسکیت‌باز در هوا با دیوار گرافیتی و برگ‌های توتون"
-            width={1248}
-            height={832}
+            fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="h-64 w-full object-cover transition duration-[900ms] group-hover:scale-105 sm:h-80"
+            className="object-cover transition duration-[900ms] group-hover:scale-105"
           />
           <span
             aria-hidden

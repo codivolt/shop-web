@@ -1,75 +1,77 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { notFound } from "next/navigation";
 
 export const revalidate = 60;
 
-import { EmptyState, PageLayout, Pagination, Skeleton } from "@/components/ui";
+import { EmptyState, PageLayout, Pagination } from "@/components/ui";
 import { ArticleCard } from "@/components/blog/article-card";
 import { getArticles } from "@/lib/api/articles";
+import { pageSeo } from "@/lib/api/seo";
 import { firstQueryValue } from "@/lib/search-params";
-
-export const metadata: Metadata = {
-  title: "بلاگ",
-  description:
-    "مقالات و راهنماهای تخصصی رولچی درباره توتون، کاغذ و فیلتر رول و لوازم جانبی.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    type: "website",
-    title: "بلاگ رولچی",
-    description:
-      "مقالات و راهنماهای تخصصی رولچی درباره توتون، کاغذ و فیلتر رول و لوازم جانبی.",
-    url: "/blog",
-  },
-};
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const page = Math.max(1, Number(firstQueryValue(sp.page) ?? 1) || 1);
+  const canonical = page > 1 ? `/blog?page=${page}` : "/blog";
+
+  const seo = await pageSeo("blog", {
+    title: "بلاگ سیگار و توتون؛ راهنمای خرید و نگهداری",
+    description:
+      "مقالات و راهنمای خرید درباره توتون، کاغذ سیگار، فیلتر و لوازم رول کردن؛ نکات نگهداری و انتخاب.",
+  });
+
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title: seo.title,
+      description: seo.description,
+      url: canonical,
+    },
+  };
+}
+
 const PAGE_SIZE = 9;
 
-export default function BlogPage({
+export default async function BlogPage({
   searchParams,
 }: {
   searchParams: SearchParams;
 }) {
-  return (
-    <PageLayout
-      title="بلاگ"
-      description="تازه‌ترین مقالات و راهنماهای دنیای رول‌کردن"
-      breadcrumbs={[{ label: "خانه", href: "/" }, { label: "بلاگ" }]}
-    >
-      <Suspense fallback={<BlogSkeleton />}>
-        <BlogList searchParams={searchParams} />
-      </Suspense>
-    </PageLayout>
-  );
-}
-
-function BlogSkeleton() {
-  return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, index) => (
-        <div
-          key={index}
-          className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-3"
-        >
-          <Skeleton className="aspect-video w-full rounded-xl" />
-          <div className="mt-4 space-y-3">
-            <Skeleton className="h-3 w-1/3" />
-            <Skeleton className="h-4 w-4/5" />
-            <Skeleton className="h-3 w-1/2" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-async function BlogList({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const page = Math.max(1, Number(firstQueryValue(sp.page) ?? 1) || 1);
 
   const articles = await getArticles({ page, limit: PAGE_SIZE });
 
+  // صفحه‌ای که فراتر از صفحات موجود است وجود ندارد.
+  if (page > 1 && articles.totalPages > 0 && page > articles.totalPages) {
+    notFound();
+  }
+
+  return (
+    <PageLayout
+      title="بلاگ"
+      description="تازه‌ترین مقالات و راهنمایهای دنیای رول‌کردن"
+      breadcrumbs={[{ label: "خانه", href: "/" }, { label: "بلاگ" }]}
+    >
+      <BlogList articles={articles} />
+    </PageLayout>
+  );
+}
+
+function BlogList({
+  articles,
+}: {
+  articles: Awaited<ReturnType<typeof getArticles>>;
+}) {
   const makeHref = (nextPage: number) =>
     nextPage > 1 ? `/blog?page=${nextPage}` : "/blog";
 

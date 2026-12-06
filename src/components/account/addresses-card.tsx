@@ -11,6 +11,7 @@ interface AddressesCardProps {
   isDeleting: boolean;
   isSetDefault: boolean;
   onAdd: () => void;
+  onEdit: (address: Address) => void;
   onDelete: (id: string) => void;
   onSetDefault: (id: string) => void;
 }
@@ -21,6 +22,7 @@ export function AddressesCard({
   isDeleting,
   isSetDefault,
   onAdd,
+  onEdit,
   onDelete,
   onSetDefault,
 }: AddressesCardProps) {
@@ -71,6 +73,13 @@ export function AddressesCard({
                 {address.phone ? ` — ${address.phone}` : ""}
               </p>
               <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => onEdit(address)}
+                  className="text-[11px] font-semibold text-brand-700 hover:underline"
+                >
+                  ویرایش
+                </button>
                 {!address.isDefault ? (
                   <button
                     type="button"

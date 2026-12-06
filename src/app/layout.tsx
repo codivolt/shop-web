@@ -8,20 +8,20 @@ import "./globals.css";
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
   variable: "--font-vazirmatn",
-  display: "swap",
+  display: "block",
 });
 
 const lalezar = Lalezar({
   subsets: ["arabic", "latin"],
   weight: "400",
   variable: "--font-lalezar",
-  display: "swap",
+  display: "block",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: SITE.tagline,
+    default: "خرید سیگار، توتون و لوازم جانبی سیگار",
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -30,7 +30,6 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name }],
   creator: SITE.name,
   publisher: SITE.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: SITE.locale,
@@ -58,6 +57,7 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     apple: "/pwa-192x192.png",
   },
+  manifest: "/manifest.json",
   formatDetection: { telephone: false },
 };
 
@@ -68,6 +68,22 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE.url}#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/pwa-192x192.png`,
+    telephone: SITE.phone,
+    email: SITE.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE.address,
+      addressCountry: "IR",
+    },
+  };
+
   return (
     <html
       lang="fa"
@@ -75,6 +91,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${vazirmatn.variable} ${lalezar.variable}`}
     >
       <body className="min-h-screen bg-stone-50 text-stone-600 antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>

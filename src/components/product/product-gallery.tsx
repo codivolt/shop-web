@@ -25,7 +25,7 @@ export function ProductGallery({
       <div className="relative aspect-square overflow-hidden rounded-3xl border border-stone-200/80 bg-stone-50">
         <ProductImage
           src={current?.imageUrl}
-          alt={name}
+          alt={`تصویر ${name}`}
           sizes="(max-width: 1024px) 100vw, 55vw"
           priority
           className="transition duration-500"
@@ -49,7 +49,7 @@ export function ProductGallery({
             >
               <ProductImage
                 src={image.imageUrl}
-                alt={`${name} - تصویر ${index + 1}`}
+                alt={`تصویر ${index + 1} از ${name}`}
                 sizes="80px"
               />
             </button>

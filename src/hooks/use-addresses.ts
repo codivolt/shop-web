@@ -16,6 +16,8 @@ export type AddressInput = {
   city: string;
   addressLine: string;
   postalCode?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   isDefault?: boolean;
 };
 
@@ -41,6 +43,21 @@ export function useCreateAddress() {
   return useMutation({
     mutationFn: async (input: AddressInput) => {
       const { data } = await http.post<Address>("/addresses", input);
+      return data;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: addressKey(token) });
+    },
+  });
+}
+
+export function useUpdateAddress() {
+  const queryClient = useQueryClient();
+  const { token } = useAuthState();
+
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: AddressInput }) => {
+      const { data } = await http.put<Address>(`/addresses/${id}`, input);
       return data;
     },
     onSuccess: () => {

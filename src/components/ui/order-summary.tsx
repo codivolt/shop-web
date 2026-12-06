@@ -138,7 +138,7 @@ export function OrderItemList({ items, className }: OrderItemListProps) {
         {items.map((item) => (
           <li key={item.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-stone-50">
-              <ProductImage src={item.product.imageUrl} alt={item.product.name} sizes="56px" />
+              <ProductImage src={item.product.imageUrl} alt={`تصویر ${item.product.name}`} sizes="56px" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="line-clamp-1 text-xs font-bold text-stone-800">{item.product.name}</p>

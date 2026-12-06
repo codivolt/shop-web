@@ -2,11 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
-import { useCreateAddress } from "@/hooks/use-addresses";
+import { useCreateAddress, useUpdateAddress } from "@/hooks/use-addresses";
 import { apiErrorMessage } from "@/lib/api/client";
 import { addressSchema, type AddressFormValues } from "@/lib/validation";
 import type { Address } from "@/lib/types";
@@ -15,11 +16,21 @@ import { MapPicker, type PickedLocation } from "./map-picker";
 export function AddressForm({
   onCreated,
   onCancel,
+  address,
 }: {
   onCreated?: (address: Address) => void;
   onCancel?: () => void;
+  address?: Address | null;
 }) {
+  const isEdit = Boolean(address);
   const createAddress = useCreateAddress();
+  const updateAddress = useUpdateAddress();
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(
+    address?.latitude != null && address?.longitude != null
+      ? { lat: Number(address.latitude), lng: Number(address.longitude) }
+      : null,
+  );
+
   const {
     register,
     handleSubmit,
@@ -29,17 +40,18 @@ export function AddressForm({
   } = useForm<AddressFormValues>({
     resolver: zodResolver(addressSchema),
     defaultValues: {
-      title: "",
-      recipientName: "",
-      phone: "",
-      province: "",
-      city: "",
-      addressLine: "",
-      postalCode: "",
+      title: address?.title ?? "",
+      recipientName: address?.recipientName ?? "",
+      phone: address?.phone ?? "",
+      province: address?.province ?? "",
+      city: address?.city ?? "",
+      addressLine: address?.addressLine ?? "",
+      postalCode: address?.postalCode ?? "",
     },
   });
 
   const onMapPick = (loc: PickedLocation) => {
+    setCoords({ lat: loc.lat, lng: loc.lng });
     if (loc.province) setValue("province", loc.province, { shouldValidate: true });
     if (loc.city) setValue("city", loc.city, { shouldValidate: true });
     if (loc.addressLine)
@@ -48,7 +60,28 @@ export function AddressForm({
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      const address = await createAddress.mutateAsync({
+      let picked = coords;
+      if (!picked) {
+        try {
+          const q = [values.province, values.city, values.addressLine]
+            .filter(Boolean)
+            .join(" ");
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=fa&q=${encodeURIComponent(q)}`,
+          );
+          const data = await res.json();
+          if (data && data[0]) {
+            picked = { lat: Number(data[0].lat), lng: Number(data[0].lon) };
+          }
+        } catch {
+          // ignore geocode failure
+        }
+      }
+      if (!picked) {
+        toast.error("لطفاً محل آدرس را روی نقشه انتخاب کنید");
+        return;
+      }
+      const payload = {
         title: values.title || undefined,
         recipientName: values.recipientName,
         phone: values.phone,
@@ -56,10 +89,16 @@ export function AddressForm({
         city: values.city,
         addressLine: values.addressLine,
         postalCode: values.postalCode || undefined,
-      });
-      toast.success("آدرس با موفقیت ثبت شد");
+        latitude: picked.lat,
+        longitude: picked.lng,
+      } as any;
+      const saved = isEdit
+        ? await updateAddress.mutateAsync({ id: address!.id, input: payload })
+        : await createAddress.mutateAsync(payload);
+      toast.success(isEdit ? "آدرس به‌روزرسانی شد" : "آدرس با موفقیت ثبت شد");
       reset();
-      onCreated?.(address);
+      setCoords(null);
+      onCreated?.(saved);
     } catch (error) {
       toast.error(apiErrorMessage(error));
     }
@@ -135,8 +174,11 @@ export function AddressForm({
       </div>
 
       <div className="flex flex-wrap gap-3 pt-1">
-        <Button type="submit" loading={isSubmitting || createAddress.isPending}>
-          ثبت آدرس
+        <Button
+          type="submit"
+          loading={isSubmitting || createAddress.isPending || updateAddress.isPending}
+        >
+          {isEdit ? "ذخیره تغییرات" : "ثبت آدرس"}
         </Button>
         {onCancel ? (
           <Button type="button" variant="ghost" onClick={onCancel}>

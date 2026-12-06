@@ -8,6 +8,7 @@ import {
   fetchProductsPage,
   type ProductQueryFilters,
 } from "@/lib/api/catalog-client";
+import { canonicalQuery } from "@/lib/search-params";
 import type { Paginated, Product } from "@/lib/types";
 
 const INFINITE_SCROLL_MAX_PAGES = 5;
@@ -55,7 +56,8 @@ export function ProductList({
       setLimit((previous) => (previous === next ? previous : next));
     };
 
-    update();
+    // اولین رندر را با تعداد اولیه (SSR) نگه می‌داریم تا از جابه‌جایی چیدمان
+    // (CLS) هنگام hydrate جلوگیری شود؛ فقط در تغییر اندازهٔ صفحه تنظیم می‌شود.
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
@@ -125,9 +127,12 @@ export function ProductList({
     totalPages > INFINITE_SCROLL_MAX_PAGES && (!hasMore || Boolean(error));
 
   const makeHref = (nextPage: number) => {
-    const base = pageQueryBase ? `/products?${pageQueryBase}` : "/products";
-    if (nextPage <= 1) return base;
-    return `${base}${pageQueryBase ? "&" : "?"}page=${nextPage}`;
+    const params = new URLSearchParams(pageQueryBase);
+    if (nextPage > 1) params.set("page", String(nextPage));
+    else params.delete("page");
+
+    const query = canonicalQuery(params);
+    return query ? `/products?${query}` : "/products";
   };
 
   return (

@@ -81,7 +81,7 @@ export function ProfileForm({ onDone }: { onDone?: () => void }) {
           {avatarSrc ? (
             <Image
               src={avatarSrc}
-              alt="عکس پروفایل"
+              alt={`عکس پروفایل ${displayName(user)}`}
               fill
               sizes="80px"
               unoptimized

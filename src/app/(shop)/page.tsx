@@ -11,13 +11,22 @@ import { NewArrivalsSection } from "@/components/home/new-arrivals-section";
 import { StreetShowcase } from "@/components/home/street-showcase";
 import { WhySection } from "@/components/home/why-section";
 import { getBrands, getCategories, getProducts } from "@/lib/api/catalog";
+import { pageSeo } from "@/lib/api/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: { absolute: SITE.tagline },
-  description: SITE.description,
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await pageSeo("home", {
+    title: "خرید سیگار، توتون و لوازم جانبی سیگار",
+    description:
+      "خرید آنلاین سیگار، توتون، کاغذ رول، فیلتر و لوازم جانبی سیگار با ضمانت اصالت و ارسال سریع به سراسر ایران.",
+  });
+
+  return {
+    title: { absolute: `${seo.title} | ${SITE.name}` },
+    description: seo.description,
+    alternates: { canonical: "/" },
+  };
+}
 
 export default async function HomePage() {
   const [products, categories, brands] = await Promise.all([
@@ -44,6 +53,7 @@ export default async function HomePage() {
       },
       {
         "@type": "Store",
+        "@id": `${SITE.url}#organization`,
         name: SITE.name,
         url: SITE.url,
         description: SITE.description,

@@ -9,6 +9,7 @@ import type { Brand, Category } from "@/lib/types";
 const PAGES = [
   { href: "/products", label: "همه محصولات" },
   { href: "/categories", label: "همه دسته‌بندی‌ها" },
+  { href: "/compare", label: "مقایسه محصولات" },
   { href: "/cart", label: "سبد خرید" },
   { href: "/favorites", label: "علاقه‌مندی‌ها" },
   { href: "/account", label: "حساب من" },

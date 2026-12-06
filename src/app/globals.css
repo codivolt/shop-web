@@ -65,6 +65,8 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     color-scheme: dark;
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
   }
 
   body {
@@ -1056,11 +1058,8 @@
 
 /* ============================================================
    بهینه‌سازی عملکرد صفحه اصلی
+   (content-visibility غیرفعال شد چون باعث جابه‌جایی چیدمان (CLS) می‌شد)
    ============================================================ */
-.home-sections > * {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}
 
 @media (max-width: 640px) {
   .slider-orbit,

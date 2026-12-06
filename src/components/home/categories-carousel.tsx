@@ -185,7 +185,7 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
                   {category.imageUrl ? (
                     <ProductImage
                       src={category.imageUrl}
-                      alt={category.name}
+                      alt={`تصویر دسته‌بندی ${category.name}`}
                       sizes="(max-width: 640px) 128px, 160px"
                       className="transition duration-700 group-hover:scale-110"
                     />

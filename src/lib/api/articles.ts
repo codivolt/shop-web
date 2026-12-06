@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Article, Paginated } from "../types";
-import { buildQuery, serverFetch } from "./server";
+import { ApiError, buildQuery, serverFetch } from "./server";
 
 const EMPTY_PAGE: Paginated<never> = {
   data: [],
@@ -38,7 +38,9 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     return await serverFetch<Article>(
       `/articles/slug/${encodeURIComponent(slug)}`,
     );
-  } catch {
-    return null;
+  } catch (error) {
+    // فقط 404 یعنی مقاله وجود ندارد؛ خطای موقت سرور نباید 404 برگرداند.
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
   }
 }

@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   compress: true,
+  // Trailing slashes are collapsed with a 301 in src/middleware.ts instead of
+  // Next's built-in 308 redirect.
+  skipTrailingSlashRedirect: true,
   partialPrefetching: false,
   images: {
     formats: ["image/avif", "image/webp"],

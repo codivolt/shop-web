@@ -96,7 +96,7 @@ export function ProductCardComponent({ product, variant = "default", className }
         )}
       >
         <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-ink-900">
-          <ProductImage src={product.imageUrl} alt={product.name} sizes="64px" className="transition duration-300 group-hover:scale-105" />
+          <ProductImage src={product.imageUrl} alt={`تصویر ${product.name}`} sizes="64px" className="transition duration-300 group-hover:scale-105" />
         </div>
         <div className="min-w-0 flex-1">
           <p className="line-clamp-1 text-sm font-bold text-stone-800 group-hover:text-brand-800 transition-colors">
@@ -116,7 +116,7 @@ export function ProductCardComponent({ product, variant = "default", className }
         className="absolute left-3 top-3 z-20 bg-black/60 backdrop-blur"
       />
       <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-ink-900">
-        <ProductImage src={product.imageUrl} alt={product.name} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="transition duration-500 group-hover:scale-105" />
+        <ProductImage src={product.imageUrl} alt={`تصویر ${product.name}`} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="transition duration-500 group-hover:scale-105" />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           {product.category ? (
             <Badge tone="neutral" className="bg-black/60 backdrop-blur">{product.category.name}</Badge>
@@ -280,7 +280,7 @@ export function CartItemCard({ product, quantity, onQuantityChange, onRemove, is
   return (
     <div className={cn("flex gap-4 rounded-2xl border border-white/10 bg-ink-800 p-4", className)}>
       <Link href={`/products/${product.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-ink-900">
-        <ProductImage src={product.imageUrl} alt={product.name} sizes="96px" />
+        <ProductImage src={product.imageUrl} alt={`تصویر ${product.name}`} sizes="96px" />
       </Link>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">

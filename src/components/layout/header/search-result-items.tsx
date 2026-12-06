@@ -103,7 +103,7 @@ export function SuggestionItem({
           {suggestion.image ? (
             <Image
               src={suggestion.image}
-              alt=""
+              alt={`تصویر ${suggestion.label}`}
               width={44}
               height={44}
               className="rounded-xl w-10 h-10 object-cover shadow-sm"

@@ -28,7 +28,7 @@ export function CompareBar() {
               className="flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-ink-800 py-1 pe-1 ps-2"
             >
               <div className="relative h-9 w-9 overflow-hidden rounded-lg bg-ink-900">
-                <ProductImage src={item.imageUrl} alt={item.name} sizes="36px" />
+                <ProductImage src={item.imageUrl} alt={`تصویر ${item.name}`} sizes="36px" />
               </div>
               <span className="max-w-28 truncate text-xs font-semibold text-stone-200">
                 {item.name}

@@ -7,12 +7,15 @@ import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchasePanel } from "@/components/product/product-purchase-panel";
 import { FavoriteButton } from "@/components/product/favorite-button";
 import { CompareButton } from "@/components/product/compare-button";
+import {
+  RelatedPages,
+  type RelatedPageLink,
+} from "@/components/seo/related-pages";
 import { toCompareItem } from "@/lib/compare";
 import {
   getProductAttributeValues,
   getProductBySlug,
   getProductImages,
-  getProducts,
   getRelatedProducts,
 } from "@/lib/api/catalog";
 import { absoluteImage, formatDate, formatNumber, formatPrice } from "@/lib/format";
@@ -28,12 +31,6 @@ function decodeSlug(value: string): string {
   } catch {
     return value;
   }
-}
-
-export async function generateStaticParams() {
-  const products = await getProducts({ limit: 50 });
-
-  return products.data.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({
@@ -63,7 +60,7 @@ export async function generateMetadata({
   ].filter((url): url is string => Boolean(url));
 
   return {
-    title: product.name,
+    title: `خرید ${product.name}`,
     description,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
@@ -111,9 +108,35 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const inStock = product.stock > 0;
   const productUrl = `${SITE.url}/products/${product.slug}`;
 
+  const relatedPages: RelatedPageLink[] = [
+    ...(product.category
+      ? [
+          {
+            href: `/products?category=${product.category.slug}`,
+            title: `خرید ${product.category.name}`,
+            description:
+              product.category.description ??
+              `همهٔ محصولات دستهٔ ${product.category.name} با قیمت و موجودی به‌روز.`,
+          },
+        ]
+      : []),
+    {
+      href: "/compare",
+      title: "مقایسهٔ این محصول با محصولات دیگر",
+      description: `قیمت، برند، موجودی و مشخصات ${product.name} را کنار محصولات دیگر ببینید.`,
+    },
+    {
+      href: "/blog",
+      title: "راهنمای خرید توتون و کاغذ رول",
+      description:
+        "مقاله‌های بلاگ رولچی دربارهٔ نگهداری توتون، انتخاب کاغذ و فیلتر و لوازم رول کردن.",
+    },
+  ];
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${productUrl}#product`,
     name: product.name,
     description: product.description ?? product.name,
     sku: product.sku ?? undefined,
@@ -122,7 +145,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
       .filter((url): url is string => Boolean(url)),
     brand: product.brand ? { "@type": "Brand", name: product.brand.name } : undefined,
     category: product.category?.name,
+    inLanguage: "fa-IR",
     url: productUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": productUrl },
     offers: {
       "@type": "Offer",
       url: productUrl,
@@ -175,12 +200,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <PageLayout
-        title={product.name}
-        description={product.description ?? undefined}
-        breadcrumbs={breadcrumbItems}
-        className="py-6 sm:py-8"
-      >
+      <PageLayout breadcrumbs={breadcrumbItems} className="py-6 sm:py-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
           <ProductGallery name={product.name} images={galleryImages} />
 
@@ -297,16 +317,29 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </SectionCard>
       </section>
 
+      <section className="container-page pb-6">
+        <RelatedPages items={relatedPages} />
+      </section>
+
       {related.length > 0 ? (
-        <PageLayout
-          title="محصولات مرتبط"
-          eyebrow="پیشنهاد رولچی"
-          actionLabel="مشاهده همه"
-          actionHref={product.category ? `/products?category=${product.category.slug}` : "/products"}
-          className="pb-10"
-        >
+        <section className="container-page pb-10">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-xl font-black tracking-tight text-stone-900">
+              محصولات مرتبط
+            </h2>
+            <Link
+              href={
+                product.category
+                  ? `/products?category=${product.category.slug}`
+                  : "/products"
+              }
+              className="text-xs font-semibold text-brand-700 hover:underline"
+            >
+              مشاهده همه ←
+            </Link>
+          </div>
           <ProductGrid products={related} />
-        </PageLayout>
+        </section>
       ) : null}
     </>
   );

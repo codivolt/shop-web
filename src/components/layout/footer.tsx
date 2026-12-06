@@ -10,6 +10,7 @@ async function CopyrightYear() {
 const shopLinks = [
   { href: "/products", label: "همه محصولات رولچی" },
   { href: "/categories", label: "دسته‌بندی‌ها" },
+  { href: "/compare", label: "مقایسه محصولات" },
   { href: "/cart", label: "سبد خرید" },
 ];
 
@@ -63,7 +64,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-base text-white">فروشگاه رولچی</h3>
+            <h2 className="font-display text-base text-white">فروشگاه رولچی</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {shopLinks.map((link) => (
                 <li key={link.label}>
@@ -76,7 +77,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-base text-white">حساب من</h3>
+            <h2 className="font-display text-base text-white">حساب من</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {accountLinks.map((link) => (
                 <li key={link.label}>
@@ -87,7 +88,7 @@ export function Footer() {
               ))}
             </ul>
 
-            <h3 className="font-display mt-8 text-base text-white">تماس با ما</h3>
+            <h2 className="font-display mt-8 text-base text-white">تماس با ما</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li dir="ltr" className="text-right">{SITE.phone}</li>
               <li>{SITE.email}</li>
