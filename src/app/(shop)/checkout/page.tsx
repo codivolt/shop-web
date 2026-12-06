@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
@@ -161,7 +160,7 @@ function CheckoutView() {
     try {
       const order = await createOrder.mutateAsync({
         addressId: selectedAddressId,
-        deliveryMethodId: selectedDeliveryId || undefined,
+        deliveryMethodId: selectedDeliveryId,
         paymentMethod: selectedPaymentId,
         discountCode: appliedDiscountCode ?? undefined,
         items: items.map((item) => ({

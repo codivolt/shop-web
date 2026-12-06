@@ -2,20 +2,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
-vi.mock('./server', () => ({
-  buildQuery: (params: Record<string, unknown>) => {
-    const search = new URLSearchParams();
-    for (const [key, value] of Object.entries(params)) {
-      if (value === undefined || value === null || value === '') continue;
-      search.set(key, String(value));
-    }
-    const query = search.toString();
-    return query ? `?${query}` : '';
-  },
-  serverFetch: vi.fn(),
-}));
+vi.mock('./server', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./server')>();
+  return {
+    ...actual,
+    serverFetch: vi.fn(),
+  };
+});
 
-import { serverFetch } from './server';
+import { ApiError, serverFetch } from './server';
 import { getArticles, getArticleBySlug } from './articles';
 
 const mockedFetch = vi.mocked(serverFetch);
@@ -55,8 +50,14 @@ describe('getArticleBySlug', () => {
     expect(mockedFetch).toHaveBeenCalledWith('/articles/slug/a%20b');
   });
 
-  it('returns null on error', async () => {
+  it('rethrows non-404 errors', async () => {
     mockedFetch.mockRejectedValue(new Error('boom'));
+
+    await expect(getArticleBySlug('x')).rejects.toThrow('boom');
+  });
+
+  it('returns null when the article is not found', async () => {
+    mockedFetch.mockRejectedValue(new ApiError('not found', 404));
 
     await expect(getArticleBySlug('x')).resolves.toBeNull();
   });

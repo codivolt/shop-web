@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#06060a" />
+    <title>اتصال برقرار نشد | رولچی</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #06060a;
+        color: #fafaf9;
+        font-family: Vazirmatn, Tahoma, system-ui, sans-serif;
+        text-align: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        padding: 32px 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        background: #121218;
+      }
+      .logo {
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+        margin: 0 auto 20px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 1.25rem;
+      }
+      p {
+        margin: 0 0 24px;
+        line-height: 1.9;
+        color: #a8a29e;
+        font-size: 0.95rem;
+      }
+      button {
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 28px;
+        font: inherit;
+        font-weight: 700;
+        color: #06060a;
+        background: #f5d90a;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="logo" src="/pwa-192x192.png" alt="رولچی" width="88" height="88" />
+      <h1>به اینترنت وصل نیستید</h1>
+      <p>برای مشاهده‌ی فروشگاه، اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.</p>
+      <button type="button" onclick="window.location.reload()">تلاش دوباره</button>
+    </main>
+  </body>
+</html>

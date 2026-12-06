@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import toast from "react-hot-toast";
 
 import { RequireAuth } from "@/components/auth/require-auth";
+import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useOrder } from "@/hooks/use-orders";
+import { useCancelOrder, useOrder } from "@/hooks/use-orders";
 import { apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
 import {
@@ -31,6 +33,7 @@ function OrderDetailContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id") ?? "";
   const order = useOrder(id);
+  const cancelOrder = useCancelOrder();
 
   if (order.isLoading) {
     return (
@@ -63,6 +66,21 @@ function OrderDetailContent() {
   const status = ORDER_STATUS_META[data.status];
   const payment = PAYMENT_STATUS_META[data.paymentStatus];
   const currentStep = ORDER_PROGRESS_STEPS.findIndex((step) => step.status === data.status);
+  const canCancel = data.status === "pending" && data.paymentStatus === "unpaid";
+
+  const handleCancel = async () => {
+    const confirmed = window.confirm(
+      "سفارش لغو شود؟ موجودی محصولات آزاد می‌شود و این عمل قابل بازگشت نیست.",
+    );
+    if (!confirmed) return;
+
+    try {
+      await cancelOrder.mutateAsync(data.id);
+      toast.success("سفارش لغو شد");
+    } catch (error) {
+      toast.error(apiErrorMessage(error));
+    }
+  };
 
   return (
     <div className="py-10 container-page">
@@ -210,9 +228,29 @@ function OrderDetailContent() {
               </div>
             </dl>
 
-            <p className="mt-5 rounded-xl bg-stone-50 px-4 py-3 text-[11px] leading-5 text-stone-500 ring-1 ring-inset ring-stone-100">
-              در صورت نیاز به تغییر یا لغو سفارش، از طریق پشتیبانی اقدام کنید.
-            </p>
+            {canCancel && data.receiptDeadline ? (
+              <p className="mt-5 rounded-xl bg-amber-500/10 px-4 py-3 text-[11px] leading-5 text-amber-200 ring-1 ring-inset ring-amber-400/30">
+                مهلت واریز و بارگذاری رسید: {formatDateTime(data.receiptDeadline)}
+                <br />
+                در صورت عدم پرداخت تا این زمان، سفارش به‌صورت خودکار لغو می‌شود.
+              </p>
+            ) : null}
+
+            {canCancel ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="mt-3 w-full"
+                loading={cancelOrder.isPending}
+                onClick={handleCancel}
+              >
+                لغو سفارش
+              </Button>
+            ) : (
+              <p className="mt-5 rounded-xl bg-stone-50 px-4 py-3 text-[11px] leading-5 text-stone-500 ring-1 ring-inset ring-stone-100">
+                در صورت نیاز به تغییر یا لغو سفارش، از طریق پشتیبانی اقدام کنید.
+              </p>
+            )}
           </div>
         </aside>
       </div>

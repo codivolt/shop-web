@@ -203,8 +203,8 @@ export function LoginForm() {
         </aside>
 
         <div className="p-6 sm:p-10">
-          <div className="mb-8 flex items-center justify-between lg:hidden">
-            <Link href="/" className="flex items-center gap-2.5">
+          <div className="mb-8 flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-2.5 lg:hidden">
               <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/15">
                 <Image
                   src="/rollchi-logo.webp"
@@ -216,7 +216,10 @@ export function LoginForm() {
               </span>
               <span className="font-display text-lg text-white">{SITE.name}</span>
             </Link>
-            <Link href="/" className="text-xs font-semibold text-stone-500">
+            <Link
+              href="/"
+              className="text-xs font-semibold text-stone-500 transition hover:text-brand-300"
+            >
               بازگشت به فروشگاه
             </Link>
           </div>

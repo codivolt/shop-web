@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
+import { BackButton } from "@/components/ui/back-button";
 import { useAuthActions, useAuthState, displayName } from "@/hooks/use-auth";
 import { absoluteImage } from "@/lib/format";
 import { saveRecentSearch } from "@/lib/recent-searches";
@@ -18,6 +19,8 @@ import { UserMenu } from "./header/user-menu";
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { user, isAuthenticated, hydrated } = useAuthState();
   const { logout } = useAuthActions();
   const avatarSrc = absoluteImage(user?.avatarUrl);
@@ -48,6 +51,7 @@ export function Header() {
     <header className="sticky top-0 z-50">
       <div className="border-b border-white/10 bg-ink-950/85 backdrop-blur-md">
         <div className="container-page flex h-16 items-center gap-2 sm:gap-4">
+          {!isHome ? <BackButton /> : null}
           <Link href="/" aria-label={SITE.name} className="group flex shrink-0 items-center gap-2.5">
             <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/20">
               <Image

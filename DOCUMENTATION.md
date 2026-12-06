@@ -19,7 +19,7 @@
 | Axios | 1.21+ | HTTP Client |
 | React Hook Form | 7.92+ | مدیریت فرم‌ها |
 | Zod | 4.6+ | اعتبارسنجی اسکیم‌ها |
-| @ducanh2912/next-pwa | 10.2.9 | PWA / Service Worker |
+| PWA | دستساز | Manifest + Service Worker بدون build plugin |
 
 ---
 
@@ -27,10 +27,13 @@
 
 ```
 web/
-├── public/                      # استاتیک‌ها (manifest، icons، favicon)
-│   ├── manifest.json            # PWA Manifest (RTL، فارسی)
+├── public/                      # استاتیک‌ها (manifest، icons، service worker)
+│   ├── sw.js                    # Service Worker (production)
+│   ├── offline.html             # صفحه‌ی آفلاین
 │   ├── pwa-192x192.png          # آیکون PWA 192px
-│   └── pwa-512x512.png          # آیکون PWA 512px
+│   ├── pwa-512x512.png          # آیکون PWA 512px
+│   ├── pwa-maskable-512x512.png # آیکون maskable
+│   └── apple-touch-icon.png     # آیکون iOS 180px
 ├── src/
 │   ├── app/                     # App Router (Next.js 13+)
 │   │   ├── (auth)/              # Route Group: احراز هویت
@@ -148,17 +151,19 @@ web/
 ## 📱 PWA (Progressive Web App)
 
 ### تنظیمات
-- **Plugin**: `@ducanh2912/next-pwa` (Workbox-powered)
-- **Manifest**: `public/manifest.json` (نام فارسی، RTL، icons)
-- **Service Worker**: `sw.js` + `workbox-*.js` در build تولید می‌شود
-- **Caching Strategy**: NetworkFirst برای API، CacheFirst برای استاتیک‌ها
-- **Offline Support**: Runtime caching برای درخواست‌های شبکه
+- **Manifest**: `src/app/manifest.ts` → `/manifest.webmanifest` (فارسی، RTL، icons، shortcuts)
+- **Service Worker**: `public/sw.js` (بدون build plugin؛ در production ثبت می‌شود)
+- **Registration**: `src/components/pwa/service-worker-register.tsx` در `layout.tsx`
+- **Caching Strategy**: CacheFirst برای `/_next/static/*` و فونت‌ها، NetworkFirst برای صفحات
+- **Offline Support**: صفحه‌ی `public/offline.html` برای ناوبری بدون اینترنت
+- **نصب**: فقط روی HTTPS (یا localhost)؛ آیکون ۱۹۲/۵۱۲، maskable و apple-touch کامل است
 
 ### فایل‌ها
-- `next.config.ts` - Config PWA با `workboxOptions.runtimeCaching`
-- `public/manifest.json` - Metadata نصب
-- `public/pwa-192x192.png`، `pwa-512x512.png` - آیکون‌ها
-- `src/app/layout.tsx` - `manifest`، `apple` icon، `themeColor` در metadata
+- `src/app/manifest.ts` - Metadata نصب
+- `public/sw.js` - Service Worker (با تغییر محتوا `VERSION` را افزایش دهید)
+- `public/offline.html` - Fallback آفلاین
+- `public/pwa-*.png`، `apple-touch-icon.png` - آیکون‌ها
+- `src/app/layout.tsx` - `appleWebApp`، `themeColor` و ثبت service worker
 
 ---
 
@@ -254,5 +259,4 @@ CMD ["node", "server.js"]
 - [Tailwind CSS v4](https://tailwindcss.com/docs)
 - [TanStack Query](https://tanstack.com/query/latest)
 - [Redux Toolkit](https://redux-toolkit.js.org/)
-- [@ducanh2912/next-pwa](https://ducanh-next-pwa.vercel.app/)
 - [Zod](https://zod.dev/)

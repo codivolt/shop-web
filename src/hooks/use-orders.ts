@@ -43,7 +43,7 @@ export function useCreateOrder() {
   return useMutation({
     mutationFn: async (input: {
       addressId: string;
-      deliveryMethodId?: string;
+      deliveryMethodId: string;
       paymentMethod?: string;
       discountCode?: string;
       items: { productId: string; quantity: number }[];
@@ -58,8 +58,23 @@ export function useCreateOrder() {
   });
 }
 
-export function useUploadReceipt() {
+export function useCancelOrder() {
+  const queryClient = useQueryClient();
+  const { token } = useAuthState();
+
   return useMutation({
+    mutationFn: async (orderId: string) => {
+      const { data } = await http.post<Order>(`/orders/${orderId}/cancel`);
+      return data;
+    },
+    onSuccess: (order) => {
+      queryClient.setQueryData([...orderKey(token), "detail", order.id], order);
+      void queryClient.invalidateQueries({ queryKey: ["orders", token] });
+    },
+  });
+}
+
+export function useUploadReceipt() {  return useMutation({
     mutationFn: async (input: {
       orderId: string;
       file: File;

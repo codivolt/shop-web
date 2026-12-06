@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lalezar, Vazirmatn } from "next/font/google";
 
+import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { Providers } from "./providers";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -55,9 +56,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
-    apple: "/pwa-192x192.png",
+    apple: "/apple-touch-icon.png",
   },
-  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: SITE.name,
+    statusBarStyle: "default",
+  },
+  other: {
+    // Next only emits the generic variant; older iOS still reads this one.
+    "apple-mobile-web-app-capable": "yes",
+  },
   formatDetection: { telephone: false },
 };
 
@@ -95,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <ServiceWorkerRegister />
         <Providers>{children}</Providers>
       </body>
     </html>
