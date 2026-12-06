@@ -113,9 +113,10 @@ export function useClearCart() {
 
 export function useMergeGuestCart() {
   const queryClient = useQueryClient();
+  const { token } = useAuthState();
 
   return useMutation({
-    mutationFn: mergeGuestCartIntoServer,
+    mutationFn: () => mergeGuestCartIntoServer(token),
     onSuccess: (merged) => {
       if (merged) {
         void queryClient.invalidateQueries({ queryKey: cartPrefix });

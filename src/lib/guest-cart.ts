@@ -2,6 +2,8 @@ import { http } from "./api/client";
 import type { CartItem, CartLineProduct } from "./types";
 
 const GUEST_CART_STORAGE_KEY = "shoplab.guest_cart";
+// نشانه‌ی ادغام موفق برای یک نشست (توکن) مشخص؛ تا در هر mount دوباره ادغام نشود.
+const GUEST_CART_MERGED_KEY = "shoplab.guest_cart_merged_for";
 
 function isStorageAvailable(): boolean {
   return typeof window !== "undefined";
@@ -91,9 +93,32 @@ export function removeGuestCartItem(id: string): CartItem[] {
   return writeGuestCart(readGuestCart().filter((item) => item.id !== id));
 }
 
-export async function mergeGuestCartIntoServer(): Promise<boolean> {
+// ادغام‌های هم‌زمان (مثلاً اجرای دوباره‌ی effect در حالت توسعه) باید یک بار انجام شوند.
+const mergePromises = new Map<string, Promise<boolean>>();
+
+export function mergeGuestCartIntoServer(
+  sessionKey?: string | null,
+): Promise<boolean> {
+  const key = sessionKey || "__anonymous__";
+  const existing = mergePromises.get(key);
+  if (existing) return existing;
+
+  const tracked = performMerge(sessionKey).finally(() => {
+    mergePromises.delete(key);
+  });
+  mergePromises.set(key, tracked);
+  return tracked;
+}
+
+async function performMerge(sessionKey?: string | null): Promise<boolean> {
+  if (sessionKey && wasGuestCartMerged(sessionKey)) return false;
+
   const items = readGuestCart();
-  if (items.length === 0) return false;
+  if (items.length === 0) {
+    // چیزی برای ادغام نیست؛ همین را برای این نشست به خاطر می‌سپاریم.
+    if (sessionKey) markGuestCartMerged(sessionKey);
+    return false;
+  }
 
   const failed: CartItem[] = [];
 
@@ -111,7 +136,29 @@ export async function mergeGuestCartIntoServer(): Promise<boolean> {
     }),
   );
 
+  // POST /cart مقدار را به تعداد فعلی سبد اضافه می‌کند؛ بنابراین آیتم‌های
+  // ادغام‌شده باید فوراً از حافظه‌ی مهمان حذف شوند تا ادغام مجدد تعداد را زیاد نکند.
   writeGuestCart(failed);
 
+  if (sessionKey && failed.length === 0) markGuestCartMerged(sessionKey);
+
   return failed.length < items.length;
+}
+
+export function wasGuestCartMerged(sessionKey: string): boolean {
+  if (!isStorageAvailable() || !sessionKey) return false;
+
+  try {
+    return window.localStorage.getItem(GUEST_CART_MERGED_KEY) === sessionKey;
+  } catch {
+    return false;
+  }
+}
+
+function markGuestCartMerged(sessionKey: string): void {
+  try {
+    window.localStorage.setItem(GUEST_CART_MERGED_KEY, sessionKey);
+  } catch {
+    // حافظه در دسترس نیست؛ ادغام بعدی فقط روی آیتم‌های ناموفق انجام می‌شود.
+  }
 }

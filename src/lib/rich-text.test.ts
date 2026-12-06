@@ -30,7 +30,7 @@ describe('sanitizeRichText', () => {
     const out = sanitizeRichText(
       '<p style="text-align: center; color: red">x</p>',
     );
-    expect(out).toContain('style="text-align: center"');
+    expect(out).toMatch(/style="text-align:\s*center"/);
     expect(out).not.toContain('color');
   });
 

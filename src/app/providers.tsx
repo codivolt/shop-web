@@ -29,7 +29,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
     if (session.token && session.user) {
       store.dispatch(setSession({ token: session.token, user: session.user }));
-      void mergeGuestCartIntoServer().then((merged) => {
+      void mergeGuestCartIntoServer(session.token).then((merged) => {
         if (merged) {
           void queryClient.invalidateQueries({ queryKey: ["cart"] });
         }

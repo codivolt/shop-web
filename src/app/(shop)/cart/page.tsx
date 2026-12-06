@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 import { Button, EmptyState, PageLayout, CartItemCard, OrderSummary } from "@/components/ui";
@@ -14,6 +15,14 @@ import {
 import { apiErrorMessage } from "@/lib/api/client";
 import { formatNumber } from "@/lib/format";
 
+const QUANTITY_DEBOUNCE_MS = 400;
+
+interface PendingQuantityUpdate {
+  desired: number;
+  running: boolean;
+  timer: ReturnType<typeof setTimeout> | null;
+}
+
 export default function CartPage() {
   return <CartView />;
 }
@@ -25,6 +34,96 @@ function CartView() {
   const subtotal = items.reduce((sum, item) => sum + Number(item.totalPrice || 0), 0);
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
+
+  // عدد نمایشی هر ردیف تا وقتی سرور با آخرین مقدار هماهنگ شود.
+  const [drafts, setDrafts] = useState<Record<string, number>>({});
+  // برای هر آیتم فقط یک زنجیره درخواست داریم تا PUTها به ترتیب و با آخرین مقدار ارسال شوند.
+  const queues = useRef<Map<string, PendingQuantityUpdate>>(new Map());
+
+  useEffect(() => {
+    const pending = queues.current;
+    return () => {
+      pending.forEach((state) => {
+        if (state.timer) clearTimeout(state.timer);
+      });
+      pending.clear();
+    };
+  }, []);
+
+  const flushQueue = useCallback(
+    async (id: string) => {
+      const state = queues.current.get(id);
+      if (!state || state.running) return;
+
+      state.running = true;
+      let lastSent: number | null = null;
+
+      try {
+        // تا وقتی مقدار جدیدتری ثبت شده، به ترتیب و یکی‌یکی ارسال می‌کنیم.
+        while (state.desired !== lastSent) {
+          lastSent = state.desired;
+          await updateItem.mutateAsync({ id, quantity: lastSent });
+          // اگر آیتم حذف شده باشد، ادامه‌دادن زنجیره بی‌معناست.
+          if (!queues.current.has(id)) return;
+        }
+
+        queues.current.delete(id);
+        await cart.refetch().catch(() => undefined);
+        setDrafts((prev) => {
+          if (queues.current.has(id)) return prev;
+          if (prev[id] !== lastSent) return prev;
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
+      } catch (error) {
+        queues.current.delete(id);
+        setDrafts((prev) => {
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
+        toast.error(apiErrorMessage(error));
+      } finally {
+        state.running = false;
+      }
+    },
+    [cart, updateItem],
+  );
+
+  const handleQuantityChange = (id: string, next: number) => {
+    setDrafts((prev) => ({ ...prev, [id]: next }));
+
+    const state = queues.current.get(id) ?? {
+      desired: next,
+      running: false,
+      timer: null,
+    };
+    state.desired = next;
+    if (state.timer) clearTimeout(state.timer);
+    state.timer = setTimeout(() => {
+      state.timer = null;
+      void flushQueue(id);
+    }, QUANTITY_DEBOUNCE_MS);
+    queues.current.set(id, state);
+  };
+
+  const handleRemove = (id: string) => {
+    // اگر هنوز به‌روزرسانی تعداد در صف است، آن را لغو می‌کنیم تا با حذف تداخل نکند.
+    const state = queues.current.get(id);
+    if (state?.timer) clearTimeout(state.timer);
+    queues.current.delete(id);
+    setDrafts((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+
+    removeItem.mutate(id, {
+      onSuccess: () => toast.success("محصول از سبد حذف شد"),
+      onError: (error: Error) => toast.error(apiErrorMessage(error)),
+    });
+  };
 
   return (
     <PageLayout
@@ -86,14 +185,9 @@ function CartView() {
               <CartItemCard
                 key={item.id}
                 product={item.product}
-                quantity={item.quantity}
-                onQuantityChange={(next) => updateItem.mutate({ id: item.id, quantity: next })}
-                onRemove={() =>
-                  removeItem.mutate(item.id, {
-                    onSuccess: () => toast.success("محصول از سبد حذف شد"),
-                    onError: (error: Error) => toast.error(apiErrorMessage(error)),
-                  })
-                }
+                quantity={drafts[item.id] ?? item.quantity}
+                onQuantityChange={(next) => handleQuantityChange(item.id, next)}
+                onRemove={() => handleRemove(item.id)}
                 isUpdating={updateItem.isPending}
                 isRemoving={removeItem.isPending}
               />

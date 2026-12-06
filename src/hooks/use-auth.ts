@@ -28,7 +28,7 @@ export function useAuthActions() {
 
   const login = async (auth: AuthResponse) => {
     saveSession(auth);
-    await mergeGuestCartIntoServer().catch(() => false);
+    await mergeGuestCartIntoServer(auth.access_token).catch(() => false);
     dispatch(setSession({ token: auth.access_token, user: auth.user }));
     await queryClient.invalidateQueries();
   };

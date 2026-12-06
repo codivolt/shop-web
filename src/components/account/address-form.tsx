@@ -9,9 +9,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { useCreateAddress, useUpdateAddress } from "@/hooks/use-addresses";
 import { apiErrorMessage } from "@/lib/api/client";
+import { fetchNominatim, NominatimTimeoutError } from "@/lib/nominatim";
 import { addressSchema, type AddressFormValues } from "@/lib/validation";
 import type { Address } from "@/lib/types";
 import { MapPicker, type PickedLocation } from "./map-picker";
+
+interface NominatimSearchResult {
+  lat?: string;
+  lon?: string;
+}
 
 export function AddressForm({
   onCreated,
@@ -61,24 +67,32 @@ export function AddressForm({
   const onSubmit = handleSubmit(async (values) => {
     try {
       let picked = coords;
+      let geocodeFailed = false;
       if (!picked) {
+        const q = [values.province, values.city, values.addressLine]
+          .filter(Boolean)
+          .join(" ");
         try {
-          const q = [values.province, values.city, values.addressLine]
-            .filter(Boolean)
-            .join(" ");
-          const res = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=fa&q=${encodeURIComponent(q)}`,
-          );
-          const data = await res.json();
+          const data = await fetchNominatim<NominatimSearchResult[]>("search", {
+            limit: 1,
+            q,
+          });
           if (data && data[0]) {
             picked = { lat: Number(data[0].lat), lng: Number(data[0].lon) };
           }
-        } catch {
-          // ignore geocode failure
+        } catch (error) {
+          geocodeFailed = true;
+          toast.error(
+            error instanceof NominatimTimeoutError
+              ? "زمان جست‌وجوی آدرس به پایان رسید؛ لطفاً محل را روی نقشه انتخاب کنید."
+              : "جست‌وجوی آدرس انجام نشد؛ لطفاً محل را روی نقشه انتخاب کنید.",
+          );
         }
       }
       if (!picked) {
-        toast.error("لطفاً محل آدرس را روی نقشه انتخاب کنید");
+        if (!geocodeFailed) {
+          toast.error("لطفاً محل آدرس را روی نقشه انتخاب کنید");
+        }
         return;
       }
       const payload = {

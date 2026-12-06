@@ -12,6 +12,7 @@ import { DiscountStep } from "@/components/checkout/discount-step";
 import { PaymentStep } from "@/components/checkout/payment-step";
 import { RequireAuth } from "@/components/auth/require-auth";
 import {
+  Button,
   EmptyState,
   PageLayout,
   OrderItemList,
@@ -83,6 +84,11 @@ function CheckoutView() {
   const totalAmount = Number(subtotal) + Number(deliveryPrice) - Number(discountAmount);
   const needsReceipt = requiresReceipt(selectedPayment?.type);
   const formVisible = showForm || (!addresses.isLoading && addressList.length === 0);
+  const dataLoadFailed =
+    cart.isError ||
+    addresses.isError ||
+    delivery.isError ||
+    paymentAccounts.isError;
 
   const handleApplyDiscount = async () => {
     if (!discountCode.trim()) {
@@ -119,6 +125,22 @@ function CheckoutView() {
   };
 
   const handleSubmit = async () => {
+    if (cart.isError) {
+      toast.error("سبد خرید بارگذاری نشد؛ ابتدا با «تلاش دوباره» آن را دریافت کنید");
+      return;
+    }
+    if (addresses.isError) {
+      toast.error("فهرست آدرس‌ها بارگذاری نشد؛ ابتدا دوباره تلاش کنید");
+      return;
+    }
+    if (delivery.isError) {
+      toast.error("روش‌های ارسال بارگذاری نشد؛ ابتدا دوباره تلاش کنید");
+      return;
+    }
+    if (paymentAccounts.isError) {
+      toast.error("روش‌های پرداخت بارگذاری نشد؛ ابتدا دوباره تلاش کنید");
+      return;
+    }
     if (!selectedAddressId) {
       toast.error("ابتدا آدرس تحویل را انتخاب کنید");
       return;
@@ -185,6 +207,23 @@ function CheckoutView() {
     );
   }
 
+  if (cart.isError) {
+    return (
+      <PageLayout
+        title="تکمیل سفارش"
+        description="روش ارسال، آدرس و روش پرداخت را بررسی کنید و سفارش را نهایی کنید."
+        breadcrumbs={[{ label: "خانه", href: "/" }, { label: "تسویه حساب" }]}
+      >
+        <EmptyState
+          title="دریافت سبد خرید ممکن نشد"
+          description={apiErrorMessage(cart.error)}
+        >
+          <Button onClick={() => void cart.refetch()}>تلاش دوباره</Button>
+        </EmptyState>
+      </PageLayout>
+    );
+  }
+
   if (items.length === 0) {
     return (
       <PageLayout
@@ -213,12 +252,26 @@ function CheckoutView() {
     >
       <div className="grid items-start gap-3 lg:grid-cols-[1fr_380px]">
         <div className="space-y-3">
+          {delivery.isError ? (
+            <LoadErrorNotice
+              title="دریافت روش‌های ارسال ممکن نشد"
+              description={apiErrorMessage(delivery.error)}
+              onRetry={() => void delivery.refetch()}
+            />
+          ) : null}
           <DeliveryStep
             methods={deliveryMethods}
             selectedId={selectedDeliveryId}
             onSelect={setPickedDeliveryId}
           />
 
+          {addresses.isError ? (
+            <LoadErrorNotice
+              title="دریافت آدرس‌ها ممکن نشد"
+              description={apiErrorMessage(addresses.error)}
+              onRetry={() => void addresses.refetch()}
+            />
+          ) : null}
           <AddressStep
             addresses={addressList}
             selectedId={selectedAddressId}
@@ -229,6 +282,13 @@ function CheckoutView() {
             onCreated={handleAddressCreated}
           />
 
+          {paymentAccounts.isError ? (
+            <LoadErrorNotice
+              title="دریافت روش‌های پرداخت ممکن نشد"
+              description={apiErrorMessage(paymentAccounts.error)}
+              onRetry={() => void paymentAccounts.refetch()}
+            />
+          ) : null}
           <PaymentStep
             accounts={accounts}
             selectedId={selectedPaymentId}
@@ -259,7 +319,10 @@ function CheckoutView() {
           loading={createOrder.isPending || uploadReceipt.isPending}
           disabled={
             !orderPlaced &&
-            (!selectedAddressId || !selectedDeliveryId || !selectedPaymentId)
+            (dataLoadFailed ||
+              !selectedAddressId ||
+              !selectedDeliveryId ||
+              !selectedPaymentId)
           }
           onAction={
             orderPlaced
@@ -277,5 +340,31 @@ function CheckoutView() {
         />
       </div>
     </PageLayout>
+  );
+}
+
+function LoadErrorNotice({
+  title,
+  description,
+  onRetry,
+}: {
+  title: string;
+  description: string;
+  onRetry: () => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-300/60 bg-rose-50 px-4 py-3">
+      <div className="min-w-0">
+        <p className="text-xs font-bold text-rose-800">{title}</p>
+        <p className="mt-1 text-[11px] leading-5 text-rose-700">{description}</p>
+      </div>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="text-xs font-semibold text-brand-700 hover:underline"
+      >
+        تلاش دوباره
+      </button>
+    </div>
   );
 }
