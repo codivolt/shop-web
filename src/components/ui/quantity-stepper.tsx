@@ -18,12 +18,12 @@ export function QuantityStepper({
   size?: "sm" | "md";
 }) {
   const buttonClass =
-    "flex items-center justify-center text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 disabled:opacity-40 disabled:hover:bg-transparent";
+    "flex items-center justify-center text-stone-500 text-stroke-black-sm transition hover:bg-white/10 hover:text-white disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
     <div
       className={cn(
-        "inline-flex items-center overflow-hidden rounded-xl border border-stone-200 bg-white",
+        "inline-flex items-center overflow-hidden rounded-xl border border-white/10 glass-soft",
         size === "sm" ? "h-9" : "h-11",
         disabled && "opacity-60",
       )}
@@ -46,7 +46,7 @@ export function QuantityStepper({
       </button>
       <span
         className={cn(
-          "min-w-8 text-center text-sm font-bold text-stone-800 tabular-nums",
+          "min-w-8 text-center text-sm font-bold text-white text-stroke-black tabular-nums",
           size === "sm" ? "px-1" : "px-2",
         )}
       >

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ProductImage } from "@/components/product/product-image";
+import { QuickAdd } from "@/components/product/quick-add";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber, formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
@@ -41,37 +42,23 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="min-h-11">
           <Link
             href={`/products/${product.slug}`}
-            className="line-clamp-2 text-sm font-bold leading-6 text-stone-800 transition hover:text-brand-300"
+            className="line-clamp-2 text-sm font-bold leading-6 text-white text-stroke-black transition hover:text-brand-300"
           >
             {product.name}
           </Link>
           {product.brand ? (
-            <p className="mt-1 text-xs text-stone-400">{product.brand.name}</p>
+            <p className="mt-1 text-xs text-stone-400 text-stroke-black-sm">{product.brand.name}</p>
           ) : null}
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-2">
+        <div className="mt-auto space-y-3">
           <div>
             <span className="text-[11px] text-stone-400">قیمت</span>
             <p className="text-base font-black text-white">
               {formatPrice(product.price)}
             </p>
           </div>
-          <Link
-            href={`/products/${product.slug}`}
-            aria-label={`مشاهده ${product.name}`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-stone-400 transition hover:bg-brand-500 hover:text-ink-950"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path
-                d="M15 6l-6 6 6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+          <QuickAdd product={product} />
         </div>
       </div>
     </article>

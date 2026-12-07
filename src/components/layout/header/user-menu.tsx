@@ -70,10 +70,10 @@ export function UserMenu({
           className="rounded-xl ring-2 ring-white/20 w-8 h-8 text-xs"
         />
         <span className="hidden sm:flex flex-col items-start min-w-0">
-          <span className="max-w-[7.5rem] font-bold text-stone-800 text-xs truncate">
+          <span className="max-w-[7.5rem] font-bold text-white text-stroke-black-sm text-xs truncate">
             {name}
           </span>
-          <span className="font-medium text-[10px] text-stone-400">
+          <span className="font-medium text-[10px] text-stone-400 text-stroke-black-sm">
             {user?.role === "admin" ? "مدیر فروشگاه" : "حساب کاربری"}
           </span>
         </span>
@@ -109,22 +109,22 @@ export function UserMenu({
       >
         <div className="relative bg-gradient-to-br from-brand-500/20 via-ink-800 to-ink-800 p-4 overflow-hidden">
           <span className="-top-8 -left-6 absolute bg-splash-violet/30 blur-2xl rounded-full w-20 h-20" />
-          <div className="relative flex items-center gap-3">
-            <UserAvatar
-              src={avatarSrc}
-              name={name}
-              className="shadow-brand-900/10 shadow-md rounded-2xl ring-2 ring-white w-12 h-12 text-base"
-            />
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <p className="font-black text-stone-900 text-sm truncate">{name}</p>
-                {user?.role === "admin" ? <Badge tone="brand">مدیر</Badge> : null}
+            <div className="relative flex items-center gap-3">
+              <UserAvatar
+                src={avatarSrc}
+                name={name}
+                className="shadow-brand-900/10 shadow-md rounded-2xl ring-2 ring-white w-12 h-12 text-base"
+              />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <p className="font-black text-white text-stroke-black text-sm truncate">{name}</p>
+                  {user?.role === "admin" ? <Badge tone="brand">مدیر</Badge> : null}
+                </div>
+                <p className="mt-0.5 font-medium text-[11px] text-stone-400 text-stroke-black-sm" dir="ltr">
+                  {user?.phone ?? "—"}
+                </p>
               </div>
-              <p className="mt-0.5 font-medium text-[11px] text-stone-500" dir="ltr">
-                {user?.phone ?? "—"}
-              </p>
             </div>
-          </div>
         </div>
 
         <div className="p-1.5">

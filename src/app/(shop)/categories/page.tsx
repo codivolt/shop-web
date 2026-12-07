@@ -34,21 +34,21 @@ export default async function CategoriesPage() {
               <Link
                 key={category.id}
                 href={`/products?category=${category.slug}`}
-                className="group flex flex-col rounded-3xl border border-stone-200/80 bg-white p-6 transition hover:border-brand-200 hover:shadow-lg hover:shadow-stone-900/5"
+                className="group flex flex-col rounded-3xl glass-panel p-6 transition hover:border-brand-400/40 hover:shadow-lg"
               >
                 <div className="flex items-start justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-sm font-black text-brand-700">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl glass-soft text-sm font-black text-brand-300">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] font-bold text-stone-600 transition group-hover:bg-brand-700 group-hover:text-white">
+                  <span className="rounded-full glass-soft px-3 py-1.5 text-[11px] font-bold text-stone-600 text-stroke-black-sm transition group-hover:glass-panel group-hover:text-white">
                     مشاهده محصولات
                   </span>
                 </div>
 
-                <p className="mt-5 text-lg font-black text-stone-900 transition hover:text-brand-800">
+                <p className="mt-5 text-lg font-black text-white text-stroke-black transition hover:text-brand-300">
                   {category.name}
                 </p>
-                <p className="mt-2 min-h-10 text-xs leading-5 text-stone-500">
+                <p className="mt-2 min-h-10 text-xs leading-5 text-stone-500 text-stroke-black-sm">
                   {category.description ?? "محصولات این دسته‌بندی را ببینید."}
                 </p>
 
@@ -58,7 +58,7 @@ export default async function CategoriesPage() {
                       <Link
                         key={child.id}
                         href={`/products?category=${child.slug}`}
-                        className="rounded-full border border-stone-200 px-3 py-1.5 text-[11px] font-semibold text-stone-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800"
+                        className="rounded-full border border-white/10 glass-soft px-3 py-1.5 text-[11px] font-semibold text-stone-600 text-stroke-black-sm transition hover:border-white/20 hover:glass-panel hover:text-white"
                       >
                         {child.name}
                       </Link>

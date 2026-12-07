@@ -50,7 +50,7 @@ export function Pagination({
         <Link
           href={makeHref(page - 1)}
           rel="prev"
-          className={cn(itemClass, "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50")}
+          className={cn(itemClass, "border border-white/10 glass-soft text-stone-500 hover:glass-panel hover:text-white")}
         >
           قبلی
         </Link>
@@ -58,7 +58,7 @@ export function Pagination({
 
       {pageWindow(page, totalPages).map((item, index) =>
         item === "dots" ? (
-          <span key={`dots-${index}`} className="px-1 text-stone-400">
+          <span key={`dots-${index}`} className="px-1 text-stone-400 text-stroke-black-sm">
             …
           </span>
         ) : (
@@ -69,8 +69,8 @@ export function Pagination({
             className={cn(
               itemClass,
               item === page
-                ? "bg-brand-700 text-white shadow-md shadow-brand-700/25"
-                : "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50",
+                ? "glass-strong text-white shadow-md shadow-brand-700/25"
+                : "border border-white/10 glass-soft text-stone-500 hover:glass-panel hover:text-white",
             )}
           >
             {formatNumber(item)}
@@ -82,7 +82,7 @@ export function Pagination({
         <Link
           href={makeHref(page + 1)}
           rel="next"
-          className={cn(itemClass, "border border-stone-200 bg-white text-stone-600 hover:bg-stone-50")}
+          className={cn(itemClass, "border border-white/10 glass-soft text-stone-500 hover:glass-panel hover:text-white")}
         >
           بعدی
         </Link>

@@ -24,16 +24,16 @@ export function StreetShowcase() {
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent"
           />
-          <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-            <span>
-              <span className="sticker">HAND ROLLED</span>
-              <span className="mt-2 block font-display text-2xl text-white sm:text-3xl">
-                رول خودت رو بپیچ
+            <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+              <span>
+                <span className="sticker">HAND ROLLED</span>
+                <span className="mt-2 block font-display text-2xl text-white text-stroke-black sm:text-3xl">
+                  رول خودت رو بپیچ
+                </span>
+                <span className="mt-1 block text-[11px] text-stone-400 text-stroke-black-sm">
+                  کاغذ، فیلتر و چرخ رول برای رولی که اندازه‌ی دست خودت باشه
+                </span>
               </span>
-              <span className="mt-1 block text-[11px] text-stone-400">
-                کاغذ، فیلتر و چرخ رول برای رولی که اندازه‌ی دست خودت باشه
-              </span>
-            </span>
             <span
               aria-hidden
               className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition group-hover:bg-white group-hover:text-ink-950"
@@ -59,16 +59,16 @@ export function StreetShowcase() {
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent"
           />
-          <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-            <span>
-              <span className="sticker sticker-magenta">STREET LEVEL</span>
-              <span className="mt-2 block font-display text-2xl text-white sm:text-3xl">
-                طعم خیابون
+            <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+              <span>
+                <span className="sticker sticker-magenta">STREET LEVEL</span>
+                <span className="mt-2 block font-display text-2xl text-white text-stroke-black sm:text-3xl">
+                  طعم خیابون
+                </span>
+                <span className="mt-1 block text-[11px] text-stone-400 text-stroke-black-sm">
+                  از گرافیتی دیوار تا جیب تو؛ همون حس شهر
+                </span>
               </span>
-              <span className="mt-1 block text-[11px] text-stone-400">
-                از گرافیتی دیوار تا جیب تو؛ همون حس شهر
-              </span>
-            </span>
             <span
               aria-hidden
               className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition group-hover:bg-white group-hover:text-ink-950"

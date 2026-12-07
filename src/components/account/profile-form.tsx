@@ -76,8 +76,8 @@ export function ProfileForm({ onDone }: { onDone?: () => void }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4 rounded-2xl border border-stone-200 bg-stone-50/60 p-4">
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-brand-100">
+      <div className="flex items-center gap-4 rounded-2xl glass-panel p-4">
+        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-brand-500/15">
           {avatarSrc ? (
             <Image
               src={avatarSrc}
@@ -88,7 +88,7 @@ export function ProfileForm({ onDone }: { onDone?: () => void }) {
               className="object-cover"
             />
           ) : (
-            <span className="flex h-full w-full items-center justify-center text-2xl font-black text-brand-800">
+            <span className="flex h-full w-full items-center justify-center text-2xl font-black text-brand-300">
               {displayName(user).slice(0, 1)}
             </span>
           )}
@@ -100,8 +100,8 @@ export function ProfileForm({ onDone }: { onDone?: () => void }) {
         </div>
 
         <div>
-          <p className="text-xs font-bold text-stone-700">عکس پروفایل</p>
-          <p className="mt-1 text-[11px] leading-5 text-stone-400">
+          <p className="text-xs font-bold text-stone-700 text-stroke-black-sm">عکس پروفایل</p>
+          <p className="mt-1 text-[11px] leading-5 text-stone-400 text-stroke-black-sm">
             تصویر مربعی، JPG یا PNG، حداکثر ۲ مگابایت
           </p>
           <Button
@@ -128,16 +128,16 @@ export function ProfileForm({ onDone }: { onDone?: () => void }) {
       </div>
 
       {user?.referralCode && (
-        <div className="rounded-2xl border border-stone-200 bg-stone-50/60 p-4">
+        <div className="rounded-2xl glass-panel p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-stone-700">کد رفرال شما</p>
-              <p className="mt-1 text-[11px] leading-5 text-stone-400">
+              <p className="text-xs font-bold text-stone-700 text-stroke-black-sm">کد رفرال شما</p>
+              <p className="mt-1 text-[11px] leading-5 text-stone-400 text-stroke-black-sm">
                 این کد را با دوستان خود به اشتراک بگذارید تا از تخفیف‌ها بهره‌مند شوند.
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <div className="font-mono text-base font-medium text-stone-900 tracking-wider select-all">
+              <div className="font-mono text-base font-medium text-white text-stroke-black tracking-wider select-all">
                 {user.referralCode}
               </div>
               <Button
@@ -176,7 +176,7 @@ export function ProfileForm({ onDone }: { onDone?: () => void }) {
           />
         </div>
 
-        <div className="rounded-xl bg-stone-50 px-4 py-3 text-[11px] leading-5 text-stone-500">
+        <div className="rounded-xl glass-soft px-4 py-3 text-[11px] leading-5 text-stone-500 text-stroke-black-sm">
           شماره موبایل و ایمیل حساب قابل ویرایش نیستند؛ برای تغییر شماره با
           پشتیبانی در تماس باشید.
         </div>

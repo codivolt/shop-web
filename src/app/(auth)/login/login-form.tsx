@@ -139,8 +139,8 @@ export function LoginForm() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-2xl shadow-stone-900/10 lg:grid-cols-[1fr_1.05fr]">
-        <aside className="relative hidden overflow-hidden bg-ink-900 p-10 text-white lg:flex lg:flex-col lg:justify-between">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] glass-panel lg:grid-cols-[1fr_1.05fr]">
+        <aside className="relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col lg:justify-between">
           <div className="hero-grid absolute inset-0 opacity-40" />
           <div className="splash-field absolute inset-0" />
           <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-600/25 blur-3xl" />
@@ -158,24 +158,24 @@ export function LoginForm() {
                 />
               </span>
               <div>
-                <p className="font-display text-lg">{SITE.name}</p>
-                <p className="text-[11px] text-stone-400">{SITE.tagline}</p>
+                <p className="font-display text-lg text-white text-stroke-black">{SITE.name}</p>
+                <p className="text-[11px] text-stone-400 text-stroke-black-sm">{SITE.tagline}</p>
               </div>
             </Link>
 
-            <h1 className="font-display mt-14 text-4xl leading-[1.5]">
+            <h1 className="font-display mt-14 text-4xl leading-[1.5] text-white text-stroke-black">
               خوش برگشتی،
               <br />
               <span className="text-splash">رولت رو ادامه بده</span>
             </h1>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-stone-400">
-              با شماره موبایل নিজت وارد شو؛ بدون رمز عبور، در چند ثانیه. سفارش‌ها،
+            <p className="mt-5 max-w-sm text-sm leading-7 text-stone-400 text-stroke-black-sm">
+              با شماره موبایل خودت وارد شو؛ بدون رمز عبور، در چند ثانیه. سفارش‌ها،
               آدرس‌ها و سبد خریدت همیشه همراه رولچی هستند.
             </p>
 
             <ul className="mt-9 space-y-3">
               {BENEFITS.map((benefit) => (
-                <li key={benefit} className="flex items-center gap-3 text-sm text-stone-500">
+                <li key={benefit} className="flex items-center gap-3 text-sm text-stone-500 text-stroke-black-sm">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600/20 text-brand-300">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
                       <path
@@ -193,7 +193,7 @@ export function LoginForm() {
             </ul>
           </div>
 
-          <p className="relative mt-10 text-[11px] text-stone-500">
+          <p className="relative mt-10 text-[11px] text-stone-500 text-stroke-black-sm">
             © {SITE.name} — تمامی حقوق محفوظ است.
           </p>
         </aside>
@@ -210,30 +210,30 @@ export function LoginForm() {
                   className="h-full w-full object-cover"
                 />
               </span>
-              <span className="font-display text-lg text-white">{SITE.name}</span>
+              <span className="font-display text-lg text-white text-stroke-black">{SITE.name}</span>
             </Link>
-            <Link href="/" className="text-xs font-semibold text-stone-500">
+            <Link href="/" className="text-xs font-semibold text-stone-500 text-stroke-black-sm">
               بازگشت به فروشگاه
             </Link>
           </div>
 
           <div className="hidden lg:block">
-            <h2 className="font-display text-2xl text-white">ورود به رولچی</h2>
-            <p className="mt-2 text-xs leading-6 text-stone-500">
+            <h2 className="font-display text-2xl text-white text-stroke-black">ورود به رولچی</h2>
+            <p className="mt-2 text-xs leading-6 text-stone-500 text-stroke-black-sm">
               شماره موبایل خود را وارد کنید؛ اگر حساب نداشته باشید، به‌صورت خودکار
               ساخته می‌شود.
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 rounded-xl bg-stone-100 p-1">
+          <div className="mt-6 grid grid-cols-2 rounded-xl glass-soft p-1">
             <button
               type="button"
               onClick={() => setTab("otp")}
               className={cn(
                 "rounded-lg px-3 py-2 text-xs font-bold transition",
                 tab === "otp"
-                  ? "bg-white text-stone-900 shadow-sm"
-                  : "text-stone-500 hover:text-stone-700",
+                  ? "glass-panel text-white shadow-sm"
+                  : "text-stone-500 hover:text-white",
               )}
             >
               ورود با کد تایید
@@ -244,8 +244,8 @@ export function LoginForm() {
               className={cn(
                 "rounded-lg px-3 py-2 text-xs font-bold transition",
                 tab === "password"
-                  ? "bg-white text-stone-900 shadow-sm"
-                  : "text-stone-500 hover:text-stone-700",
+                  ? "glass-panel text-white shadow-sm"
+                  : "text-stone-500 hover:text-white",
               )}
             >
               ورود با رمز عبور
@@ -274,15 +274,15 @@ export function LoginForm() {
                 >
                   دریافت کد تایید
                 </Button>
-                <p className="text-center text-[11px] leading-5 text-stone-400">
+                <p className="text-center text-[11px] leading-5 text-stone-400 text-stroke-black-sm">
                   با ورود، قوانین و شرایط استفاده از فروشگاه را می‌پذیرید.
                 </p>
               </form>
             ) : (
               <form onSubmit={onVerifySubmit} className="mt-6 space-y-4">
-                <div className="rounded-xl bg-stone-50 px-4 py-3 text-xs text-stone-600">
+                <div className="rounded-xl glass-soft px-4 py-3 text-xs text-stone-500 text-stroke-black-sm">
                   کد تایید به شماره{" "}
-                  <span dir="ltr" className="font-bold text-stone-800">
+                  <span dir="ltr" className="font-bold text-white text-stroke-black">
                     {phone}
                   </span>{" "}
                   ارسال شد.
@@ -293,7 +293,7 @@ export function LoginForm() {
                       setSeconds(0);
                       verifyForm.reset();
                     }}
-                    className="ms-2 font-semibold text-brand-700 hover:underline"
+                    className="ms-2 font-semibold text-brand-300 hover:underline"
                   >
                     تغییر شماره
                   </button>
@@ -332,13 +332,13 @@ export function LoginForm() {
                   ورود به حساب
                 </Button>
 
-                <div className="flex items-center justify-between text-[11px] text-stone-400">
+                <div className="flex items-center justify-between text-[11px] text-stone-400 text-stroke-black-sm">
                   <span>کد را دریافت نکردید؟</span>
                   <button
                     type="button"
                     disabled={seconds > 0 || sendCode.isPending}
                     onClick={() => void requestCode(phone)}
-                    className="font-semibold text-brand-700 hover:underline disabled:text-stone-400 disabled:no-underline"
+                    className="font-semibold text-brand-300 hover:underline disabled:text-stone-400 disabled:no-underline"
                   >
                     {seconds > 0
                       ? `ارسال مجدد تا ${formatNumber(seconds)} ثانیه`
@@ -346,7 +346,7 @@ export function LoginForm() {
                   </button>
                 </div>
 
-                <p className="text-center text-[11px] leading-5 text-stone-400">
+                <p className="text-center text-[11px] leading-5 text-stone-400 text-stroke-black-sm">
                   اگر در محیط توسعه هستید، کد تایید در لاگ سرور چاپ می‌شود.
                 </p>
               </form>

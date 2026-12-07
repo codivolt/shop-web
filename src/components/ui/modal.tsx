@@ -90,7 +90,7 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "relative z-10 max-h-[92vh] w-full overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-ink-800 p-6 shadow-2xl shadow-black/70 sm:max-w-lg",
+          "relative z-10 max-h-[92vh] w-full overflow-y-auto overscroll-contain rounded-3xl glass-panel p-6 shadow-2xl shadow-black/70 sm:max-w-lg",
           closing ? "modal-panel-out" : "modal-panel-in",
           className,
         )}

@@ -70,9 +70,9 @@
   body {
     background-color: var(--color-ink-950);
     background-image:
-      radial-gradient(58rem 34rem at 88% -10%, rgb(244 84 127 / 0.09), transparent 68%),
-      radial-gradient(46rem 30rem at -8% 6%, rgb(103 232 249 / 0.06), transparent 70%),
-      radial-gradient(52rem 32rem at 50% 112%, rgb(196 181 253 / 0.07), transparent 70%);
+      radial-gradient(58rem 34rem at 88% -10%, rgb(244 84 127 / 0.02), transparent 68%),
+      radial-gradient(46rem 30rem at -8% 6%, rgb(103 232 249 / 0.015), transparent 70%),
+      radial-gradient(52rem 32rem at 50% 112%, rgb(196 181 253 / 0.02), transparent 70%);
     background-attachment: fixed;
     color: var(--color-stone-600);
     font-family: var(--font-sans);
@@ -225,6 +225,16 @@
   /* سطح کارت‌ها: کلاس‌های bg-white سایت روی تم تیره نگاشت می‌شوند */
   html .bg-white {
     background-color: var(--color-ink-800);
+  }
+
+  .text-stroke-black {
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.6);
+    paint-order: stroke fill;
+  }
+
+  .text-stroke-black-sm {
+    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.5);
+    paint-order: stroke fill;
   }
 }
 
@@ -576,10 +586,11 @@
     pointer-events: none;
     background-color: var(--color-ink-950);
     background-image:
-      radial-gradient(48rem 34rem at 84% -10%, rgb(236 30 121 / 0.5), transparent 66%),
-      radial-gradient(44rem 30rem at 4% 6%, rgb(0 160 227 / 0.4), transparent 68%),
-      radial-gradient(42rem 30rem at 54% 106%, rgb(138 43 226 / 0.46), transparent 68%),
-      radial-gradient(34rem 24rem at 98% 72%, rgb(255 225 0 / 0.28), transparent 70%);
+      radial-gradient(48rem 34rem at 84% -10%, rgb(236 30 121 / 0.08), transparent 66%),
+      radial-gradient(44rem 30rem at 4% 6%, rgb(0 160 227 / 0.06), transparent 68%),
+      radial-gradient(42rem 30rem at 54% 106%, rgb(138 43 226 / 0.07), transparent 68%),
+      radial-gradient(34rem 24rem at 98% 72%, rgb(255 225 0 / 0.04), transparent 70%);
+    filter: blur(0.5px);
   }
 
   .ambient-layer {
@@ -587,48 +598,24 @@
     inset: 0;
   }
 
-  .ambient-splatter {
+  /* عکس پاشش رنگ رولچی به‌عنوان پس‌زمینه‌ی کل صفحه */
+  .ambient-photo {
     position: absolute;
-    background-image: url("/rollchi-logo.webp");
+    inset: 0;
+    background-image: url("/images/rollchi-splash.webp");
     background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center;
+    background-position: center top;
+    background-size: cover;
+    opacity: 0.85;
     mix-blend-mode: screen;
-    filter: blur(8px) saturate(2.1) contrast(1.08);
-  }
-
-  .ambient-splatter-a {
-    top: -16%;
-    inset-inline-end: -14%;
-    width: min(64vw, 700px);
-    height: min(64vw, 700px);
-    opacity: 0.82;
-    transform: rotate(14deg);
-  }
-
-  .ambient-splatter-b {
-    bottom: -22%;
-    inset-inline-start: -18%;
-    width: min(70vw, 780px);
-    height: min(70vw, 780px);
-    opacity: 0.66;
-    transform: rotate(-24deg);
-  }
-
-  .ambient-splatter-c {
-    top: 32%;
-    inset-inline-start: 30%;
-    width: min(38vw, 460px);
-    height: min(38vw, 460px);
-    opacity: 0.46;
-    transform: rotate(40deg);
+    filter: saturate(1.1) contrast(1.02);
   }
 
   .ambient-orb {
     position: absolute;
     border-radius: 50%;
     filter: blur(95px);
-    opacity: 0.6;
+    opacity: 0.12;
   }
 
   .ambient-orb-1 {
@@ -669,7 +656,6 @@
     width: min(22vw, 300px);
     height: min(22vw, 300px);
     background: radial-gradient(circle, var(--color-acid-yellow), transparent 72%);
-    opacity: 0.26;
   }
 
   .ambient-orb-6 {
@@ -678,7 +664,6 @@
     width: min(24vw, 330px);
     height: min(24vw, 330px);
     background: radial-gradient(circle, var(--color-acid-red), transparent 70%);
-    opacity: 0.5;
   }
 
   .ambient-orb-7 {
@@ -687,7 +672,6 @@
     width: min(20vw, 280px);
     height: min(20vw, 280px);
     background: radial-gradient(circle, var(--color-acid-orange), transparent 70%);
-    opacity: 0.52;
   }
 
   .ambient-orb-8 {
@@ -696,7 +680,6 @@
     width: min(18vw, 250px);
     height: min(18vw, 250px);
     background: radial-gradient(circle, var(--color-acid-lime), transparent 70%);
-    opacity: 0.5;
   }
 
   .ambient-orb-9 {
@@ -705,7 +688,6 @@
     width: min(22vw, 300px);
     height: min(22vw, 300px);
     background: radial-gradient(circle, var(--color-acid-magenta), transparent 70%);
-    opacity: 0.55;
   }
 
   /* انفجار رنگ مرکزی */
@@ -718,17 +700,17 @@
     margin-inline-start: calc(min(120vw, 1500px) / -2);
     background: conic-gradient(
       from 200deg,
-      rgb(236 30 121 / 0.3),
-      rgb(255 225 0 / 0.22) 14%,
-      rgb(140 198 63 / 0.2) 28%,
-      rgb(0 160 227 / 0.24) 44%,
-      rgb(138 43 226 / 0.26) 60%,
-      rgb(244 124 32 / 0.22) 76%,
-      rgb(236 30 121 / 0.3)
+      rgb(236 30 121 / 0.06),
+      rgb(255 225 0 / 0.04) 14%,
+      rgb(140 198 63 / 0.04) 28%,
+      rgb(0 160 227 / 0.05) 44%,
+      rgb(138 43 226 / 0.05) 60%,
+      rgb(244 124 32 / 0.04) 76%,
+      rgb(236 30 121 / 0.06)
     );
     filter: blur(70px);
     mix-blend-mode: screen;
-    opacity: 0.5;
+    opacity: 0.15;
     pointer-events: none;
   }
 
@@ -754,45 +736,45 @@
      ============================================================ */
   .glass-panel {
     position: relative;
-    border: 1px solid rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.1);
     border-radius: 1.5rem;
-    background-color: rgb(15 15 24 / 0.22);
+    background-color: rgb(15 15 24 / 0.15);
     background-image: linear-gradient(
       155deg,
-      rgb(255 255 255 / 0.16),
-      rgb(255 255 255 / 0.04) 44%,
-      rgb(255 255 255 / 0.1)
+      rgb(255 255 255 / 0.12),
+      rgb(255 255 255 / 0.02) 44%,
+      rgb(255 255 255 / 0.08)
     );
-    -webkit-backdrop-filter: blur(20px) saturate(1.3);
-    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
       0 26px 60px -34px rgb(0 0 0 / 0.9);
   }
 
   .glass-strong {
     position: relative;
-    border: 1px solid rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.12);
     border-radius: 1.5rem;
-    background-color: rgb(15 15 24 / 0.34);
+    background-color: rgb(15 15 24 / 0.25);
     background-image: linear-gradient(
       160deg,
-      rgb(255 255 255 / 0.18),
-      rgb(255 255 255 / 0.05) 50%,
-      rgb(255 255 255 / 0.1)
+      rgb(255 255 255 / 0.14),
+      rgb(255 255 255 / 0.03) 50%,
+      rgb(255 255 255 / 0.08)
     );
-    -webkit-backdrop-filter: blur(26px) saturate(1.35);
-    backdrop-filter: blur(26px) saturate(1.35);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
+    backdrop-filter: blur(32px) saturate(1.5);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
       0 30px 70px -34px rgb(0 0 0 / 0.95);
   }
 
   .glass-soft {
-    border: 1px solid rgb(255 255 255 / 0.09);
-    background-color: rgb(255 255 255 / 0.045);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background-color: rgb(255 255 255 / 0.03);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
   .glass-sheen {
@@ -983,9 +965,54 @@
       animation: none;
     }
 
-    .ambient-splatter,
+    .ambient-photo,
     .ambient-orb {
       transform: none !important;
+    }
+  }
+}
+
+/* ============================================================
+   دکمه‌ی افزودن به سبد خرید روی کارت محصول
+   ============================================================ */
+@keyframes quick-add-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+    filter: blur(4px);
+  }
+}
+
+@keyframes quick-add-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer components {
+  .quick-add-leave {
+    animation: quick-add-leave 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+  }
+
+  .quick-add-enter {
+    animation: quick-add-enter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quick-add-leave,
+    .quick-add-enter {
+      animation-duration: 0.01ms;
     }
   }
 }

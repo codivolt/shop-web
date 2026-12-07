@@ -19,15 +19,15 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-white/15 bg-white/5 px-6 py-16 text-center">
+    <div className="flex flex-col items-center justify-center rounded-3xl glass-panel border border-dashed border-white/15 px-6 py-16 text-center">
       {icon ? (
-        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 text-stone-400">
+        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl glass-soft text-stone-400">
           {icon}
         </div>
       ) : null}
-      <h3 className="text-lg font-bold text-stone-800">{title}</h3>
+      <h3 className="text-lg font-bold text-white text-stroke-black">{title}</h3>
       {description ? (
-        <p className="mt-2 max-w-sm text-sm leading-6 text-stone-500">
+        <p className="mt-2 max-w-sm text-sm leading-6 text-stone-500 text-stroke-black-sm">
           {description}
         </p>
       ) : null}

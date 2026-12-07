@@ -87,12 +87,12 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
       <div className="glass-panel glass-sheen overflow-hidden rounded-[2rem] px-4 py-6 sm:px-7 sm:py-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="sticker">دسته‌بندی‌ها</span>
-            <h2 className="mt-3 font-display text-3xl leading-[1.4] text-white sm:text-4xl">
+             <span className="sticker">دسته‌بندی‌ها</span>
+            <h2 className="mt-3 font-display text-3xl leading-[1.4] text-white text-stroke-black sm:text-4xl">
               از کدوم <span className="text-acid">قفسه</span> شروع کنیم؟
             </h2>
             <span aria-hidden className="squiggle-rule mt-3 block w-28" />
-            <p className="mt-2 max-w-lg text-xs leading-6 text-stone-400">
+            <p className="mt-2 max-w-lg text-xs leading-6 text-stone-400 text-stroke-black-sm">
               توتون، کاغذ، فیلتر و لوازم رول؛ یکی از مدال‌ها را انتخاب کن.
             </p>
           </div>
@@ -178,10 +178,10 @@ export function CategoriesCarousel({ categories }: { categories: Category[] }) {
                 </span>
               </span>
 
-              <span className="mt-4 line-clamp-1 text-sm font-bold text-white transition group-hover:text-acid-yellow">
+              <span className="mt-4 line-clamp-1 text-sm font-bold text-white text-stroke-black-sm transition group-hover:text-acid-yellow">
                 {category.name}
               </span>
-              <span className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-5 text-stone-400">
+              <span className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-5 text-stone-400 text-stroke-black-sm">
                 {category.description ?? "مشاهده محصولات این دسته"}
               </span>
             </Link>

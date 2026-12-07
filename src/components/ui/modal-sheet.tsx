@@ -37,12 +37,12 @@ export function ModalSheet({
           aria-label={title}
           aria-describedby={undefined}
           className={cn(
-            "fixed inset-x-0 z-50 flex max-h-full flex-col rounded-t-[2rem] border border-white/10 bg-ink-800 shadow-2xl shadow-black/70 outline-none",
+            "fixed inset-x-0 z-50 flex max-h-full flex-col rounded-t-[2rem] glass-panel shadow-2xl shadow-black/70 outline-none",
             fullScreen ? "top-0 h-full rounded-none" : "bottom-0 max-h-[92vh]",
             className,
           )}
         >
-          <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-stone-300/80" />
+          <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-white/20" />
           <div
             className={cn(
               fullScreen

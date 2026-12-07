@@ -4,7 +4,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-xl bg-stone-200/80 motion-reduce:animate-none",
+        "animate-pulse glass-soft motion-reduce:animate-none",
         className,
       )}
     />
@@ -13,7 +13,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function ProductCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-3">
+    <div className="overflow-hidden rounded-2xl glass-panel p-3">
       <Skeleton className="aspect-square w-full rounded-xl" />
       <div className="mt-4 space-y-3">
         <Skeleton className="h-3 w-1/3" />

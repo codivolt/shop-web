@@ -30,14 +30,14 @@ export function DiscountStep({
             value={code}
             onChange={(e) => onCodeChange(e.target.value.toUpperCase())}
             placeholder="کد تخفیف را وارد کنید"
-            className="flex-1 rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none"
+            className="flex-1 rounded-xl glass-panel px-4 py-3 text-white placeholder:text-stone-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none"
             disabled={isPending || appliedCode !== null}
           />
           {appliedCode ? (
             <button
               type="button"
               onClick={onRemove}
-              className="px-4 py-3 rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 transition-colors font-medium"
+              className="px-4 py-3 rounded-xl glass-soft text-stone-500 hover:glass-panel hover:text-white transition-colors font-medium"
             >
               حذف
             </button>
@@ -53,7 +53,7 @@ export function DiscountStep({
           )}
         </div>
         {appliedCode && (
-          <p className="mt-2 text-sm text-emerald-300 font-medium">
+          <p className="mt-2 text-sm text-emerald-300 font-medium text-stroke-black-sm">
             ✓ کد <span className="font-mono">{appliedCode}</span> اعمال شد — تخفیف:{" "}
             {amount.toLocaleString()} تومان
           </p>

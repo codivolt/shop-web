@@ -133,9 +133,9 @@ export default function ProductsPage({
 function CatalogSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="h-9 w-56 animate-pulse rounded-xl bg-stone-200" />
+      <div className="h-9 w-56 animate-pulse rounded-xl glass-soft" />
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <div className="hidden h-80 animate-pulse rounded-2xl bg-stone-200/70 lg:block" />
+        <div className="hidden h-80 animate-pulse rounded-2xl glass-soft lg:block" />
         <ProductGridSkeleton count={8} />
       </div>
     </div>
@@ -243,9 +243,9 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
 
   const filterPanel = (
     <SectionCard title="فیلترها" className="space-y-5">
-      <div className="rounded-2xl border border-stone-200/80 bg-white p-5">
+      <div className="rounded-2xl glass-panel p-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-black text-stone-800">دسته‌بندی</h2>
+          <h2 className="text-sm font-black text-white text-stroke-black-sm">دسته‌بندی</h2>
           {categorySlug ? (
             <Link
               href={buildHref({
@@ -253,7 +253,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
                 attributes: undefined,
                 page: undefined,
               })}
-              className="text-[11px] font-semibold text-brand-700 hover:underline"
+              className="text-[11px] font-semibold text-brand-300 hover:underline"
             >
               حذف
             </Link>
@@ -270,8 +270,8 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
               className={cn(
                 "flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition",
                 !categorySlug
-                  ? "bg-gradient-to-l from-brand-300/40 via-brand-300/20 to-brand-300/5 text-brand-700"
-                  : "text-stone-600 hover:bg-stone-50",
+                  ? "glass-panel text-brand-300"
+                  : "text-stone-600 hover:glass-soft hover:text-white",
               )}
             >
               <span>همه دسته‌ها</span>
@@ -293,22 +293,22 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
                   className={cn(
                     "flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition",
                     isActive
-                      ? "bg-gradient-to-l from-brand-300/40 via-brand-300/20 to-brand-300/5 text-brand-700"
-                      : "text-stone-600 hover:bg-stone-50",
+                      ? "glass-panel text-brand-300"
+                      : "text-stone-600 hover:glass-soft hover:text-white",
                   )}
                 >
                   <span>{item.name}</span>
                   {hasAttributes ? <ChevronIcon open /> : null}
                 </Link>
                 {hasAttributes ? (
-                  <div className="mt-2 mr-3 space-y-3.5 rounded-xl border border-white/10 bg-gradient-to-br from-brand-200/55 via-brand-100/40 to-brand-50/30 p-4 shadow-lg shadow-brand-900/20">
+                  <div className="mt-2 mr-3 space-y-3.5 rounded-xl glass-panel p-4">
                     {categoryAttributes.map((attribute) => {
                       const values = attributeFilterValues(attribute);
                       if (values.length === 0) return null;
                       const selected = selectedAttributes[attribute.id] ?? [];
                       return (
                         <div key={attribute.id}>
-                          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-brand-300/80">
+                          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-brand-300/80 text-stroke-black-sm">
                             <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
                             {attribute.name}
                           </p>
@@ -323,7 +323,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
                                     "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition",
                                     isSelected
                                       ? "border-transparent bg-gradient-to-br from-brand-400 to-brand-500 text-white shadow-sm shadow-black/20"
-                                      : "border-white/10 bg-white/5 text-brand-300/80 hover:border-white/20 hover:bg-white/10 hover:text-white",
+                                      : "border-white/10 glass-soft text-brand-300/80 hover:border-white/20 hover:glass-panel hover:text-white",
                                   )}
                                 >
                                   {attribute.type === "boolean"
@@ -347,13 +347,13 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
       </div>
 
       {brands.length > 0 ? (
-        <div className="rounded-2xl border border-stone-200/80 bg-white p-5">
+        <div className="rounded-2xl glass-panel p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-black text-stone-800">برند</h2>
+            <h2 className="text-sm font-black text-white text-stroke-black-sm">برند</h2>
             {brandSlug ? (
               <Link
                 href={buildHref({ brand: undefined, page: undefined })}
-                className="text-[11px] font-semibold text-brand-700 hover:underline"
+                className="text-[11px] font-semibold text-brand-300 hover:underline"
               >
                 حذف
               </Link>
@@ -367,8 +367,8 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-[11px] font-semibold transition",
                   brandSlug === item.slug
-                    ? "border-brand-200 bg-brand-50 text-brand-800"
-                    : "border-stone-200 text-stone-600 hover:border-stone-300",
+                    ? "border-brand-400 glass-panel text-brand-300"
+                    : "border-white/10 glass-soft text-stone-600 hover:border-white/20 hover:glass-panel hover:text-white",
                 )}
               >
                 {item.name}
@@ -378,8 +378,8 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
         </div>
       ) : null}
 
-      <div className="rounded-2xl border border-stone-200/80 bg-white p-5">
-        <h2 className="text-sm font-black text-stone-800">بازه قیمت</h2>
+      <div className="rounded-2xl glass-panel p-5">
+        <h2 className="text-sm font-black text-white text-stroke-black-sm">بازه قیمت</h2>
         <form action="/products" className="mt-4 space-y-3">
           {search ? <input type="hidden" name="q" value={search} /> : null}
           {categorySlug ? <input type="hidden" name="category" value={categorySlug} /> : null}
@@ -393,7 +393,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
           ) : null}
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label htmlFor="min" className="mb-1 block text-[11px] text-stone-500">
+              <label htmlFor="min" className="mb-1 block text-[11px] text-stone-500 text-stroke-black-sm">
                 از (تومان)
               </label>
               <input
@@ -402,11 +402,11 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
                 inputMode="numeric"
                 defaultValue={minPrice ? String(minPrice) : ""}
                 placeholder="۰"
-                className="h-10 w-full rounded-xl border border-stone-200 bg-stone-50 px-3 text-xs focus:border-brand-500 focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-xl glass-panel px-3 text-xs focus:border-brand-500 focus:glass-strong focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="max" className="mb-1 block text-[11px] text-stone-500">
+              <label htmlFor="max" className="mb-1 block text-[11px] text-stone-500 text-stroke-black-sm">
                 تا (تومان)
               </label>
               <input
@@ -415,7 +415,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
                 inputMode="numeric"
                 defaultValue={maxPrice ? String(maxPrice) : ""}
                 placeholder="بدون محدودیت"
-                className="h-10 w-full rounded-xl border border-stone-200 bg-stone-50 px-3 text-xs focus:border-brand-500 focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-xl glass-panel px-3 text-xs focus:border-brand-500 focus:glass-strong focus:outline-none"
               />
             </div>
           </div>
@@ -425,7 +425,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
           {hasFilters ? (
             <Link
               href="/products"
-              className="block text-center text-[11px] font-semibold text-stone-500 hover:text-brand-800"
+              className="block text-center text-[11px] font-semibold text-stone-500 hover:text-brand-300 text-stroke-black-sm"
             >
               حذف همه فیلترها
             </Link>
@@ -439,10 +439,10 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     <>
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-stone-900 sm:text-3xl">
+          <h1 className="text-2xl font-black tracking-tight text-white text-stroke-black sm:text-3xl">
             {title}
           </h1>
-          <p className="mt-2 text-sm text-stone-500">
+          <p className="mt-2 text-sm text-stone-500 text-stroke-black-sm">
             {products.total > 0
               ? `${formatNumber(products.total)} محصول یافت شد`
               : "محصولی با این مشخصات یافت نشد"}
@@ -450,7 +450,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
         </div>
         <div className="flex items-center gap-2">
           {search ? (
-            <span className="rounded-full bg-stone-100 px-3 py-1.5 text-[11px] font-semibold text-stone-600">
+            <span className="rounded-full glass-soft px-3 py-1.5 text-[11px] font-semibold text-stone-600 text-stroke-black-sm">
               جستجو: {search}
             </span>
           ) : null}
@@ -463,8 +463,8 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
         </div>
 
         <div>
-          <details className="mb-4 rounded-2xl border border-stone-200/80 bg-white p-4 lg:hidden">
-            <summary className="cursor-pointer text-sm font-bold text-stone-700">
+          <details className="mb-4 rounded-2xl glass-panel p-4 lg:hidden">
+            <summary className="cursor-pointer text-sm font-bold text-stone-700 text-stroke-black-sm">
               فیلترهای جستجو
             </summary>
             <div className="mt-4">{filterPanel}</div>

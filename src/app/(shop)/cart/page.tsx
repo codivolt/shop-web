@@ -83,14 +83,14 @@ function CartView() {
         <div className="grid items-start gap-4 lg:grid-cols-[1fr_360px]">
           <div className="space-y-3">
             {!isAuthenticated ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 px-4 py-3">
-                <p className="text-xs leading-6 text-brand-900">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl glass-panel border border-brand-400/30 px-4 py-3">
+                <p className="text-xs leading-6 text-brand-300 text-stroke-black-sm">
                   فعلاً به‌عنوان مهمان خرید می‌کنید؛ برای نهایی‌کردن سفارش وارد
                   حساب کاربری می‌شوید و اقلام سبد حفظ می‌شوند.
                 </p>
                 <Link
                   href="/login?next=/checkout"
-                  className="text-xs font-bold text-brand-800 underline-offset-4 hover:underline"
+                  className="text-xs font-bold text-brand-300 underline-offset-4 hover:underline"
                 >
                   ورود به حساب
                 </Link>

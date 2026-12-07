@@ -8,12 +8,12 @@ export function BrandsSection({ brands }: { brands: Brand[] }) {
   return (
     <section className="mt-10 container-page">
       <div className="glass-panel flex flex-wrap items-center gap-3 p-6 rounded-3xl">
-        <span className="me-2 font-bold text-stone-500 text-xs">برندهای موجود در رولچی:</span>
+        <span className="me-2 font-bold text-stone-500 text-stroke-black-sm text-xs">برندهای موجود در رولچی:</span>
         {brands.map((brand) => (
           <Link
             key={brand.id}
             href={`/products?brand=${brand.slug}`}
-            className="hover:bg-brand-500/10 px-4 py-2 border border-white/10 hover:border-brand-400/50 rounded-full font-semibold text-stone-500 hover:text-brand-300 text-xs transition"
+            className="hover:glass-soft px-4 py-2 border border-white/10 hover:border-brand-400/50 rounded-full font-semibold text-stone-500 hover:text-brand-300 text-xs transition"
           >
             {brand.name}
           </Link>

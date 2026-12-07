@@ -137,7 +137,7 @@ export function ImageViewer({ open, onClose, src, title }: ImageViewerProps) {
           </div>
         )}
         {loading && !blobUrl && (
-          <div className="flex h-48 w-64 items-center justify-center rounded-xl border border-dashed border-border bg-stone-50 text-stone-400 text-sm">
+          <div className="flex h-48 w-64 items-center justify-center rounded-xl border border-dashed border-white/20 glass-soft text-stone-400 text-stroke-black-sm text-sm">
             در حال بارگذاری...
           </div>
         )}
@@ -152,7 +152,7 @@ export function ImageViewer({ open, onClose, src, title }: ImageViewerProps) {
             <img
               src={blobUrl}
               alt={title || "فیش"}
-              className="object-contain rounded-xl shadow-lg border border-border cursor-pointer transition-transform duration-200"
+              className="object-contain rounded-xl shadow-lg border border-white/10 cursor-pointer transition-transform duration-200"
               style={{
                 transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
                 transformOrigin: "center",
@@ -177,7 +177,7 @@ export function ImageViewer({ open, onClose, src, title }: ImageViewerProps) {
           </div>
         )}
         {!blobUrl && !loading && !error && (
-          <div className="flex h-48 w-64 items-center justify-center rounded-xl border border-dashed border-border bg-stone-50 text-stone-400 text-sm">
+          <div className="flex h-48 w-64 items-center justify-center rounded-xl border border-dashed border-white/20 glass-soft text-stone-400 text-stroke-black-sm text-sm">
             تصویر در دسترس نیست
           </div>
         )}

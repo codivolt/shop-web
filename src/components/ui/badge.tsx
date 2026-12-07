@@ -17,7 +17,7 @@ export interface BadgeProps {
 }
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "bg-white/10 text-stone-700 ring-white/15",
+  neutral: "glass-soft text-white text-stroke-black-sm ring-white/15",
   brand: "bg-brand-500/15 text-brand-300 ring-brand-400/30",
   success: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
   warning: "bg-amber-500/15 text-amber-300 ring-amber-400/30",

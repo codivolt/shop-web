@@ -26,12 +26,12 @@ export function AddressStep({
   return (
     <CheckoutStep number={2} title="آدرس تحویل">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-base font-black text-stone-900" />
+        <h2 className="flex items-center gap-2 text-base font-black text-white text-stroke-black" />
         {addresses.length > 0 ? (
           <button
             type="button"
             onClick={onToggleForm}
-            className="text-xs font-semibold text-brand-700 hover:underline"
+            className="text-xs font-semibold text-brand-300 hover:underline"
           >
             {formVisible ? "بستن فرم" : "افزودن آدرس جدید +"}
           </button>
@@ -64,8 +64,8 @@ export function AddressStep({
       ) : null}
 
       {formVisible ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-stone-300 bg-stone-50/60 p-5">
-          <p className="mb-4 text-xs font-bold text-stone-600">ثبت آدرس جدید</p>
+        <div className="mt-4 rounded-2xl glass-panel border border-dashed border-white/20 p-5">
+          <p className="mb-4 text-xs font-bold text-stone-600 text-stroke-black-sm">ثبت آدرس جدید</p>
           <AddressForm
             onCreated={onCreated}
             onCancel={addresses.length > 0 ? onToggleForm : undefined}

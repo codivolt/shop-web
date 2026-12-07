@@ -67,7 +67,7 @@ export function PasswordForm({
           {...register("currentPassword")}
         />
       ) : (
-        <div className="rounded-xl bg-brand-50 px-4 py-3 text-[11px] leading-6 text-brand-900">
+        <div className="rounded-xl glass-soft px-4 py-3 text-[11px] leading-6 text-brand-900 text-stroke-black-sm">
           هنوز رمزی برای حساب شما تعیین نشده است. با تعیین رمز، می‌توانید علاوه بر
           کد تایید، با شماره موبایل و رمز عبور هم وارد شوید.
         </div>

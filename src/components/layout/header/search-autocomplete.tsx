@@ -230,7 +230,7 @@ export function SearchAutocomplete({
         ) : null}
 
         {query ? (
-          <div className="p-3 border-stone-100/50 border-t bg-stone-50/30">
+          <div className="p-3 border-white/10 border-t glass-soft">
             <Button
               type="button"
               variant="primary"
@@ -247,9 +247,9 @@ export function SearchAutocomplete({
         ) : null}
 
         {!query && !hasRecent && !hasTrending ? (
-          <div className="p-6 border-stone-100/50 border-t bg-stone-50/30">
+          <div className="p-6 border-white/10 border-t glass-soft">
             <div className="text-center">
-              <p className="font-medium text-stone-600 text-sm mb-3">برای شروع تایپ کنید</p>
+              <p className="font-medium text-stone-600 text-stroke-black-sm text-sm mb-3">برای شروع تایپ کنید</p>
             </div>
           </div>
         ) : null}

@@ -40,8 +40,8 @@ export function CategoriesSection({ categories }: { categories: Category[] }) {
                 </div>
               )}
             </div>
-            <p className="font-bold text-stone-800 text-sm line-clamp-1">{category.name}</p>
-            <p className="mt-1 min-h-[6rem] text-stone-400 text-xs line-clamp-4 leading-4">
+            <p className="font-bold text-white text-stroke-black-sm text-sm line-clamp-1">{category.name}</p>
+            <p className="mt-1 min-h-[6rem] text-stone-400 text-stroke-black-sm text-xs line-clamp-4 leading-4">
               {category.description ?? "مشاهده محصولات این دسته"}
             </p>
             <span className="mt-auto inline-flex items-center gap-1 font-semibold text-[11px] text-brand-300">

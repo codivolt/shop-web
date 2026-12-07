@@ -71,7 +71,7 @@ export function OrderSummaryCard({
           )}
           {orderPlaced && needsReceipt && (
             <div className="mt-6 space-y-2">
-              <p className="text-xs font-bold text-stone-600 uppercase tracking-wider">
+              <p className="text-xs font-bold text-white text-stroke-black-sm uppercase tracking-wider">
                 بارگذاری فیش پرداخت
               </p>
               <label className="block">

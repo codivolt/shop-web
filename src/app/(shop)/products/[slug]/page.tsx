@@ -189,7 +189,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {product.category && (
                   <Link
                     href={`/products?category=${product.category.slug}`}
-                    className="rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-semibold text-stone-600 transition hover:bg-stone-200"
+                    className="rounded-full glass-soft px-2.5 py-1 text-[11px] font-semibold text-white text-stroke-black-sm transition hover:border-brand-400/50 hover:text-brand-300"
                   >
                     {product.category.name}
                   </Link>
@@ -197,17 +197,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {inStock ? <Badge tone="success">موجود در انبار</Badge> : <Badge tone="danger">ناموجود</Badge>}
               </div>
 
-              <h1 className="mt-4 text-2xl font-black leading-9 tracking-tight text-stone-900 sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-black leading-9 tracking-tight text-white text-stroke-black sm:text-3xl">
                 {product.name}
               </h1>
 
               {product.sku && <p className="mt-2 text-xs text-stone-400">کد محصول: {product.sku}</p>}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
+             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl glass-panel p-4">
               <div>
-                <p className="text-sm font-bold text-stone-800">ذخیره در علاقه‌مندی‌ها</p>
-                <p className="mt-1 text-[11px] text-stone-500">این محصول را بعداً در صفحه علاقه‌مندی‌ها پیدا کنید.</p>
+                <p className="text-sm font-bold text-white text-stroke-black-sm">ذخیره در علاقه‌مندی‌ها</p>
+                <p className="mt-1 text-[11px] text-stone-400 text-stroke-black-sm">این محصول را بعداً در صفحه علاقه‌مندی‌ها پیدا کنید.</p>
               </div>
               <FavoriteButton productId={product.id} withLabel />
             </div>
@@ -215,10 +215,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <SectionCard title="قیمت و خرید" className="space-y-5">
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-[11px] text-stone-500">قیمت</p>
-                  <p className="text-2xl font-black text-stone-900">{formatPrice(product.price)}</p>
+                  <p className="text-[11px] text-stone-500 text-stroke-black-sm">قیمت</p>
+                  <p className="text-2xl font-black text-white text-stroke-black">{formatPrice(product.price)}</p>
                 </div>
-                <p className="text-[11px] text-stone-400">
+                <p className="text-[11px] text-stone-400 text-stroke-black-sm">
                   {inStock ? `${formatNumber(product.stock)} عدد موجود` : "به‌زودی شارژ می‌شود"}
                 </p>
               </div>
@@ -242,9 +242,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 { title: "ضمانت اصالت", text: "کالای اورجینال" },
                 { title: "پشتیبانی", text: "پاسخ‌گویی سریع" },
               ].map((item) => (
-                <div key={item.title} className="rounded-xl border border-stone-200/80 bg-white px-2 py-3">
-                  <p className="text-[11px] font-bold text-stone-700">{item.title}</p>
-                  <p className="mt-0.5 text-[10px] text-stone-400">{item.text}</p>
+                <div key={item.title} className="rounded-xl glass-panel px-2 py-3">
+                  <p className="text-[11px] font-bold text-white text-stroke-black-sm">{item.title}</p>
+                  <p className="mt-0.5 text-[10px] text-stone-400 text-stroke-black-sm">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -255,16 +255,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className="container-page grid gap-4 pb-6 lg:grid-cols-[minmax(0,1fr)_420px]">
         <SectionCard title="توضیحات محصول" className="sm:p-8">
           {product.description ? (
-            <p className="mt-4 whitespace-pre-line text-sm leading-8 text-stone-600">{product.description}</p>
+            <p className="mt-4 whitespace-pre-line text-sm leading-8 text-stone-600 text-stroke-black-sm">{product.description}</p>
           ) : (
-            <p className="mt-4 text-sm leading-7 text-stone-400">توضیحات تکمیلی برای این محصول ثبت نشده است.</p>
+            <p className="mt-4 text-sm leading-7 text-stone-400 text-stroke-black-sm">توضیحات تکمیلی برای این محصول ثبت نشده است.</p>
           )}
 
-          <div className="mt-6 grid gap-3 text-xs text-stone-500 sm:grid-cols-2">
-            <div className="rounded-xl bg-stone-50 px-4 py-3">
+          <div className="mt-6 grid gap-3 text-xs text-stone-500 text-stroke-black-sm sm:grid-cols-2">
+            <div className="rounded-xl glass-soft px-4 py-3">
               تاریخ افزودن: {formatDate(product.createdAt)}
             </div>
-            <div className="rounded-xl bg-stone-50 px-4 py-3">
+            <div className="rounded-xl glass-soft px-4 py-3">
               شناسه محصول: <span dir="ltr">{product.id.slice(0, 8)}</span>
             </div>
           </div>
@@ -272,22 +272,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <SectionCard title="مشخصات">
           {attributes.length > 0 ? (
-            <dl className="mt-4 divide-y divide-stone-100">
+            <dl className="mt-4 divide-y divide-white/10">
               {attributes.map((attribute) => (
                 <div key={attribute.id} className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-xs text-stone-500">{attribute.attribute?.name ?? "ویژگی"}</dt>
-                  <dd className="text-xs font-bold text-stone-800">{attribute.value}</dd>
+                  <dt className="text-xs text-stone-500 text-stroke-black-sm">{attribute.attribute?.name ?? "ویژگی"}</dt>
+                  <dd className="text-xs font-bold text-white text-stroke-black-sm">{attribute.value}</dd>
                 </div>
               ))}
               {product.brand && (
                 <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-xs text-stone-500">برند</dt>
-                  <dd className="text-xs font-bold text-stone-800">{product.brand.name}</dd>
+                  <dt className="text-xs text-stone-500 text-stroke-black-sm">برند</dt>
+                  <dd className="text-xs font-bold text-white text-stroke-black-sm">{product.brand.name}</dd>
                 </div>
               )}
             </dl>
           ) : (
-            <p className="mt-4 text-xs leading-6 text-stone-400">مشخصات فنی برای این محصول ثبت نشده است.</p>
+            <p className="mt-4 text-xs leading-6 text-stone-400 text-stroke-black-sm">مشخصات فنی برای این محصول ثبت نشده است.</p>
           )}
         </SectionCard>
       </section>

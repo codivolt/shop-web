@@ -27,22 +27,22 @@ export function SectionHeading({
     >
       <div className="max-w-2xl">
         {eyebrow ? (
-          <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-brand-300">
+          <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/10 glass-soft px-3 py-1 text-xs font-bold text-brand-300">
             <span className="h-1.5 w-1.5 rounded-full bg-splash-yellow" />
             {eyebrow}
           </span>
         ) : null}
-        <h2 className="font-display text-3xl leading-[1.4] text-white sm:text-4xl">
+        <h2 className="font-display text-3xl leading-[1.4] text-white text-stroke-black sm:text-4xl">
           {title}
         </h2>
         {description ? (
-          <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
+          <p className="mt-2 text-sm leading-6 text-stone-500 text-stroke-black-sm">{description}</p>
         ) : null}
       </div>
       {actionHref && actionLabel ? (
         <Link
           href={actionHref}
-          className="group inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-stone-500 transition hover:border-brand-400/50 hover:text-white"
+          className="group inline-flex items-center gap-1.5 rounded-xl border border-white/10 glass-soft px-4 py-2.5 text-sm font-semibold text-stone-500 transition hover:border-brand-400/50 hover:text-white"
         >
           {actionLabel}
           <span className="transition group-hover:-translate-x-1">←</span>
@@ -79,7 +79,7 @@ export function Breadcrumbs({
               {item.label}
             </Link>
           ) : (
-            <span className="font-semibold text-stone-700">{item.label}</span>
+            <span className="font-semibold text-white text-stroke-black">{item.label}</span>
           )}
         </span>
       ))}
@@ -98,8 +98,8 @@ export function InfoRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-white/10 py-3 last:border-none">
-      <span className="text-sm text-stone-500">{label}</span>
-      <span className="text-sm font-bold text-stone-800">
+      <span className="text-sm text-stone-500 text-stroke-black-sm">{label}</span>
+      <span className="text-sm font-bold text-white text-stroke-black-sm">
         {value ?? children}
       </span>
     </div>

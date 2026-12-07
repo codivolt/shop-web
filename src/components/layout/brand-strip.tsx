@@ -19,7 +19,7 @@ export function BrandStrip() {
   return (
     <section
       aria-label="رولچی"
-      className="relative overflow-hidden border-b border-white/10 bg-ink-950"
+      className="relative overflow-hidden border-b border-white/10 glass-panel"
     >
       <div className="splash-field absolute inset-0 opacity-30" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-brand-400/50 to-transparent" />
@@ -44,7 +44,7 @@ export function BrandStrip() {
           </span>
 
           <span className="flex flex-col items-center leading-none sm:items-start">
-            <span className="font-display text-4xl text-white transition-colors group-hover:text-brand-300">
+            <span className="font-display text-4xl text-white text-stroke-black transition-colors group-hover:text-brand-300">
               {SITE.name}
             </span>
             <span className="mt-2 text-[10px] tracking-[0.32em] text-stone-500">
@@ -57,7 +57,7 @@ export function BrandStrip() {
 
         <div className="flex items-center gap-3">
           <SplashCluster />
-          <p className="text-center text-xs leading-6 text-stone-500 sm:text-start">
+          <p className="text-center text-xs leading-6 text-stone-400 text-stroke-black-sm sm:text-start">
             بدون مواد نگهدارنده و افزودنی
             <span className="mx-2 text-stone-300">·</span>
             <span className="text-stone-400">از دل شهر، تا در خونه‌ت</span>

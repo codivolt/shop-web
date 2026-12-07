@@ -82,13 +82,13 @@ function AccountView() {
   };
 
   return (
-    <div className="container-page py-6">
+      <div className="container-page py-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-stone-900 sm:text-3xl">
+          <h1 className="text-2xl font-black tracking-tight text-white text-stroke-black sm:text-3xl">
             حساب کاربری رولچی
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-stone-500 text-stroke-black-sm">
             اطلاعات حساب، آدرس‌ها و سفارش‌های رولچی‌ات را همین‌جا مدیریت کن.
           </p>
         </div>

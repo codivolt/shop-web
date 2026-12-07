@@ -25,9 +25,9 @@ export function AddressesCard({
   onSetDefault,
 }: AddressesCardProps) {
   return (
-    <section className="rounded-3xl border border-stone-200/80 bg-white p-6">
+    <section className="rounded-3xl glass-panel p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-black text-stone-900">آدرس‌های من</h2>
+        <h2 className="text-base font-black text-white text-stroke-black">آدرس‌های من</h2>
         <Button size="sm" onClick={onAdd}>
           افزودن آدرس
         </Button>
@@ -52,9 +52,9 @@ export function AddressesCard({
       ) : (
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {addresses.map((address) => (
-            <div key={address.id} className="rounded-2xl border border-stone-200 p-4">
+            <div key={address.id} className="rounded-2xl glass-panel p-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-stone-800">
+                <p className="text-sm font-bold text-white text-stroke-black-sm">
                   {address.title ?? "آدرس"}
                 </p>
                 {address.isDefault ? (
@@ -63,10 +63,10 @@ export function AddressesCard({
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 text-xs leading-6 text-stone-600">
+              <p className="mt-2 text-xs leading-6 text-stone-600 text-stroke-black-sm">
                 {address.province}، {address.city}، {address.addressLine}
               </p>
-              <p className="mt-1 text-[11px] text-stone-400">
+              <p className="mt-1 text-[11px] text-stone-400 text-stroke-black-sm">
                 {address.recipientName ?? "گیرنده"}
                 {address.phone ? ` — ${address.phone}` : ""}
               </p>
@@ -76,7 +76,7 @@ export function AddressesCard({
                     type="button"
                     onClick={() => onSetDefault(address.id)}
                     disabled={isSetDefault}
-                    className="text-[11px] font-semibold text-brand-700 hover:underline disabled:opacity-50"
+                    className="text-[11px] font-semibold text-brand-300 hover:underline disabled:opacity-50"
                   >
                     پیش‌فرض شود
                   </button>

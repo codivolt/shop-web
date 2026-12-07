@@ -9,7 +9,7 @@ import {
 import { cn } from "@/lib/cn";
 
 const fieldBase =
-  "w-full rounded-xl border border-white/10 bg-ink-900/70 px-3.5 py-2.5 text-sm text-stone-900 shadow-sm shadow-black/30 transition placeholder:text-stone-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/15 focus:outline-none disabled:bg-ink-900 disabled:text-stone-500 aria-invalid:border-rose-400 aria-invalid:focus:border-rose-500 aria-invalid:focus:ring-rose-500/15";
+  "w-full rounded-xl glass-panel px-3.5 py-2.5 text-sm text-white text-stroke-black-sm shadow-sm shadow-black/30 transition placeholder:text-stone-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/15 focus:outline-none disabled:bg-ink-900 disabled:text-stone-500 aria-invalid:border-rose-400 aria-invalid:focus:border-rose-500 aria-invalid:focus:ring-rose-500/15";
 
 interface FieldWrapperProps {
   label?: string;
@@ -35,7 +35,7 @@ function FieldWrapper({
       {label ? (
         <label
           htmlFor={htmlFor}
-          className="flex items-center gap-1 text-xs font-semibold text-stone-600"
+          className="flex items-center gap-1 text-xs font-semibold text-stone-600 text-stroke-black-sm"
         >
           {label}
           {required ? <span className="text-rose-500">*</span> : null}
@@ -43,9 +43,9 @@ function FieldWrapper({
       ) : null}
       {children}
       {error ? (
-        <p className="text-xs font-medium text-rose-300">{error}</p>
+        <p className="text-xs font-medium text-rose-300 text-stroke-black-sm">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-stone-500">{hint}</p>
+        <p className="text-xs text-stone-500 text-stroke-black-sm">{hint}</p>
       ) : null}
     </div>
   );
@@ -180,7 +180,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ({ label, className, id, ...props }, ref) => (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-center gap-2 text-sm text-stone-600"
+      className="flex cursor-pointer items-center gap-2 text-sm text-stone-600 text-stroke-black-sm"
     >
       <input
         ref={ref}

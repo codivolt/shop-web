@@ -22,7 +22,7 @@ export function ProductGallery({
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-stone-200/80 bg-stone-50">
+      <div className="relative aspect-square overflow-hidden rounded-3xl glass-panel">
         <ProductImage
           src={current?.imageUrl}
           alt={name}
@@ -41,10 +41,10 @@ export function ProductGallery({
               onClick={() => setActive(index)}
               aria-label={`تصویر ${index + 1}`}
               className={cn(
-                "relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-stone-50 transition",
+                "relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 glass-soft transition",
                 index === active
                   ? "border-brand-600"
-                  : "border-transparent hover:border-stone-300",
+                  : "border-transparent hover:border-white/20",
               )}
             >
               <ProductImage

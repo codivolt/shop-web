@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 import { ProductImage } from "@/components/product/product-image";
+import { QuickAdd } from "@/components/product/quick-add";
 import { FavoriteButton } from "@/components/product/favorite-button";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber, formatPrice } from "@/lib/format";
@@ -28,12 +29,12 @@ export interface BaseCardProps {
 }
 
 const variantStyles: Record<CardVariant, string> = {
-  default: "border border-white/10 bg-ink-800 shadow-sm shadow-black/40",
-  elevated: "border border-white/10 bg-ink-800 shadow-lg shadow-black/50",
-  outlined: "border-2 border-white/10 bg-ink-800",
-  filled: "bg-ink-900 border border-white/5",
-  interactive: "border border-white/10 bg-ink-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/60",
-  selection: "border border-white/10 bg-ink-800 transition cursor-pointer hover:border-brand-400/50",
+  default: "glass-panel",
+  elevated: "glass-strong",
+  outlined: "glass-panel border-2 border-white/10",
+  filled: "glass-soft",
+  interactive: "glass-panel transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl",
+  selection: "glass-panel transition cursor-pointer hover:border-brand-400/50",
 };
 
 const paddingStyles = {
@@ -88,35 +89,35 @@ export function ProductCardComponent({ product, variant = "default", className }
       <Link
         href={`/products/${product.slug}`}
         className={cn(
-          "group flex gap-3 rounded-xl border border-white/10 bg-ink-800 p-3 transition hover:border-brand-400/40 hover:shadow-lg hover:shadow-black/50",
+          "group flex gap-3 rounded-xl glass-panel p-3 transition hover:border-brand-400/40 hover:shadow-lg",
           className,
         )}
       >
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-ink-900">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-ink-900/50">
           <ProductImage src={product.imageUrl} alt={product.name} sizes="64px" className="transition duration-300 group-hover:scale-105" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-1 text-sm font-bold text-stone-800 group-hover:text-brand-800 transition-colors">
+          <p className="line-clamp-1 text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
             {product.name}
           </p>
           {product.brand && <p className="mt-0.5 text-[11px] text-stone-400">{product.brand.name}</p>}
-          <p className="mt-1.5 text-sm font-black text-stone-900">{formatPrice(product.price)}</p>
+          <p className="mt-1.5 text-sm font-black text-white">{formatPrice(product.price)}</p>
         </div>
       </Link>
     );
   }
 
   return (
-    <article className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-sm shadow-black/40 transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl hover:shadow-black/60", className)}>
+    <article className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl glass-panel transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl", className)}>
       <FavoriteButton
         productId={product.id}
-        className="absolute left-3 top-3 z-20 bg-black/60 backdrop-blur"
+        className="absolute left-3 top-3 z-20 glass-soft"
       />
-      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-ink-900">
+      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-ink-900/50">
         <ProductImage src={product.imageUrl} alt={product.name} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="transition duration-500 group-hover:scale-105" />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           {product.category ? (
-            <Badge tone="neutral" className="bg-black/60 backdrop-blur">{product.category.name}</Badge>
+            <Badge tone="neutral" className="glass-soft">{product.category.name}</Badge>
           ) : null}
           {outOfStock ? (
             <Badge tone="danger">ناموجود</Badge>
@@ -128,22 +129,18 @@ export function ProductCardComponent({ product, variant = "default", className }
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="min-h-11">
-          <Link href={`/products/${product.slug}`} className="line-clamp-2 text-sm font-bold leading-6 text-stone-800 transition hover:text-brand-800">
+          <Link href={`/products/${product.slug}`} className="line-clamp-2 text-sm font-bold leading-6 text-white transition hover:text-brand-300">
             {product.name}
           </Link>
           {product.brand ? <p className="mt-1 text-xs text-stone-400">{product.brand.name}</p> : null}
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-2">
+        <div className="mt-auto space-y-3">
           <div>
             <span className="text-[11px] text-stone-400">قیمت</span>
-            <p className="text-base font-black text-stone-900">{formatPrice(product.price)}</p>
+            <p className="text-base font-black text-white">{formatPrice(product.price)}</p>
           </div>
-          <Link href={`/products/${product.slug}`} aria-label={`مشاهده ${product.name}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-stone-400 transition hover:bg-brand-500 hover:text-ink-950">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
+          <QuickAdd product={product} />
         </div>
       </div>
     </article>
@@ -188,20 +185,20 @@ export function CategoryCard({ name, description, slug, imageUrl, count, childre
     <Link
       href={`/products?category=${slug}`}
       className={cn(
-        "group flex flex-col rounded-3xl border border-white/10 bg-ink-800 p-6 transition hover:border-brand-400/40 hover:shadow-lg hover:shadow-black/50",
+        "group flex flex-col rounded-3xl glass-panel p-6 transition hover:border-brand-400/40 hover:shadow-lg",
         className,
       )}
     >
       <div className="flex items-start justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-sm font-black text-brand-300">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl glass-soft text-sm font-black text-brand-300">
           {index !== undefined ? String(index + 1).padStart(2, "0") : ""}
         </span>
-        <span className="rounded-full bg-white/5 px-3 py-1.5 text-[11px] font-bold text-stone-500 transition group-hover:bg-brand-500 group-hover:text-ink-950">
+        <span className="rounded-full glass-soft px-3 py-1.5 text-[11px] font-bold text-stone-500 transition group-hover:bg-brand-500 group-hover:text-ink-950">
           مشاهده محصولات
         </span>
       </div>
 
-      <p className="mt-5 text-lg font-black text-stone-900 transition hover:text-brand-800">{name}</p>
+      <p className="mt-5 text-lg font-black text-white transition hover:text-brand-300">{name}</p>
       <p className="mt-2 min-h-10 text-xs leading-5 text-stone-500">{description ?? "محصولات این دسته‌بندی را ببینید."}</p>
 
       {children && children.length > 0 ? (
@@ -210,7 +207,7 @@ export function CategoryCard({ name, description, slug, imageUrl, count, childre
             <Link
               key={child.slug}
               href={`/products?category=${child.slug}`}
-              className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] font-semibold text-stone-500 transition hover:border-brand-400/50 hover:bg-brand-500/10 hover:text-brand-300"
+              className="rounded-full border border-white/10 glass-soft px-3 py-1.5 text-[11px] font-semibold text-stone-500 transition hover:border-brand-400/50 hover:bg-brand-500/10 hover:text-brand-300"
             >
               {child.name}
             </Link>
@@ -234,11 +231,11 @@ export interface OrderCardProps {
 
 export function OrderCard({ id, totalAmount, status, paymentStatus, createdAt, items, href, className }: OrderCardProps) {
   return (
-    <Link href={href} className={cn("block rounded-2xl border border-white/10 bg-ink-800 p-4 transition hover:border-brand-400/40 hover:shadow-lg hover:shadow-black/50", className)}>
+    <Link href={href} className={cn("block rounded-2xl glass-panel p-4 transition hover:border-brand-400/40 hover:shadow-lg", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-bold text-stone-500">سفارش #{id.slice(0, 8)}</p>
-          <p className="mt-1 text-sm font-black text-stone-900">{formatPrice(totalAmount)}</p>
+          <p className="mt-1 text-sm font-black text-white">{formatPrice(totalAmount)}</p>
           <p className="mt-1 text-[11px] text-stone-400">{createdAt}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -246,7 +243,7 @@ export function OrderCard({ id, totalAmount, status, paymentStatus, createdAt, i
           <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold", paymentStatus.className)}>{paymentStatus.label}</span>
         </div>
       </div>
-      <p className="mt-3 line-clamp-1 border-t border-stone-100 pt-2 text-xs text-stone-500">{items.map((item) => item.productNameSnapshot).join("، ")}</p>
+      <p className="mt-3 line-clamp-1 border-t border-white/10 pt-2 text-xs text-stone-500">{items.map((item) => item.productNameSnapshot).join("، ")}</p>
     </Link>
   );
 }
@@ -272,15 +269,15 @@ export function CartItemCard({ product, quantity, onQuantityChange, onRemove, is
   const max = Math.max(1, product.stock);
 
   return (
-    <div className={cn("flex gap-4 rounded-2xl border border-white/10 bg-ink-800 p-4", className)}>
-      <Link href={`/products/${product.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-ink-900">
+    <div className={cn("flex gap-4 rounded-2xl glass-panel p-4", className)}>
+      <Link href={`/products/${product.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-ink-900/50">
         <ProductImage src={product.imageUrl} alt={product.name} sizes="96px" />
       </Link>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link href={`/products/${product.slug}`} className="line-clamp-2 text-sm font-bold text-stone-800 transition hover:text-brand-800">
+            <Link href={`/products/${product.slug}`} className="line-clamp-2 text-sm font-bold text-white transition hover:text-brand-300">
               {product.name}
             </Link>
             <p className="mt-1 text-xs text-stone-400">قیمت واحد: {formatPrice(product.price)}</p>
@@ -300,7 +297,7 @@ export function CartItemCard({ product, quantity, onQuantityChange, onRemove, is
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <QuantityStepper value={quantity} onChange={onQuantityChange} min={1} max={max} size="sm" disabled={isUpdating} />
-          <p className="text-sm font-black text-stone-900">{formatPrice(product.price * quantity)}</p>
+          <p className="text-sm font-black text-white">{formatPrice(product.price * quantity)}</p>
         </div>
       </div>
     </div>
@@ -308,14 +305,14 @@ export function CartItemCard({ product, quantity, onQuantityChange, onRemove, is
 }
 
 function QuantityStepper({ value, onChange, min = 1, max = 99, disabled, size = "md" }: { value: number; onChange: (next: number) => void; min?: number; max?: number; disabled?: boolean; size?: "sm" | "md" }) {
-  const buttonClass = "flex items-center justify-center text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 disabled:opacity-40 disabled:hover:bg-transparent";
+  const buttonClass = "flex items-center justify-center text-stone-500 text-stroke-black-sm transition hover:bg-white/10 hover:text-white disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
-    <div className={cn("inline-flex items-center overflow-hidden rounded-xl border border-white/10 bg-ink-800", size === "sm" ? "h-9" : "h-11", disabled && "opacity-60")}>
+    <div className={cn("inline-flex items-center overflow-hidden rounded-xl glass-soft", size === "sm" ? "h-9" : "h-11", disabled && "opacity-60")}>
       <button type="button" aria-label="افزایش تعداد" disabled={disabled || value >= max} onClick={() => onChange(Math.min(max, value + 1))} className={cn(buttonClass, size === "sm" ? "h-9 w-9" : "h-11 w-11")}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
-      <span className={cn("min-w-8 text-center text-sm font-bold text-stone-800 tabular-nums", size === "sm" ? "px-1" : "px-2")}>{value}</span>
+      <span className={cn("min-w-8 text-center text-sm font-bold text-white text-stroke-black tabular-nums", size === "sm" ? "px-1" : "px-2")}>{value}</span>
       <button type="button" aria-label="کاهش تعداد" disabled={disabled || value <= min} onClick={() => onChange(Math.max(min, value - 1))} className={cn(buttonClass, size === "sm" ? "h-9 w-9" : "h-11 w-11")}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
@@ -339,13 +336,13 @@ export interface AddressCardProps {
 
 export function AddressCard({ id, title, province, city, addressLine, recipientName, phone, isDefault, selected, onSelect, className }: AddressCardProps) {
   return (
-    <label className={cn("relative cursor-pointer rounded-2xl border p-4 transition", selected ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25" : "border-white/10 hover:border-white/25", className)}>
+    <label className={cn("relative cursor-pointer rounded-2xl glass-panel p-4 transition", selected ? "border-brand-400 glass-strong ring-2 ring-brand-500/25" : "hover:border-white/25", className)}>
       <input type="radio" name="address" value={id} checked={selected} onChange={onSelect} className="sr-only" />
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-bold text-stone-800">{title ?? "آدرس"}</p>
+        <p className="text-sm font-bold text-white">{title ?? "آدرس"}</p>
         {isDefault && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">پیش‌فرض</span>}
       </div>
-      <p className="mt-2 text-xs leading-6 text-stone-600">{province}، {city}، {addressLine}</p>
+      <p className="mt-2 text-xs leading-6 text-stone-500">{province}، {city}، {addressLine}</p>
       <p className="mt-2 text-[11px] text-stone-400">{recipientName ?? "گیرنده"}{phone ? ` — ${phone}` : ""}</p>
     </label>
   );
@@ -363,14 +360,14 @@ export interface DeliveryMethodCardProps {
 
 export function DeliveryMethodCard({ id, name, description, price, selected, onSelect, className }: DeliveryMethodCardProps) {
   return (
-    <label className={cn("relative cursor-pointer rounded-xl border p-3 transition", selected ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25" : "border-white/10 hover:border-white/25", className)}>
+    <label className={cn("relative cursor-pointer rounded-xl glass-panel p-3 transition", selected ? "border-brand-400 glass-strong ring-2 ring-brand-500/25" : "hover:border-white/25", className)}>
       <input type="radio" name="delivery" value={id} checked={selected} onChange={onSelect} className="sr-only" />
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-sm font-bold text-stone-800">{name ?? ""}</p>
+          <p className="text-sm font-bold text-white">{name ?? ""}</p>
           {description && <p className="mt-1 text-[11px] text-stone-500">{description}</p>}
         </div>
-        <p className="text-xs font-bold text-stone-800">{price === 0 || price == null ? "رایگان" : formatPrice(price)}</p>
+        <p className="text-xs font-bold text-white">{price === 0 || price == null ? "رایگان" : formatPrice(price)}</p>
       </div>
     </label>
   );
@@ -392,16 +389,16 @@ export interface PaymentMethodCardProps {
 
 export function PaymentMethodCard({ id, name, type, bankName, cardNumber, sheba, cryptoAddress, selected, onSelect, requiresReceipt, className }: PaymentMethodCardProps) {
   return (
-    <label className={cn("relative cursor-pointer rounded-xl border p-3 transition flex flex-col", selected ? "border-brand-400 bg-brand-500/10 ring-2 ring-brand-500/25" : "border-white/10 hover:border-white/25", className)}>
+    <label className={cn("relative cursor-pointer rounded-xl glass-panel p-3 transition flex flex-col", selected ? "border-brand-400 glass-strong ring-2 ring-brand-500/25" : "hover:border-white/25", className)}>
       <input type="radio" name="payment" value={id} checked={selected} onChange={onSelect} className="sr-only" />
       <div className="flex items-start gap-2 mb-1">
-        <p className="text-sm font-bold text-stone-800">{name}</p>
+        <p className="text-sm font-bold text-white">{name}</p>
         {requiresReceipt && <span className="text-[10px] font-bold text-brand-300 bg-brand-500/15 px-2 py-0.5 rounded">بارگذاری فیش الزامی است</span>}
       </div>
-      {bankName && <p className="mt-1 text-[11px] text-stone-500">{bankName}</p>}
-      {cardNumber && <p className="mt-1 text-[11px] font-mono text-stone-600">{cardNumber}</p>}
-      {sheba && <p className="mt-1 text-[11px] font-mono text-stone-600">{sheba}</p>}
-      {cryptoAddress && <p className="mt-1 text-[11px] text-stone-600">{cryptoAddress}</p>}
+      {bankName && <p className="mt-1 text-[11px] text-stone-500 text-stroke-black-sm">{bankName}</p>}
+      {cardNumber && <p className="mt-1 text-[11px] font-mono text-stone-500 text-stroke-black-sm">{cardNumber}</p>}
+      {sheba && <p className="mt-1 text-[11px] font-mono text-stone-500 text-stroke-black-sm">{sheba}</p>}
+      {cryptoAddress && <p className="mt-1 text-[11px] text-stone-500 text-stroke-black-sm">{cryptoAddress}</p>}
     </label>
   );
 }

@@ -13,8 +13,8 @@ export function DeliveryStep({ methods, selectedId, onSelect }: DeliveryStepProp
   return (
     <CheckoutStep number={1} title="روش ارسال">
       {methods.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-stone-300 bg-stone-50/60 p-5 text-center">
-          <p className="text-sm text-stone-500">
+        <div className="mt-4 rounded-2xl glass-panel border border-dashed border-white/20 p-5 text-center">
+          <p className="text-sm text-stone-500 text-stroke-black-sm">
             روش ارسالی تعریف نشده است. با پشتیبانی تماس بگیرید.
           </p>
         </div>

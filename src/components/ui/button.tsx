@@ -18,11 +18,11 @@ const variants: Record<ButtonVariant, string> = {
   secondary:
     "bg-brand-50 text-brand-300 ring-1 ring-inset ring-brand-200 hover:bg-brand-100 hover:text-brand-200",
   outline:
-    "border border-white/12 bg-white/5 text-stone-700 hover:border-white/25 hover:bg-white/10 hover:text-white",
-  ghost: "text-stone-500 hover:bg-white/5 hover:text-white",
+    "border border-white/15 glass-soft text-white hover:border-white/30 hover:glass-panel hover:text-white drop-shadow-[0_0_2px_rgba(0,0,0,0.6)]",
+  ghost: "text-stone-300 hover:glass-soft hover:text-white drop-shadow-[0_0_2px_rgba(0,0,0,0.4)]",
   danger:
     "bg-rose-600 text-white shadow-lg shadow-rose-900/40 hover:bg-rose-500",
-  dark: "bg-ink-700 text-white ring-1 ring-inset ring-white/10 hover:bg-ink-600",
+  dark: "glass-strong text-white hover:glass-panel ring-1 ring-inset ring-white/10",
 };
 
 const sizes: Record<ButtonSize, string> = {

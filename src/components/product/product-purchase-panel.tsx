@@ -13,9 +13,9 @@ export function ProductPurchasePanel({ product }: { product: CartLineProduct }) 
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl glass-panel p-4">
         <div>
-          <p className="text-[11px] text-stone-500">تعداد</p>
+          <p className="text-[11px] text-stone-500 text-stroke-black-sm">تعداد</p>
           <QuantityStepper
             value={quantity}
             onChange={setQuantity}
@@ -25,8 +25,8 @@ export function ProductPurchasePanel({ product }: { product: CartLineProduct }) 
           />
         </div>
         <div className="text-left">
-          <p className="text-[11px] text-stone-500">مبلغ قابل پرداخت</p>
-          <p className="text-lg font-black text-stone-900">
+          <p className="text-[11px] text-stone-500 text-stroke-black-sm">مبلغ قابل پرداخت</p>
+          <p className="text-lg font-black text-white text-stroke-black">
             {formatPrice(product.price * quantity)}
           </p>
         </div>
@@ -34,7 +34,7 @@ export function ProductPurchasePanel({ product }: { product: CartLineProduct }) 
 
       <AddToCartButton product={product} quantity={quantity} full />
 
-      <p className="flex items-center justify-center gap-1.5 text-[11px] text-stone-500">
+      <p className="flex items-center justify-center gap-1.5 text-[11px] text-stone-500 text-stroke-black-sm">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
           <path
             d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5-4.1-1.3-7-5.1-7-9.5V6l7-3Z"

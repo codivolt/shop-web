@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="rtl"
       className={`${vazirmatn.variable} ${lalezar.variable}`}
     >
-      <body className="min-h-screen bg-stone-50 text-stone-600 antialiased">
+      <body className="min-h-screen antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

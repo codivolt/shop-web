@@ -16,9 +16,9 @@ export function ReferralSection({ user, applyReferral }: ReferralSectionProps) {
   const [inputOpen, setInputOpen] = useState(false);
 
   return (
-    <section className="mt-6 rounded-3xl border border-stone-200/80 bg-white p-6">
+    <section className="mt-6 rounded-3xl glass-panel p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-black text-stone-900">کد رفرال من</h2>
+        <h2 className="text-base font-black text-white text-stroke-black">کد رفرال من</h2>
         {!user.referredBy && (
           <Button
             size="sm"
@@ -31,14 +31,14 @@ export function ReferralSection({ user, applyReferral }: ReferralSectionProps) {
       </div>
 
       <div className="mt-4 flex items-center gap-2">
-        <span className="text-[11px] text-stone-400">کد referral شما:</span>
-        <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
-          <span dir="ltr" className="font-mono font-bold text-brand-700">
+        <span className="text-[11px] text-stone-400 text-stroke-black-sm">کد referral شما:</span>
+        <div className="flex items-center gap-2 rounded-xl glass-soft px-3 py-2">
+          <span dir="ltr" className="font-mono font-bold text-brand-700 text-stroke-black-sm">
             {user.referralCode}
           </span>
           <button
             type="button"
-            className="rounded p-1 text-stone-400 hover:text-stone-600"
+            className="rounded p-1 text-stone-400 text-stroke-black-sm hover:text-white hover:bg-white/10"
             onClick={() => {
               navigator.clipboard.writeText(user.referralCode ?? "");
               toast.success("کد کپی شد");
@@ -55,7 +55,7 @@ export function ReferralSection({ user, applyReferral }: ReferralSectionProps) {
       </div>
 
       {user.referredBy && (
-        <p className="mt-3 text-[11px] text-stone-500">
+        <p className="mt-3 text-[11px] text-stone-500 text-stroke-black-sm">
           شما با کد معرف وارد شده‌اید.
         </p>
       )}
