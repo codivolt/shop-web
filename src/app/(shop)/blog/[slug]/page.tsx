@@ -11,6 +11,7 @@ import {
 import { absoluteImage, formatDate } from "@/lib/format";
 import { looksLikeRichText, sanitizeRichText } from "@/lib/rich-text";
 import { SITE } from "@/lib/site";
+import { serializeJsonLd } from "@/lib/structured-data";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -153,11 +154,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <PageLayout

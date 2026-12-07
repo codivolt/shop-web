@@ -13,6 +13,7 @@ import { WhySection } from "@/components/home/why-section";
 import { getBrands, getCategories, getProducts } from "@/lib/api/catalog";
 import { pageSeo } from "@/lib/api/seo";
 import { SITE } from "@/lib/site";
+import { serializeJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await pageSeo("home", {
@@ -42,26 +43,15 @@ export default async function HomePage() {
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": `${SITE.url}#website`,
         name: SITE.name,
         url: SITE.url,
         inLanguage: "fa-IR",
+        publisher: { "@id": `${SITE.url}#organization` },
         potentialAction: {
           "@type": "SearchAction",
           target: `${SITE.url}/products?q={search_term_string}`,
           "query-input": "required name=search_term_string",
-        },
-      },
-      {
-        "@type": "Store",
-        "@id": `${SITE.url}#organization`,
-        name: SITE.name,
-        url: SITE.url,
-        description: SITE.description,
-        telephone: SITE.phone,
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: "IR",
-          streetAddress: SITE.address,
         },
       },
     ],
@@ -69,10 +59,10 @@ export default async function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        />
 
       <div className="home-sections">
         <CategoriesCarousel categories={categories} />

@@ -20,6 +20,7 @@ import {
 } from "@/lib/api/catalog";
 import { absoluteImage, formatDate, formatNumber, formatPrice } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { serializeJsonLd } from "@/lib/structured-data";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -153,6 +154,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
       url: productUrl,
       priceCurrency: "IRR",
       price: Math.round(product.price * 10),
+      itemCondition: "https://schema.org/NewCondition",
+      priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 10),
       availability: inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
@@ -171,7 +176,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
         name: "فروشگاه",
         item: `${SITE.url}/products`,
       },
-      { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
+      ...(product.category
+        ? [
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: product.category.name,
+              item: `${SITE.url}/products?category=${encodeURIComponent(product.category.slug)}`,
+            },
+          ]
+        : []),
+      {
+        "@type": "ListItem",
+        position: product.category ? 4 : 3,
+        name: product.name,
+        item: productUrl,
+      },
     ],
   };
 
@@ -193,11 +213,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <PageLayout breadcrumbs={breadcrumbItems} className="py-6 sm:py-8">

@@ -3,6 +3,30 @@ import Image from "next/image";
 import { absoluteImage } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
+// Next's optimizer rejects private/local hosts ("url parameter is not allowed"),
+// and the demo seed images come from a host that blocks server-side fetches.
+function bypassOptimizer(url: string) {
+  if (url.startsWith("data:") || url.startsWith("blob:")) return true;
+  try {
+    const { hostname } = new URL(url);
+    if (hostname === "picsum.photos") return true;
+    if (hostname === "localhost" || hostname === "0.0.0.0" || hostname === "::1") return true;
+    if (hostname.endsWith(".local")) return true;
+    const octets = hostname.split(".").map(Number);
+    if (octets.length !== 4 || octets.some((octet) => Number.isNaN(octet))) return false;
+    const [a, b] = octets;
+    return (
+      a === 10 ||
+      a === 127 ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168)
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function ProductImage({
   src,
   alt,
@@ -47,7 +71,7 @@ export function ProductImage({
       fill
       sizes={sizes}
       priority={priority}
-      unoptimized={normalized.startsWith("data:") || normalized.startsWith("blob:") || normalized.startsWith("http")}
+      unoptimized={bypassOptimizer(normalized)}
       className={cn("object-cover", className)}
     />
   );

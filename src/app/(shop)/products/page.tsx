@@ -62,11 +62,18 @@ export async function generateMetadata({
 
   // صفحهٔ دسته عنوان اختصاصی خودش را دارد؛ تنظیم ادمین برای صفحهٔ پایه است.
   const seo = categorySlug ? defaults : await pageSeo("products", defaults);
+  const title = page > 1 ? `${seo.title} — صفحه ${page}` : seo.title;
 
   return {
-    title: seo.title,
+    title,
     description: seo.description,
     alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title,
+      description: seo.description,
+      url: canonical,
+    },
   };
 }
 

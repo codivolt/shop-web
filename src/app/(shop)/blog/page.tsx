@@ -25,14 +25,15 @@ export async function generateMetadata({
     description:
       "مقالات و راهنمای خرید درباره توتون، کاغذ سیگار، فیلتر و لوازم رول کردن؛ نکات نگهداری و انتخاب.",
   });
+  const title = page > 1 ? `${seo.title} — صفحه ${page}` : seo.title;
 
   return {
-    title: seo.title,
+    title,
     description: seo.description,
     alternates: { canonical },
     openGraph: {
       type: "website",
-      title: seo.title,
+      title,
       description: seo.description,
       url: canonical,
     },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "علاقه‌مندی‌ها",
   description: "محصولات ذخیره‌شده شما برای خرید بعدی در فروشگاه رولچی.",
 };

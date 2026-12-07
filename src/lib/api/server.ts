@@ -26,12 +26,28 @@ export function buildQuery(params: Record<string, QueryValue>): string {
   return query ? `?${query}` : "";
 }
 
-export async function serverFetch<T>(path: string): Promise<T> {
+export interface ServerFetchOptions {
+  /** Seconds Next keeps the response before revalidating (ISR). */
+  revalidate?: number;
+  tags?: string[];
+}
+
+/**
+ * Public catalog/article data is safe to cache; personalized data must not go
+ * through this helper. Caching here is what makes `revalidate` on routes real.
+ */
+export async function serverFetch<T>(
+  path: string,
+  options: ServerFetchOptions = {},
+): Promise<T> {
   let response: Response;
 
   try {
     response = await fetch(`${SERVER_API_URL}${path}`, {
-      cache: "no-store",
+      next: {
+        revalidate: options.revalidate ?? 60,
+        tags: options.tags,
+      },
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(10_000),
     });

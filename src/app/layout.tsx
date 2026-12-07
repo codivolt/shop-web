@@ -4,6 +4,7 @@ import { Lalezar, Vazirmatn } from "next/font/google";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { Providers } from "./providers";
 import { SITE } from "@/lib/site";
+import { serializeJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -79,7 +80,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    // One entity referenced by @id everywhere; the home page only links to it.
+    "@type": ["Organization", "Store"],
     "@id": `${SITE.url}#organization`,
     name: SITE.name,
     url: SITE.url,
@@ -102,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen bg-stone-50 text-stone-600 antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
         />
         <ServiceWorkerRegister />
         <Providers>{children}</Providers>

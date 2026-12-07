@@ -22,6 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: "/compare" },
+    openGraph: {
+      type: "website",
+      title: seo.title,
+      description: seo.description,
+      url: "/compare",
+    },
   };
 }
 

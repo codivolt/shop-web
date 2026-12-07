@@ -4,13 +4,18 @@ import { getCategories, getProducts } from "@/lib/api/catalog";
 import { getArticles } from "@/lib/api/articles";
 import { SITE } from "@/lib/site";
 
+const PAGE_SIZE = 100;
+// Safety cap so a broken `totalPages` cannot hammer the API forever.
+const MAX_PRODUCT_PAGES = 50;
+
 async function fetchAllProducts() {
-  const firstPage = await getProducts({ page: 1, limit: 100 });
+  const firstPage = await getProducts({ page: 1, limit: PAGE_SIZE });
   const items = [...firstPage.data];
-  const pages = Math.min(firstPage.totalPages, 5);
+  const pages = Math.min(firstPage.totalPages, MAX_PRODUCT_PAGES);
 
   for (let page = 2; page <= pages; page += 1) {
-    const next = await getProducts({ page, limit: 100 });
+    const next = await getProducts({ page, limit: PAGE_SIZE });
+    if (next.data.length === 0) break;
     items.push(...next.data);
   }
 
@@ -61,9 +66,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Categories have no real modification timestamp; claiming "changed now" on
+  // every sitemap request trains crawlers to ignore it.
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
     url: `${SITE.url}/products?category=${category.slug}`,
-    lastModified: now,
     changeFrequency: "weekly",
     priority: 0.6,
   }));
