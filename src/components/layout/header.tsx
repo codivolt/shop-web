@@ -79,7 +79,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="relative flex-1">
+          <div className="relative min-w-0 flex-1">
             <SearchAutocomplete
               value={searchValue}
               onChange={setSearchValue}
@@ -88,7 +88,7 @@ export function Header() {
               isOpen={searchOpen}
               inputRef={searchInputRef}
             />
-            <div className="flex h-10 w-full items-center gap-2 rounded-xl border border-white/12 bg-white/8 px-3 transition focus-within:border-brand-400/70 focus-within:bg-white/12 focus-within:ring-4 focus-within:ring-brand-500/15">
+            <div className="flex h-10 w-full items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] pe-1.5 ps-3 transition focus-within:border-brand-400/60 focus-within:bg-white/[0.09] focus-within:ring-4 focus-within:ring-brand-500/15">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-stone-400">
                 <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
                 <path d="m16.5 16.5 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -97,8 +97,13 @@ export function Header() {
                 type="search"
                 name="q"
                 autoComplete="off"
-                placeholder="جستجوی توتون، کاغذ رول، فیلتر…"
-                className="h-full w-full bg-transparent text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none"
+                spellCheck={false}
+                enterKeyHint="search"
+                aria-label="جستجو در فروشگاه"
+                aria-expanded={searchOpen}
+                aria-controls="header-search-suggestions"
+                placeholder="جستجوی توتون، کاغذ، فیلتر…"
+                className="h-full w-full min-w-0 bg-transparent text-xs text-white placeholder:text-stone-400 focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
                 ref={searchInputRef}
                 value={searchValue}
                 onChange={(event) => {
@@ -111,9 +116,35 @@ export function Header() {
                   if (event.key === "Enter") handleSearchSubmit(searchValue);
                 }}
               />
-              <button type="button" className="sr-only">
-                جستجو
-              </button>
+              {searchValue ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="پاک کردن جستجو"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => {
+                      setSearchValue("");
+                      setSearchOpen(true);
+                      searchInputRef.current?.focus();
+                    }}
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-stone-400 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="جستجو"
+                    onClick={() => handleSearchSubmit(searchValue)}
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-l from-brand-500 via-brand-400 to-splash-orange text-ink-950 shadow-sm shadow-brand-500/25 transition hover:brightness-110"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </>
+              ) : null}
             </div>
           </div>
 

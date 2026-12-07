@@ -28,7 +28,6 @@ export function SearchAutocomplete({
   onClose,
   isOpen,
   inputRef,
-  inline = false,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -36,7 +35,6 @@ export function SearchAutocomplete({
   onClose: () => void;
   isOpen: boolean;
   inputRef: React.RefObject<HTMLInputElement | null>;
-  inline?: boolean;
 }) {
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
@@ -54,7 +52,12 @@ export function SearchAutocomplete({
   );
 
   useEffect(() => {
-    if (!isOpen || !query) return;
+    if (!isOpen || !query) {
+      abortRef.current?.abort();
+      setSuggestions([]);
+      setIsLoading(false);
+      return;
+    }
 
     const timer = setTimeout(async () => {
       abortRef.current?.abort();
@@ -69,6 +72,7 @@ export function SearchAutocomplete({
             type: result.type,
             label: result.title,
             value: result.title,
+            count: result.count,
           })),
         );
         setHighlightedIndex(-1);
@@ -90,6 +94,9 @@ export function SearchAutocomplete({
     const handleKeyDown = (event: KeyboardEvent) => {
       const maxIndex = visibleSuggestions.length - 1;
       if (maxIndex < 0) return;
+
+      // The input's own handler owns Enter; skip it here to avoid double submit.
+      if (event.key === "Enter" && event.target === inputRef.current) return;
 
       switch (event.key) {
         case "ArrowDown":
@@ -146,53 +153,28 @@ export function SearchAutocomplete({
   const hasSuggestions = visibleSuggestions.length > 0;
   const hasRecent = recentSearches.length > 0;
   const hasTrending = trendingSearches.length > 0;
-  const showTrending = !query && hasTrending;
-  const showEmpty = Boolean(query) && !hasSuggestions && !hasRecent;
+  const showEmpty = Boolean(query) && !isLoading && !hasSuggestions;
+  const showLoading = Boolean(query) && isLoading && !hasSuggestions;
+  const showIntro = !query && !hasRecent && !hasTrending;
 
-  const renderSuggestionsList = () => {
-    if (isLoading && !hasSuggestions && !hasRecent) {
-      return <SearchLoadingSkeleton />;
-    }
+  const renderList = () => {
+    if (showLoading) return <SearchLoadingSkeleton />;
 
-    if (showEmpty) {
-      return <SearchEmptyState />;
-    }
+    if (query) {
+      if (showEmpty) return <SearchEmptyState query={query} />;
 
-    return (
-      <>
-        {showTrending ? (
-          <div className="border-stone-100/50 border-b">
-            <SearchSectionHeader
-              title="جستجوهای رائج"
-              count={trendingSearches.length}
-              icon={
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden className="text-amber-300">
-                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              }
-            />
-            {trendingSearches.slice(0, 6).map((trending) => (
-              <TrendingSearchItem
-                key={trending.query}
-                query={trending.query}
-                count={trending.count}
-                onSelect={selectQuery}
-              />
-            ))}
-          </div>
-        ) : null}
-
-        {hasSuggestions ? (
-          <div className="border-stone-100/50 border-b">
-            <SearchSectionHeader
-              title="پیشنهادها"
-              count={visibleSuggestions.length}
-              icon={
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden className="text-brand-300">
-                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              }
-            />
+      return (
+        <div className="p-1.5">
+          <SearchSectionHeader
+            title="پیشنهادها"
+            count={visibleSuggestions.length}
+            icon={
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            }
+          />
+          <div className="space-y-0.5">
             {visibleSuggestions.map((suggestion, index) => (
               <SuggestionItem
                 key={`${suggestion.type}-${suggestion.value}-${index}`}
@@ -204,80 +186,116 @@ export function SearchAutocomplete({
               />
             ))}
           </div>
-        ) : null}
+        </div>
+      );
+    }
 
-        {hasRecent ? (
-          <div className="border-stone-100/50 border-b">
+    return (
+      <div className="p-1.5">
+        {hasTrending ? (
+          <div>
             <SearchSectionHeader
-              title="جستجوهای اخیر"
-              count={recentSearches.length}
-              onClear={handleClearRecent}
+              title="جستجوهای رایج"
+              count={trendingSearches.length}
               icon={
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden className="text-stone-500">
-                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
                 </svg>
               }
             />
-            {recentSearches.map((recent) => (
-              <RecentSearchItem
-                key={recent.query}
-                query={recent.query}
-                onSelect={selectQuery}
-              />
-            ))}
+            <div className="space-y-0.5">
+              {trendingSearches.slice(0, 6).map((trending) => (
+                <TrendingSearchItem
+                  key={trending.query}
+                  query={trending.query}
+                  count={trending.count}
+                  onSelect={selectQuery}
+                />
+              ))}
+            </div>
           </div>
         ) : null}
 
-        {query ? (
-          <div className="p-3 border-stone-100/50 border-t bg-stone-50/30">
-            <Button
-              type="button"
-              variant="primary"
-              className="justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold shadow-sm shadow-brand-500/20 hover:shadow-brand-500/30 transition-shadow"
-              onClick={() => onSubmit(query)}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+        {hasRecent ? (
+          <div>
+            <SearchSectionHeader
+              title="جستجوهای اخیر"
+              onClear={handleClearRecent}
+              icon={
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
+                  <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              }
+            />
+            <div className="space-y-0.5">
+              {recentSearches.map((recent) => (
+                <RecentSearchItem
+                  key={recent.query}
+                  query={recent.query}
+                  onSelect={selectQuery}
+                />
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {showIntro ? (
+          <div className="flex flex-col items-center gap-2 px-6 py-8 text-center">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/5 text-stone-400 ring-1 ring-inset ring-white/10">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
                 <path d="M16.5 16.5 21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </span>
+            <p className="text-sm font-semibold text-stone-600">دنبال چی می‌گردی؟</p>
+            <p className="text-xs text-stone-400">اسم محصول، دسته یا برند را تایپ کن.</p>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
+  const preventBlur = (event: React.PointerEvent) => event.preventDefault();
+
+  const panel = (
+    <div
+      ref={dropdownRef}
+      className="search-pop fixed inset-x-3 top-[4.5rem] z-[70] sm:absolute sm:inset-x-0 sm:top-full sm:mt-2.5"
+    >
+      <div
+        role="listbox"
+        id="header-search-suggestions"
+        aria-label="پیشنهادات جستجو"
+        className="glass-strong overflow-hidden rounded-2xl bg-ink-900/85 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.95)] sm:rounded-3xl"
+      >
+        <div className="custom-scrollbar max-h-[min(56vh,25rem)] overflow-y-auto overscroll-contain">
+          <div onPointerDown={preventBlur}>{renderList()}</div>
+        </div>
+
+        {query ? (
+          <div
+            className="border-t border-white/8 bg-ink-950/40 p-2.5"
+            onPointerDown={preventBlur}
+          >
+            <Button
+              type="button"
+              onClick={() => onSubmit(query)}
+              className="h-11 w-full rounded-xl text-sm"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.9" />
+                <path d="M16.5 16.5 21 21" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
               </svg>
               جستجوی «{query}»
             </Button>
           </div>
         ) : null}
-
-        {!query && !hasRecent && !hasTrending ? (
-          <div className="p-6 border-stone-100/50 border-t bg-stone-50/30">
-            <div className="text-center">
-              <p className="font-medium text-stone-600 text-sm mb-3">برای شروع تایپ کنید</p>
-            </div>
-          </div>
-        ) : null}
-      </>
-    );
-  };
-
-  if (!isOpen) return null;
-
-  if (inline) {
-    return (
-      <div className="animate-in duration-200 fade-in slide-in-from-top-2">
-        {renderSuggestionsList()}
-      </div>
-    );
-  }
-
-  return (
-    <div
-      ref={dropdownRef}
-      className="top-full right-0 left-0 z-50 absolute bg-ink-800/95 backdrop-blur-xl shadow-2xl shadow-black/70 mt-2.5 border border-white/10 rounded-3xl w-full overflow-hidden origin-top-right animate-in duration-300 ease-out-[cubic-bezier(0.16,1,0.3,1)] fade-in-0 zoom-in-95 slide-in-from-top-1"
-      role="listbox"
-      aria-label="پیشنهادات جستجو"
-      style={{ maxHeight: "60vh" }}
-    >
-      <div className="max-h-[60vh] overflow-y-auto custom-scrollbar">
-        {renderSuggestionsList()}
       </div>
     </div>
   );
+
+  if (!isOpen) return null;
+
+  return panel;
 }

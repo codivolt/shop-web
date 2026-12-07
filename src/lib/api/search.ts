@@ -8,6 +8,7 @@ export interface SearchSuggestionResult {
   title: string;
   subtitle?: string;
   href?: string;
+  count?: number;
 }
 
 export async function fetchSearchSuggestions(

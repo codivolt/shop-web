@@ -1071,3 +1071,30 @@
     animation: none;
   }
 }
+
+/* ============================================================
+   پنل پیشنهادات جستجوی هدر
+   ============================================================ */
+@keyframes search-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer components {
+  .search-pop {
+    transform-origin: top center;
+    animation: search-pop-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .search-pop {
+      animation: none;
+    }
+  }
+}
